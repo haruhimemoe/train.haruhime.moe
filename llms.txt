@@ -1,0 +1,26 @@
+# train.haruhime.moe
+
+> Source for https://train.haruhime.moe, an osu! skill profile. It reads a player's pinned, best and recent scores through the osu! API, rates each map after mods with rosu-pp-js, and builds a per-skill rating, peak, spread, outliers and confidence, plus per-mod-bucket reads, with @haruhimemoe/analysis. Signed-in players keep notes (off days, ignored chokes, self-ratings). Sign-in is the haruhime.moe hub's. Next.js 16, React 19, TypeScript 7 and MongoDB, run with Bun. MIT license.
+
+## Docs
+
+- [README](https://github.com/haruhimemoe/train.haruhime.moe#readme): what train does, its stack and the shared packages it uses
+- [AGENTS.md](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/AGENTS.md): conventions, data rules and file layout for AI coding agents
+- [CONTRIBUTING.md](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/CONTRIBUTING.md): setup, environment variables, tests and the checks a PR must pass
+- [SECURITY.md](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/SECURITY.md): how to report a vulnerability
+
+## Source
+
+- [src/services/profile.ts](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/src/services/profile.ts): one profile, from osu! user to buildProfile
+- [src/services/demands.ts](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/src/services/demands.ts) and [src/lib/difficulty.ts](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/src/lib/difficulty.ts): difficulty after mods and its cache
+- [src/utils/samples.ts](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/src/utils/samples.ts): osu! scores and rosu-pp numbers to analysis samples
+- [src/components/profile/](https://github.com/haruhimemoe/train.haruhime.moe/tree/main/src/components/profile): the profile tables and the notes form
+- [src/schemas/adjustments.ts](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/src/schemas/adjustments.ts): what a notes save accepts
+- [.env.example](https://github.com/haruhimemoe/train.haruhime.moe/blob/main/.env.example): every environment variable, with what it's for
+
+## Elsewhere
+
+- [@haruhimemoe/analysis](https://github.com/haruhimemoe/analysis): samples, skills and buildProfile
+- [@haruhimemoe/next-kit](https://github.com/haruhimemoe/next-kit): the Next.js server plumbing the haruhime.moe apps share
+- [@haruhimemoe/osu](https://github.com/haruhimemoe/osu): osu! API v2 shapes and the client
+- [@haruhimemoe/ui](https://github.com/haruhimemoe/ui): the React components and theme

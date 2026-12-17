@@ -1,0 +1,79 @@
+# AGENTS.md
+
+Rules for any agent (or human) working in this repo. Authoritative; `CLAUDE.md` only layers on top.
+
+## 1. What this is
+
+train.haruhime.moe is an osu! skill profile. `/u/<username>` (anyone) and `/me` (signed in) read the player's pinned (100), best (100) and recent (50, fails included) osu! standard scores, rate each unique (beatmap, mods) after mods with rosu-pp-js, turn each score into an `@haruhimemoe/analysis` sample and render `buildProfile`: per skill rating, peak, spread, outliers and confidence; per mod bucket count, stars, accuracy and last played. Signed-in players keep notes that feed `buildProfile`'s adjustments. No public API and no API keys.
+
+**Temporary, review before launch:**
+- `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
+- `src/lib/osu-pinned.ts` fetches pinned scores by hand (its own client-credentials token) because `@haruhimemoe/osu` 0.10.0's `getUserScores` has no `pinned` type. Replace it with the client once osu adds it; everything else goes through `getOsuClient`.
+- `@haruhimemoe/brand` has no `train` product: `/brand` shows haruhime's, `public/brand/`, the icons and the OG image are bb's copies, and `--hue: 235` is a placeholder. `@haruhimemoe/messages` has no train catalog: train's copy is `src/messages/en.json`, loaded as the `train` namespace.
+- The hub's `HUB_HOSTS` doesn't list `train.haruhime.moe` yet, so sign-in can't return here until it does.
+
+## 2. Layout
+
+```
+src/app/            routes only (thin; compose components)
+src/components/     feature folders (account/, home/, layout/, profile/); primitives from @haruhimemoe/ui
+src/constants/      static data (site, content registry, db names, api limits, osu limits, profile copy)
+src/content/        load.ts: one MDX loader per legal page
+src/messages/       en.json: train's own copy (the "train" namespace)
+src/utils/          pure helpers (score to sample, rosu numbers to MapDemand, .osu play length, formatting, notes form)
+src/lib/            plumbing from @haruhimemoe/next-kit (db, auth, rate limits, route guards), rosu-pp (difficulty.ts),
+                    .osu downloads (osu-files.ts), the pinned fetcher (osu-pinned.ts), the profile request guard
+src/services/       database and osu! work: scores, demands (the map cache), profile, adjustments, account
+src/schemas/        zod schemas (notes body, account delete, session user)
+content/legal/      MDX legal pages, registered in src/constants/content.ts
+tests/              unit/ (node), components/ (jsdom), integration/ (node + in-memory Mongo), helpers/, setup/
+```
+
+## 3. Code style
+
+- TypeScript 7, `strict`, `noUncheckedIndexedAccess`. No `any`; validate external data with zod.
+- Biome is the only linter and formatter (`bun run check`, `bun run check:fix`).
+- No barrel files in `src/`. One component per file, PascalCase, Tailwind only. Copy goes in `src/constants/` or `src/messages/en.json`, helpers in `src/utils/`.
+- Take what the shared packages have: server plumbing from `@haruhimemoe/next-kit` (wired once in `src/lib/` and `src/env.ts`), UI from `@haruhimemoe/ui`, osu! calls through `@haruhimemoe/osu`'s client (`getOsuClient`; the pinned fetcher is the one listed exception), analysis from `@haruhimemoe/analysis` (never re-implement its stats here).
+- Files under about 250 lines, components under about 200 (`tests/unit/tooling/file-size.test.ts`).
+- `utils/` is pure. Server-only modules `import "server-only"`. Client code never imports the `@haruhimemoe/osu` root (it holds the osu! secret; `tests/unit/tooling/client-imports.test.ts`). rosu-pp-js is server-only and listed in `serverExternalPackages`; free every rosu object.
+
+## 4. File headers
+
+Every `.ts`, `.tsx`, `.mjs` and `.css` file starts with the `@file / @desc / @author / @created / @modified` block (dates like `Wed Dec 16, 2026`). Update `@modified` on edits. Every export gets a doc comment; exported functions, components and route handlers get `@function`, `@param`, `@returns`. `tests/unit/tooling/jsdoc.test.ts` checks them.
+
+## 5. Tests
+
+- Everything under `tests/`, mirroring `src/`. Write the failing test first. `bun run test` runs all three projects; unit runs with `TZ=America/Los_Angeles`.
+- Tests never reach the network (msw through next-kit's `setupMsw`). Integration tests use `setupTestDb()` and `createCast()`. Every API route has a test for its permissions.
+- Coverage floor: 90% on `src/utils/**` and `src/schemas/**`.
+
+## 6. Visual system
+
+osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` and `--h2-l: 40%` (placeholder, see section 1). Dark only. Page titles go through `PageHeader`; tables are ui's `Table` with `numeric` cells.
+
+## 7. Legal copy and docs
+
+- Legal pages are next-kit's five-page convention, registered in `src/constants/content.ts`, loaded in `src/content/load.ts`, mirrored at `<path>.md`. `bun run standards` (`next-kit check`) must pass. Bump `lastUpdated` with any wording change.
+- Anything new we store, or a new counter, goes in `privacy.mdx` and `src/constants/legal-site.ts`.
+- A change people see updates the README's Features. No em dashes in copy (`tests/unit/content/copy-rules.test.ts`).
+
+## 8. Profiles
+
+- `getPlayerProfile` (`src/services/profile.ts`): `osuBudget.gate` (50 a minute across instances, 20 per IP) wraps every osu! call; a spent budget is `{ status: "busy" }`. Profile lookups also count 20 a minute per IP (`profileLookups`).
+- Scores: `fetchScores` (`src/services/scores.ts`) gets pinned, best and recent at once and keeps each score once, pinned first. Only `ruleset: "osu"` scores become samples.
+- Difficulty: `demandKey(beatmapId, mods)` sorts acronyms and drops mods that don't change difficulty (CL, NF, SD, PF, SO, TD, MR, AC, BG, MU); settings stay in the key. `getDemands` reads `map_demands` (`{ _id: key, map, maxCombo, computedAt }`), computes at most `MAX_NEW_MAPS_PER_PROFILE` (120) missing ones per request, 6 at a time, and reports the rest as `pending`. A map is downloaded from `https://osu.ppy.sh/osu/<id>` (5 MB cap, 15 s timeout), checked against the score's beatmap checksum, rated with `lazer: true`, and its length read from `[HitObjects]` (`playSeconds`), divided by the clock rate. Non-standard maps and maps with no objects are skipped.
+- `toMapDemand` clamps AR and OD to [-10, 13], CS to [0, 10] and slider factor to [0, 1], and scales BPM by the clock rate.
+
+## 9. Notes, accounts and data
+
+- The database is always `train` (`DB_NAME` in `src/lib/db.ts`); collections `map_demands`, `adjustments` (`{ _id: osuId, adjustments, updatedAt }`), `rate_limits`. Server env comes from `src/env.ts` only. Never print a secret; never read `.env.local` in a tool call.
+- `PUT /api/adjustments`: session, `refuseCrossSite`, strict body (`src/schemas/adjustments.ts`: at most 50 ranges, from before to), 20 a minute per user keyed `osu:<osuId>`, replaces the notes, 204.
+- Sign-in belongs to the haruhime.moe hub: `src/lib/auth.ts` reads the hub's session with next-kit's `createSessionReader` (zero writes; read-only on `identity`). `/signin` and `requireUser` redirect to the hub's `/api/signin/osu?next=<absolute train URL>`. Sign-out is `POST /api/signout` (`src/lib/signout.ts`).
+- "Delete my train data" (`DELETE /api/account`, 3 an hour) deletes the notes and the notes counters; map ratings aren't personal and stay. The hub's fan-out (`/api/internal/account/[op]`, Bearer `ACCOUNT_FANOUT_SECRET`) exports and deletes the same.
+- `USER_ID_REFERENCES` is empty: train keys people by osu! ID.
+
+## 10. Commits and PRs
+
+- Conventional Commits. Before pushing: `bun run check && bun run typecheck && bun run test && bun run standards && SKIP_ENV_VALIDATION=true bun run build`.
+- When a change affects conventions, update this file in the same PR.

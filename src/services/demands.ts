@@ -1,0 +1,75 @@
+/**
+ * @file src/services/demands.ts
+ * @desc Each map's difficulty after mods, cached in map_demands by demandKey (beatmap id plus
+ *       the mods that change difficulty). A map not cached yet is fetched from osu! and worked
+ *       out with rosu-pp, a few at a time and at most MAX_NEW_MAPS_PER_PROFILE per call, so a
+ *       first visit stays bounded; the rest wait for the next visit. Maps that fail are skipped.
+ * @author David @dvhsh (https://dvh.sh)
+ * @created Wed Dec 16, 2026
+ * @modified Wed Dec 16, 2026
+ */
+
+import "server-only";
+import type { MapDemand } from "@haruhimemoe/analysis";
+import type { OsuMod } from "@haruhimemoe/osu/shapes";
+import { MAP_DEMANDS_COLLECTION, QUERY_TIME_MS } from "@/constants/db";
+import { MAX_NEW_MAPS_PER_PROFILE, OSU_FILE_CONCURRENCY } from "@/constants/osu";
+import { connectedDb } from "@/lib/db";
+import { computeDifficulty } from "@/lib/difficulty";
+import { fetchOsuFile } from "@/lib/osu-files";
+import { toMapDemand } from "@/utils/samples";
+
+/** A cached map: its difficulty and max combo. */
+export type DemandRow = { _id: string; map: MapDemand; maxCombo: number; computedAt: Date };
+
+/** One map to look up. */
+export type DemandWant = {
+  key: string;
+  beatmapId: number;
+  mods: readonly OsuMod[];
+  checksum: string | null;
+};
+
+/** The maps found, and how many are left for a later visit. */
+export type DemandLookup = { found: Map<string, DemandRow>; pending: number };
+
+const compute = async (want: DemandWant): Promise<DemandRow | null> => {
+  try {
+    const bytes = await fetchOsuFile(want.beatmapId, want.checksum);
+    if (!bytes) return null;
+    const difficulty = computeDifficulty(bytes, want.mods);
+    const map = difficulty ? toMapDemand(difficulty.numbers) : null;
+    if (!difficulty || !map) return null;
+    return { _id: want.key, map, maxCombo: difficulty.maxCombo, computedAt: new Date() };
+  } catch (error) {
+    console.error(`[demands] ${want.key}`, error);
+    return null;
+  }
+};
+
+/**
+ * @function getDemands
+ * @param wants {readonly DemandWant[]} the maps, one per key
+ * @returns {Promise<DemandLookup>} the cached and newly computed maps by key, and how many
+ *          weren't tried this time
+ */
+export const getDemands = async (wants: readonly DemandWant[]): Promise<DemandLookup> => {
+  const db = await connectedDb();
+  const rows = db.collection<DemandRow>(MAP_DEMANDS_COLLECTION);
+  const unique = [...new Map(wants.map((w) => [w.key, w])).values()];
+  const cached = await rows
+    .find({ _id: { $in: unique.map((w) => w.key) } }, { maxTimeMS: QUERY_TIME_MS })
+    .toArray();
+  const found = new Map(cached.map((row) => [row._id, row]));
+  const missing = unique.filter((w) => !found.has(w.key));
+  const now = missing.slice(0, MAX_NEW_MAPS_PER_PROFILE);
+  for (let i = 0; i < now.length; i += OSU_FILE_CONCURRENCY) {
+    const batch = await Promise.all(now.slice(i, i + OSU_FILE_CONCURRENCY).map(compute));
+    for (const row of batch) {
+      if (!row) continue;
+      found.set(row._id, row);
+      await rows.replaceOne({ _id: row._id }, row, { upsert: true });
+    }
+  }
+  return { found, pending: missing.length - now.length };
+};

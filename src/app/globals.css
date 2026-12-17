@@ -1,0 +1,18 @@
+/*
+ * @file src/app/globals.css
+ * @desc Tailwind entry + the @haruhimemoe/ui theme: the hue-driven osu!-web-style palette
+ *       (b = backgrounds, c = content, h = highlight), Nunito as the sans font and the focus ring.
+ * @author David @dvhsh (https://dvh.sh)
+ * @created Wed Dec 16, 2026
+ * @modified Wed Dec 16, 2026
+ */
+
+@import "tailwindcss";
+@import "@haruhimemoe/ui/theme.css";
+
+/* train is blue until @haruhimemoe/brand gives it a hue. Pinned here so a new library default
+   can't recolor the site; h2 at 40% keeps white text on it well over 4.5:1. */
+:root {
+  --hue: 235;
+  --h2-l: 40%;
+}

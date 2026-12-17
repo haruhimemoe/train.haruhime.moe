@@ -1,0 +1,39 @@
+This page says what train.haruhime.moe stores, why, and for how long.
+
+## If you visit
+
+We set no cookies unless you sign in, and run no analytics.
+
+Looking up a profile sends the osu! username or id to our server, which asks the osu! API for that player and their public pinned, best and recent scores. We don't keep the scores or who asked. For each map in them we download its beatmap file from osu!, work out its difficulty with the mods played, and keep only those numbers, so the next lookup doesn't download it again.
+
+To stop floods, lookups count per IP address (an IPv6 address by its /64), in counters that are deleted automatically within about two hours; so does our share of calls to osu!.
+
+## If you sign in
+
+Sign-in happens on [haruhime.moe](https://www.haruhime.moe), the account every haruhime tool shares: it stores your osu! user ID, username, avatar URL and country, the link to osu! (never osu! tokens) and your sessions, and its own privacy page covers them. train only reads that account and session to know who you are, and writes nothing to it.
+
+haruhime.moe sets the session cookie on `.haruhime.moe`, so train can read it, along with `haruhime-signed-in`, which pages can read. It only says "this browser may be signed in", so pages ask who you are only when it's there. train sets neither cookie.
+
+## Notes on your scores
+
+If you save notes on your profile, we keep them with your osu! user ID until you change or delete them: date ranges that don't count (off days), mod groups whose misses don't count (farm maps), and how you rate your own skills. Your profile reads with them for everyone who looks it up.
+
+When you're signed in, we also count, per account, how many times you save notes and delete your train data, in counters that are deleted automatically within about two hours.
+
+## Deleting
+
+"Delete my train data" on your [train settings page](/account) deletes your notes at once. Your haruhime account itself (the osu! link and sessions) is deleted on [haruhime.moe/account](https://www.haruhime.moe/account).
+
+## What we never do
+
+We don't sell or share any of this.
+
+<Processors />
+
+## Your rights
+
+The [GDPR & CCPA page](/legal/your-privacy-rights) covers your rights over this data.
+
+<Changes />
+
+<LegalContact />

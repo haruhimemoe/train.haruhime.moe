@@ -1,0 +1,64 @@
+/**
+ * @file src/components/profile/SkillTable.tsx
+ * @desc The skill table: per skill its rating, peak, spread, outliers left out, confidence, and the player's own rating when they gave one.
+ * @author David @dvhsh (https://dvh.sh)
+ * @created Wed Dec 16, 2026
+ * @modified Wed Dec 16, 2026
+ */
+
+import { SKILLS, type SkillRead } from "@haruhimemoe/analysis";
+import { Table, TBody, Td, Text, THead, Th } from "@haruhimemoe/ui";
+import { SKILL_COPY, SKILL_TABLE_NOTE } from "@/constants/profile";
+import { confidenceLabel, fixed, percent } from "@/utils/format";
+
+/** The profile's skill reads. */
+export type SkillTableProps = { skills: Readonly<Record<(typeof SKILLS)[number], SkillRead>> };
+
+/**
+ * @function SkillTable
+ * @param props {SkillTableProps} the reads
+ * @returns {JSX.Element} one row per skill, then what the columns mean
+ */
+export function SkillTable({ skills }: SkillTableProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Table caption="Skills" hideCaption scrollLabel="Skills">
+        <THead>
+          <tr>
+            <Th>Skill</Th>
+            <Th numeric>Rating</Th>
+            <Th numeric>Peak</Th>
+            <Th numeric>Spread</Th>
+            <Th numeric>Left out</Th>
+            <Th>Confidence</Th>
+            <Th>You said</Th>
+          </tr>
+        </THead>
+        <TBody>
+          {SKILLS.map((skill) => {
+            const read = skills[skill];
+            return (
+              <tr key={skill}>
+                <Th scope="row">
+                  <span className="block">{SKILL_COPY[skill].name}</span>
+                  <span className="block font-normal text-c3 text-xs">
+                    {SKILL_COPY[skill].from}
+                  </span>
+                </Th>
+                <Td numeric>{fixed(read.rating)}</Td>
+                <Td numeric>{fixed(read.peak)}</Td>
+                <Td numeric>{read.samples >= 4 ? percent(read.spread) : "-"}</Td>
+                <Td numeric>{read.outliers}</Td>
+                <Td>{`${confidenceLabel(read.confidence)} (${read.samples} scores)`}</Td>
+                <Td>{read.claim ?? "-"}</Td>
+              </tr>
+            );
+          })}
+        </TBody>
+      </Table>
+      <Text size="sm" tone="muted">
+        {SKILL_TABLE_NOTE}
+      </Text>
+    </div>
+  );
+}

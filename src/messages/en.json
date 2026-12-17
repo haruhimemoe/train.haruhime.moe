@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Home",
+    "profile": "My profile",
+    "settings": "train settings"
+  },
+  "footer": {
+    "finePrint": "Skill reads are estimates from osu! difficulty values, not a ranking. Not affiliated with or endorsed by ppy Pty Ltd. osu! is a trademark of ppy Pty Ltd."
+  },
+  "palette": {
+    "profile": "Open my profile"
+  },
+  "home": {
+    "title": "Your osu! skills, from your usual play",
+    "lead": "train reads your pinned, best and recent scores and shows aim, speed, stamina, accuracy, reading and precision per mod. One pop-off or one bad day doesn't move it.",
+    "lookup": "Look up a player",
+    "username": "osu! username",
+    "go": "Show profile",
+    "mine": "Show my profile"
+  },
+  "account": {
+    "title": "train settings",
+    "profile": "My profile",
+    "osuAccount": "Your osu! account",
+    "hubNote": "Your devices and deleting your haruhime account are on <link>haruhime.moe/account</link>.",
+    "deleteTitle": "Delete my train data",
+    "deletes": "This deletes your saved notes (off days, ignored chokes and self-ratings) from train. Your haruhime account stays. It can't be undone.",
+    "delete": {
+      "trigger": "Delete my train data",
+      "title": "Delete your train data?",
+      "confirm": "Delete for good",
+      "pending": "Deleting…",
+      "done": "Your train data is deleted.",
+      "unreachable": "Couldn't reach train. Nothing was deleted.",
+      "failed": "Deleting failed ({status})."
+    }
+  },
+  "brand": {
+    "title": "Brand",
+    "lead": "train uses the haruhime name, logos, colors and type."
+  },
+  "legal": {
+    "lead": "The terms, and what train stores and why."
+  }
+}
