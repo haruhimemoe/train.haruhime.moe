@@ -13,7 +13,6 @@ import type { Source } from "@haruhimemoe/analysis";
 import type { OsuScore } from "@haruhimemoe/osu/shapes";
 import { SCORE_LIMITS } from "@/constants/osu";
 import { getOsuClient } from "@/lib/osu";
-import { getPinnedScores } from "@/lib/osu-pinned";
 
 /** A score and the list it came from. */
 export type SourcedScore = { score: OsuScore; source: Source };
@@ -30,7 +29,11 @@ export const fetchScores = async (
 ): Promise<SourcedScore[]> => {
   const client = getOsuClient();
   const [pinned, best, recent] = await Promise.all([
-    getPinnedScores(userId, { limit: SCORE_LIMITS.pinned, beforeCall }),
+    client.getUserScores(userId, "pinned", {
+      beforeCall,
+      ruleset: "osu",
+      limit: SCORE_LIMITS.pinned,
+    }),
     client.getUserScores(userId, "best", { beforeCall, ruleset: "osu", limit: SCORE_LIMITS.best }),
     client.getUserScores(userId, "recent", {
       beforeCall,

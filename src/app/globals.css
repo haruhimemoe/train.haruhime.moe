@@ -10,7 +10,7 @@
 @import "tailwindcss";
 @import "@haruhimemoe/ui/theme.css";
 
-/* train is blue until @haruhimemoe/brand gives it a hue. Pinned here so a new library default
+/* train's hue from @haruhimemoe/brand (235). Pinned here so a new library default
    can't recolor the site; h2 at 40% keeps white text on it well over 4.5:1. */
 :root {
   --hue: 235;

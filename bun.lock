@@ -6,10 +6,10 @@
       "name": "train.haruhime.moe",
       "dependencies": {
         "@haruhimemoe/analysis": "file:../analysis",
-        "@haruhimemoe/brand": "0.10.0",
-        "@haruhimemoe/messages": "0.2.5",
+        "@haruhimemoe/brand": "0.11.0",
+        "@haruhimemoe/messages": "0.2.12",
         "@haruhimemoe/next-kit": "0.20.1",
-        "@haruhimemoe/osu": "0.10.0",
+        "@haruhimemoe/osu": "0.11.0",
         "@haruhimemoe/ui": "0.27.1",
         "@mdx-js/loader": "3.1.1",
         "@mdx-js/react": "3.1.1",
@@ -146,13 +146,13 @@
 
     "@haruhimemoe/analysis": ["@haruhimemoe/analysis@file:../analysis", { "devDependencies": { "@biomejs/biome": "2.5.15", "@types/node": "26.6.5", "@vitest/coverage-v8": "5.0.3", "typescript": "7.0.2", "vitest": "5.0.3", "zod": "4.6.5" }, "peerDependencies": { "zod": "^4.0.16" } }],
 
-    "@haruhimemoe/brand": ["@haruhimemoe/brand@0.10.0", "", { "dependencies": { "@resvg/resvg-js": "2.6.2", "opentype.js": "2.0.0" }, "bin": { "haruhime-brand": "dist/cli.js" } }, "sha512-4ib+VbXqvL2bIN/2Gkr5qdINxSyz+EcHtcKkEYeX8iSrif/KivInHFjG3xIlBsgZknE6iRcpj6ke2PIZxHGwlQ=="],
+    "@haruhimemoe/brand": ["@haruhimemoe/brand@0.11.0", "", { "dependencies": { "@resvg/resvg-js": "2.6.2", "opentype.js": "2.0.0" }, "bin": { "haruhime-brand": "dist/cli.js" } }, "sha512-DoiFswhDJkd9HBi0mvANfTNzGy8djaFab1U7cdoqwp35YRdBAYpwRN2xXdasrmloYboiR7YXc6tOzSCTVN2MOw=="],
 
-    "@haruhimemoe/messages": ["@haruhimemoe/messages@0.2.5", "", { "bin": { "messages-check-keys": "bin/check-keys.mjs" } }, "sha512-6aEIXdIIyX2kfhJYRvSfE086uJQdmH/vWRJjyS0+INFspXs8BlCZYdMpIdejx/fX3+F/3MwOYVb8Phi4p/c6yw=="],
+    "@haruhimemoe/messages": ["@haruhimemoe/messages@0.2.12", "", { "bin": { "messages-check-keys": "bin/check-keys.mjs" } }, "sha512-Mpq8K6CUFBpDw7yPEH04dbdwe7MTaxATnOl/qTKqNF19ZkatKL3Tzui4XD0JPmsLM9R3dqh0Ws0lcV2bdBmi3g=="],
 
     "@haruhimemoe/next-kit": ["@haruhimemoe/next-kit@0.20.1", "", { "peerDependencies": { "@haruhimemoe/osu": "^0.2.0 || ^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0", "@haruhimemoe/ui": ">=0.14.0 <0.27.0", "@haruhimemoe/vcs": "^0.1.0", "better-auth": "^1.7.5", "mongodb": "^7.6.0", "mongodb-memory-server": "^11.3.0", "mongoose": "^9.10.2", "msw": "^2.15.0 || ^3.0.0", "next": "^16.3.6", "next-intl": "^4.14.0", "react": "^19.3.0", "vitest": "^5.0.1", "zod": "^4.6.5" }, "optionalPeers": ["@haruhimemoe/osu", "@haruhimemoe/ui", "@haruhimemoe/vcs", "better-auth", "mongodb", "mongodb-memory-server", "mongoose", "msw", "next", "next-intl", "react", "vitest"], "bin": { "next-kit": "dist/check/cli.js" } }, "sha512-cFxspntogO3ynBL+9ekx3PUiojkV9MQq05Teh0zooxRMcYUJFJEYiZycNkI3IKLY1lOiR66ytW4l1QGs2QvQDQ=="],
 
-    "@haruhimemoe/osu": ["@haruhimemoe/osu@0.10.0", "", { "peerDependencies": { "zod": "^4.0.16" } }, "sha512-f3uNifXAivK5NoblClhOQDDKm2jjO5Pq5URz26QfEq/SFvrBwpQM4Idrk6Uq5HhsMKJugaat25xIr0rwZw77Cg=="],
+    "@haruhimemoe/osu": ["@haruhimemoe/osu@0.11.0", "", { "peerDependencies": { "zod": "^4.0.16" } }, "sha512-2C3S0Ke8W3PK33UBql/qlCLfOsDN15duuvxayQ9vInO8ffK81EuiNAl8oLJYm7txnRMVd6oSJIkr4E8TWPBrSg=="],
 
     "@haruhimemoe/ui": ["@haruhimemoe/ui@0.27.1", "", { "dependencies": { "tailwind-merge": "3.7.0" }, "peerDependencies": { "next": ">=16.0.0 <17", "react": ">=19.0.0", "react-dom": ">=19.0.0", "shiki": ">=4.5.0 <5", "tailwindcss": ">=4.1.0 <5" }, "optionalPeers": ["shiki"] }, "sha512-LrFWvee+3PKBytN687sIHEQyQkIoV18OIGwFDzjZQ/Ps7m1HPmRyWIKLmiaS5x3qXHjqRG1Xr1lRtg6jHtLmBA=="],
 

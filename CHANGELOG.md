@@ -15,5 +15,11 @@ All notable changes to this project are documented here. The format follows
 - Notes on `/me`: off days to leave out, mod buckets whose chokes don't count, and a self-rating
   per skill shown next to what scores say.
 - "Delete my train data" on `/account`, and the hub's account export and delete fan-out.
+- train's own brand (hue 235): icons, link preview image and `/brand` from `@haruhimemoe/brand`.
+
+### Changed
+
+- Pinned scores come from `@haruhimemoe/osu`'s client, and train's copy from the `train` catalog of `@haruhimemoe/messages`.
+- Next.js 16.5.3, past the security advisory.
 
 [unreleased]: https://github.com/haruhimemoe/train.haruhime.moe/commits/main

@@ -17,10 +17,10 @@ const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 const SHARED: Readonly<Record<string, string>> = {
   "@haruhimemoe/analysis": "file:../analysis",
   "@haruhimemoe/ui": "0.27.1",
-  "@haruhimemoe/osu": "0.10.0",
+  "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
-  "@haruhimemoe/brand": "0.10.0",
-  "@haruhimemoe/messages": "0.2.5",
+  "@haruhimemoe/brand": "0.11.0",
+  "@haruhimemoe/messages": "0.2.12",
 };
 
 // TEMPORARY: analysis is linked from a sibling checkout until it is on npm.

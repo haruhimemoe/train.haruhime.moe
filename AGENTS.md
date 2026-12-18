@@ -8,9 +8,7 @@ train.haruhime.moe is an osu! skill profile. `/u/<username>` (anyone) and `/me` 
 
 **Temporary, review before launch:**
 - `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
-- `src/lib/osu-pinned.ts` fetches pinned scores by hand (its own client-credentials token) because `@haruhimemoe/osu` 0.10.0's `getUserScores` has no `pinned` type. Replace it with the client once osu adds it; everything else goes through `getOsuClient`.
-- `@haruhimemoe/brand` has no `train` product: `/brand` shows haruhime's, `public/brand/`, the icons and the OG image are bb's copies, and `--hue: 235` is a placeholder. `@haruhimemoe/messages` has no train catalog: train's copy is `src/messages/en.json`, loaded as the `train` namespace.
-- The hub's `HUB_HOSTS` doesn't list `train.haruhime.moe` yet, so sign-in can't return here until it does.
+- The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It joins the hub's tool list and `/account`'s connected apps at launch.
 
 ## 2. Layout
 
@@ -19,10 +17,9 @@ src/app/            routes only (thin; compose components)
 src/components/     feature folders (account/, home/, layout/, profile/); primitives from @haruhimemoe/ui
 src/constants/      static data (site, content registry, db names, api limits, osu limits, profile copy)
 src/content/        load.ts: one MDX loader per legal page
-src/messages/       en.json: train's own copy (the "train" namespace)
 src/utils/          pure helpers (score to sample, rosu numbers to MapDemand, .osu play length, formatting, notes form)
 src/lib/            plumbing from @haruhimemoe/next-kit (db, auth, rate limits, route guards), rosu-pp (difficulty.ts),
-                    .osu downloads (osu-files.ts), the pinned fetcher (osu-pinned.ts), the profile request guard
+                    .osu downloads (osu-files.ts), the profile request guard
 src/services/       database and osu! work: scores, demands (the map cache), profile, adjustments, account
 src/schemas/        zod schemas (notes body, account delete, session user)
 content/legal/      MDX legal pages, registered in src/constants/content.ts
@@ -33,8 +30,8 @@ tests/              unit/ (node), components/ (jsdom), integration/ (node + in-m
 
 - TypeScript 7, `strict`, `noUncheckedIndexedAccess`. No `any`; validate external data with zod.
 - Biome is the only linter and formatter (`bun run check`, `bun run check:fix`).
-- No barrel files in `src/`. One component per file, PascalCase, Tailwind only. Copy goes in `src/constants/` or `src/messages/en.json`, helpers in `src/utils/`.
-- Take what the shared packages have: server plumbing from `@haruhimemoe/next-kit` (wired once in `src/lib/` and `src/env.ts`), UI from `@haruhimemoe/ui`, osu! calls through `@haruhimemoe/osu`'s client (`getOsuClient`; the pinned fetcher is the one listed exception), analysis from `@haruhimemoe/analysis` (never re-implement its stats here).
+- No barrel files in `src/`. One component per file, PascalCase, Tailwind only. Copy goes in `src/constants/` or the `train` catalog of `@haruhimemoe/messages`, helpers in `src/utils/`.
+- Take what the shared packages have: server plumbing from `@haruhimemoe/next-kit` (wired once in `src/lib/` and `src/env.ts`), UI from `@haruhimemoe/ui`, osu! calls through `@haruhimemoe/osu`'s client (`getOsuClient`), analysis from `@haruhimemoe/analysis` (never re-implement its stats here).
 - Files under about 250 lines, components under about 200 (`tests/unit/tooling/file-size.test.ts`).
 - `utils/` is pure. Server-only modules `import "server-only"`. Client code never imports the `@haruhimemoe/osu` root (it holds the osu! secret; `tests/unit/tooling/client-imports.test.ts`). rosu-pp-js is server-only and listed in `serverExternalPackages`; free every rosu object.
 

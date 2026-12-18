@@ -30,7 +30,7 @@ export default async function BrandRoute() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t("title")} lead={t("lead")} />
-      <BrandPage {...brandPageData("haruhime")} labels={ui.brandPage} />
+      <BrandPage {...brandPageData("train")} labels={ui.brandPage} />
       <JsonLd
         data={ld.graph(
           ld.organization(HARUHIME_ORG),

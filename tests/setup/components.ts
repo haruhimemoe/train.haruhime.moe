@@ -64,6 +64,4 @@ beforeAll(async () => {
   const { loadMessages, NAMESPACES } = await import("@haruhimemoe/messages");
   for (const namespace of NAMESPACES)
     Object.assign(intl.messages, await loadMessages("en", namespace));
-  // train's own copy lives in the repo until @haruhimemoe/messages has a train catalog.
-  intl.messages.train = (await import("@/messages/en.json")).default;
 });
