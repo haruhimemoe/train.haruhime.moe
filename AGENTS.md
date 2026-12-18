@@ -79,5 +79,3 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 
 - Conventional Commits. Before pushing: `bun run check && bun run typecheck && bun run test && bun run standards && SKIP_ENV_VALIDATION=true bun run build`.
 - When a change affects conventions, update this file in the same PR.
-
-
