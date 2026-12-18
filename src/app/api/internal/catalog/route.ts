@@ -32,7 +32,7 @@ const readBody = async (request: Request): Promise<unknown> => {
  * @param request {Request} the cron's call
  * @returns {Promise<Response>} 200 with the run, or 400, 401, 404, 429
  */
-export async function POST(request: Request) {
+export const POST = async (request: Request) => {
   if (!getCatalogSecret()) return noStore(jsonError(404, "Not found."));
   const refused = await refuseWithoutBearer(request, {
     secret: getCatalogSecret,
@@ -57,4 +57,4 @@ export async function POST(request: Request) {
       done: run.done,
     }),
   );
-}
+};

@@ -17,7 +17,7 @@ export type BadLinesProps = { errors: readonly PoolTextError[] };
  * @param props {BadLinesProps} the bad lines
  * @returns {JSX.Element | null} a short list, or nothing when every line read
  */
-export function BadLines({ errors }: BadLinesProps) {
+export const BadLines = ({ errors }: BadLinesProps) => {
   const t = useTranslations("train.training");
   if (errors.length === 0) return null;
   return (
@@ -32,4 +32,4 @@ export function BadLines({ errors }: BadLinesProps) {
       </ul>
     </div>
   );
-}
+};

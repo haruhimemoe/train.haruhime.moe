@@ -27,7 +27,7 @@ export const maxDuration = 60;
  * @param context {Context} the pool id
  * @returns {Promise<Response>} what was checked, or the refusal
  */
-export async function POST(request: Request, { params }: Context) {
+export const POST = async (request: Request, { params }: Context) => {
   const user = await getUserFromHeaders(request.headers);
   if (!user) return noStore(jsonError(401, "Sign in first."));
   const crossSite = refuseCrossSite(request);
@@ -39,4 +39,4 @@ export async function POST(request: Request, { params }: Context) {
   if (owned.status === "forbidden") return noStore(jsonError(403, "That pool isn't yours."));
   const result = await refreshPractice(owned.pool, osuBudget.gate(userSubject(user)), new Date());
   return noStore(Response.json(result));
-}
+};

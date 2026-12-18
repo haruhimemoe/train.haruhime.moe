@@ -23,7 +23,7 @@ type Status = { tone: "info" | "error"; text: string } | null;
  * @param props {PoolActionsProps} the pool
  * @returns {JSX.Element} the two actions and their outcome
  */
-export function PoolActions({ poolId }: PoolActionsProps) {
+export const PoolActions = ({ poolId }: PoolActionsProps) => {
   const t = useTranslations("train.training");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -65,4 +65,4 @@ export function PoolActions({ poolId }: PoolActionsProps) {
       ) : null}
     </div>
   );
-}
+};

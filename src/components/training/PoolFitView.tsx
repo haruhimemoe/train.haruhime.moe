@@ -28,7 +28,7 @@ export type PoolFitViewProps = {
  * @param props {PoolFitViewProps} the fitted pool
  * @returns {JSX.Element} the fit tables and the plan
  */
-export function PoolFitView({ fit, metas, pending, practice }: PoolFitViewProps) {
+export const PoolFitView = ({ fit, metas, pending, practice }: PoolFitViewProps) => {
   const t = useTranslations("train.training");
   const groups = SLOT_GROUPS.map((g) => ({
     group: g,
@@ -68,4 +68,4 @@ export function PoolFitView({ fit, metas, pending, practice }: PoolFitViewProps)
       </Card>
     </div>
   );
-}
+};

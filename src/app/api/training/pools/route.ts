@@ -21,7 +21,7 @@ import { readPoolInput, savePool } from "@/services/training-pools";
  * @param request {Request} the save
  * @returns {Promise<Response>} 201 `{ id, errors }`, or the refusal
  */
-export async function POST(request: Request) {
+export const POST = async (request: Request) => {
   const user = await getUserFromHeaders(request.headers);
   if (!user) return noStore(jsonError(401, "Sign in first."));
   const crossSite = refuseCrossSite(request);
@@ -37,4 +37,4 @@ export async function POST(request: Request) {
   const pool = await savePool(user.osuId, input, new Date());
   if (!pool) return noStore(jsonError(409, `You can save at most ${MAX_SAVED_POOLS} pools.`));
   return noStore(Response.json({ id: pool._id, errors: input.errors }, { status: 201 }));
-}
+};

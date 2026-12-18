@@ -30,4 +30,8 @@ All notable changes to this project are documented here. The format follows
 - Pinned scores come from `@haruhimemoe/osu`'s client, and train's copy from the `train` catalog of `@haruhimemoe/messages`.
 - Next.js 16.5.3, past the security advisory.
 
+### Fixed
+
+- The weak-skill map picks on `/me` have their own `map_catalog` index (skill, bucket, stars).
+
 [unreleased]: https://github.com/haruhimemoe/train.haruhime.moe/commits/main

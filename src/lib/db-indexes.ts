@@ -26,10 +26,11 @@ import { MATCH_CACHE_TTL_SECONDS } from "@/constants/matches";
 /** Every index connectDb makes sure of. */
 export const RAW_INDEXES: readonly IndexSpec[] = [
   counterTtlIndex(RATE_LIMITS_COLLECTION),
-  // maps: the /maps filters and the catalog walk's "already stored" lookup.
+  // maps: the /maps filters, weak-skill picks and the catalog walk's "already stored" lookup.
   ...(
     [
       { "class.primary": 1, status: 1, stars: 1 },
+      { "class.primary": 1, bucket: 1, stars: 1 },
       { bucket: 1, stars: 1 },
       { lengthSec: 1 },
       { beatmapId: 1 },

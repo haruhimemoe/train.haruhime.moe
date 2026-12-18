@@ -17,7 +17,7 @@ export type PreviewFormProps = { pool?: string; username?: string };
  * @param props {PreviewFormProps} the values to start from
  * @returns {Promise<JSX.Element>} the form
  */
-export async function PreviewForm({ pool = "", username = "" }: PreviewFormProps) {
+export const PreviewForm = async ({ pool = "", username = "" }: PreviewFormProps) => {
   const t = await getTranslations("train.training");
   return (
     <form action="/training/preview" method="get" className="flex flex-col gap-4">
@@ -45,4 +45,4 @@ export async function PreviewForm({ pool = "", username = "" }: PreviewFormProps
       </div>
     </form>
   );
-}
+};

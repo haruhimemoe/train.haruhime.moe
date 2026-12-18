@@ -21,7 +21,7 @@ type Failure = { message: string; errors: PoolTextError[] };
  * @function ImportPoolForm
  * @returns {JSX.Element} the import form
  */
-export function ImportPoolForm() {
+export const ImportPoolForm = () => {
   const t = useTranslations("train.training");
   const router = useRouter();
   const [pool, setPool] = useState("");
@@ -89,4 +89,4 @@ export function ImportPoolForm() {
       ) : null}
     </form>
   );
-}
+};

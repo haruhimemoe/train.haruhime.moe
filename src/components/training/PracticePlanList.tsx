@@ -27,7 +27,7 @@ export type PracticePlanListProps = {
  * @param props {PracticePlanListProps} the plan
  * @returns {JSX.Element} one ordered list per skill, or a plain line when there's nothing to practise
  */
-export function PracticePlanList({ plan, rows, metas }: PracticePlanListProps) {
+export const PracticePlanList = ({ plan, rows, metas }: PracticePlanListProps) => {
   const t = useTranslations("train.training");
   const skills = SKILLS.filter((s) => (plan[s]?.length ?? 0) > 0);
   if (skills.length === 0) return <Text tone="muted">{t("planEmpty")}</Text>;
@@ -55,4 +55,4 @@ export function PracticePlanList({ plan, rows, metas }: PracticePlanListProps) {
       ))}
     </div>
   );
-}
+};

@@ -21,7 +21,7 @@ export type SavedPoolListProps = { pools: readonly SavedPoolItem[] };
  * @param props {SavedPoolListProps} the pools
  * @returns {JSX.Element} the list, or a plain line when there are none
  */
-export function SavedPoolList({ pools }: SavedPoolListProps) {
+export const SavedPoolList = ({ pools }: SavedPoolListProps) => {
   const t = useTranslations("train.training");
   if (pools.length === 0) return <Text tone="muted">{t("noSaved")}</Text>;
   return (
@@ -36,4 +36,4 @@ export function SavedPoolList({ pools }: SavedPoolListProps) {
       ))}
     </ul>
   );
-}
+};

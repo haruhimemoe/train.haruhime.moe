@@ -31,7 +31,7 @@ export type TrainingResultProps = {
  * @param props {TrainingResultProps} the pool and the player
  * @returns {Promise<JSX.Element>} the fit, or why there isn't one
  */
-export async function TrainingResult({ maps, result, practice }: TrainingResultProps) {
+export const TrainingResult = async ({ maps, result, practice }: TrainingResultProps) => {
   if (result.status !== "ok") return <ProfileProblem status={result.status} />;
   try {
     const view = await loadPoolView(maps, await requestGate());
@@ -43,4 +43,4 @@ export async function TrainingResult({ maps, result, practice }: TrainingResultP
     }
     throw error;
   }
-}
+};

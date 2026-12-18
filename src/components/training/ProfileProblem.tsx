@@ -19,7 +19,7 @@ const KEYS = { busy: "busy", "no-user": "noUser", "no-scores": "noScores" } as c
  * @param props {ProfileProblemProps} the status
  * @returns {JSX.Element} a plain notice
  */
-export function ProfileProblem({ status }: ProfileProblemProps) {
+export const ProfileProblem = ({ status }: ProfileProblemProps) => {
   const t = useTranslations("train.training");
   return <Notice tone={status === "busy" ? "warning" : "info"}>{t(KEYS[status])}</Notice>;
-}
+};

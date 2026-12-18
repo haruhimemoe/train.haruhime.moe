@@ -22,7 +22,7 @@ type Context = { params: Promise<{ id: string }> };
  * @param context {Context} the pool id
  * @returns {Promise<Response>} 204 once gone, or the refusal
  */
-export async function DELETE(request: Request, { params }: Context) {
+export const DELETE = async (request: Request, { params }: Context) => {
   const user = await getUserFromHeaders(request.headers);
   if (!user) return noStore(jsonError(401, "Sign in first."));
   const crossSite = refuseCrossSite(request);
@@ -34,4 +34,4 @@ export async function DELETE(request: Request, { params }: Context) {
   if (owned.status === "forbidden") return noStore(jsonError(403, "That pool isn't yours."));
   await deletePool(owned.pool._id);
   return noContent();
-}
+};

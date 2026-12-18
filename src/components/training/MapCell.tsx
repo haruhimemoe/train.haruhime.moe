@@ -17,7 +17,7 @@ export type MapCellProps = { beatmapId: number; meta: PoolMapMeta | undefined };
  * @param props {MapCellProps} the map
  * @returns {JSX.Element} the linked name and mapper
  */
-export function MapCell({ beatmapId, meta }: MapCellProps) {
+export const MapCell = ({ beatmapId, meta }: MapCellProps) => {
   const href = `https://osu.ppy.sh/beatmaps/${beatmapId}`;
   if (!meta) return <TextLink href={href}>{`#${beatmapId}`}</TextLink>;
   return (
@@ -28,4 +28,4 @@ export function MapCell({ beatmapId, meta }: MapCellProps) {
       <span className="block text-c3 text-xs">{meta.mapper}</span>
     </>
   );
-}
+};

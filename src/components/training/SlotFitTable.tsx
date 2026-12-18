@@ -36,7 +36,7 @@ const TONES: Readonly<Record<string, BadgeTone>> = {
  * @param props {SlotFitTableProps} the group's rows
  * @returns {JSX.Element} the table
  */
-export function SlotFitTable({ group, rows, metas, practice }: SlotFitTableProps) {
+export const SlotFitTable = ({ group, rows, metas, practice }: SlotFitTableProps) => {
   const t = useTranslations("train.training");
   return (
     <Table caption={group} scrollLabel={group}>
@@ -89,4 +89,4 @@ export function SlotFitTable({ group, rows, metas, practice }: SlotFitTableProps
       </TBody>
     </Table>
   );
-}
+};
