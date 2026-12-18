@@ -5,17 +5,21 @@
  *       map_demands and adjustments are keyed by _id, which needs no index of its own.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import "server-only";
 import { ensureIndexes as buildIndexes, type IndexSpec } from "@haruhimemoe/next-kit/mongo";
 import { counterTtlIndex } from "@haruhimemoe/next-kit/server";
 import type { Db } from "mongodb";
-import { RATE_LIMITS_COLLECTION } from "@/constants/db";
+import { RATE_LIMITS_COLLECTION, TEAMS_COLLECTION } from "@/constants/db";
 
 /** Every index connectDb makes sure of. */
-export const RAW_INDEXES: readonly IndexSpec[] = [counterTtlIndex(RATE_LIMITS_COLLECTION)];
+export const RAW_INDEXES: readonly IndexSpec[] = [
+  counterTtlIndex(RATE_LIMITS_COLLECTION),
+  // teams: a player's teams, last changed first.
+  { collection: TEAMS_COLLECTION, key: { ownerId: 1, updatedAt: -1 } },
+];
 
 /**
  * @function ensureIndexes

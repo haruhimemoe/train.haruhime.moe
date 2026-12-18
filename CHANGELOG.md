@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
   per skill shown next to what scores say.
 - "Delete my train data" on `/account`, and the hub's account export and delete fan-out.
 - train's own brand (hue 235): icons, link preview image and `/brand` from `@haruhimemoe/brand`.
+- Teams at `/teams`: saved teams and opponents, skill coverage and weak spots, pool slot
+  assignment, and a pick and ban advisor with a draft simulator at `/teams/<id>/draft`.
 
 ### Changed
 
