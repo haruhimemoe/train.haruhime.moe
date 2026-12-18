@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
   per skill shown next to what scores say.
 - "Delete my train data" on `/account`, and the hub's account export and delete fan-out.
 - train's own brand (hue 235): icons, link preview image and `/brand` from `@haruhimemoe/brand`.
+- Scout (`/scout/<a>/vs/<b>`): two players compared skill by skill and mod by mod; match costs (`/matches/<id>`) with four formulas, warmups, team totals and map wins.
 
 ### Changed
 
