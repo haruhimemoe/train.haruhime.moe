@@ -16,7 +16,9 @@ import type { Db } from "mongodb";
 import {
   MAP_CATALOG_COLLECTION,
   MATCH_CACHE_COLLECTION,
+  POOL_PRACTICE_COLLECTION,
   RATE_LIMITS_COLLECTION,
+  SAVED_POOLS_COLLECTION,
 } from "@/constants/db";
 import { MATCH_CACHE_TTL_SECONDS } from "@/constants/matches";
 
@@ -38,6 +40,10 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
     key: { fetchedAt: 1 },
     expireAfterSeconds: MATCH_CACHE_TTL_SECONDS,
   },
+  // training: a player's pools newest first; practice by pool and by owner (account delete).
+  { collection: SAVED_POOLS_COLLECTION, key: { ownerId: 1, importedAt: -1 } },
+  { collection: POOL_PRACTICE_COLLECTION, key: { poolId: 1 } },
+  { collection: POOL_PRACTICE_COLLECTION, key: { ownerId: 1 } },
 ];
 
 /**

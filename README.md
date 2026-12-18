@@ -11,6 +11,7 @@ Not affiliated with or endorsed by ppy Pty Ltd.
 - **Difficulty after mods:** every map is rated with the mods you played it with (rosu-pp, lazer rules) and kept, so a profile only computes maps it hasn't seen.
 - **Notes:** days to leave out (an off day, a new tablet), mod buckets whose chokes don't count, and how you rate each skill yourself. Your own rating is shown next to what scores say; it never changes the numbers.
 - **Maps:** `/maps` lists osu! standard maps (ranked, loved, graveyard, pending) by the skill they ask for most: aim, speed, stamina, accuracy, reading, precision or tech. Filter by status, stars, length and mods; each map links to osu!. `/me` picks maps for your weakest skill near your usual stars.
+- **Tournament training:** `/training` imports a mappool (pasted slots like `NM1 1234567`, or a public pools.haruhime.moe link) and shows how each map fits you: load, verdict and the skill that limits you, then a practice plan by skill. Save up to 20 pools and check your best score on each map since import.
 - **Accounts:** sign in with osu! through haruhime.moe. `/account` deletes your train notes once you type your username.
 - **Scout and match costs:** `/scout` puts two players side by side per skill and mod. `/matches` reads any osu! multiplayer match and shows each player's match cost (Bathbot, osu!plus, Flashlight or Elitebotix), red and blue totals and map wins.
 

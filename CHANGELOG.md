@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows
 - Notes on `/me`: off days to leave out, mod buckets whose chokes don't count, and a self-rating
   per skill shown next to what scores say.
 - "Delete my train data" on `/account`, and the hub's account export and delete fan-out.
+- Tournament training at `/training`: import a pool, see per-map fit and a practice plan, save pools and track practice.
 - train's own brand (hue 235): icons, link preview image and `/brand` from `@haruhimemoe/brand`.
 - Map skill catalog: `/maps` sorts ranked, loved, graveyard and pending maps by the skill they ask for most, filled by `POST /api/internal/catalog` (Bearer `CATALOG_SECRET`) or `bun run catalog`; `/me` suggests maps for your weakest skill.
 - Scout (`/scout/<a>/vs/<b>`): two players compared skill by skill and mod by mod; match costs (`/matches/<id>`) with four formulas, warmups, team totals and map wins.
