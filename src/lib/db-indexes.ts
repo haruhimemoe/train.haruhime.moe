@@ -5,17 +5,27 @@
  *       map_demands and adjustments are keyed by _id, which needs no index of its own.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import "server-only";
 import { ensureIndexes as buildIndexes, type IndexSpec } from "@haruhimemoe/next-kit/mongo";
 import { counterTtlIndex } from "@haruhimemoe/next-kit/server";
 import type { Db } from "mongodb";
-import { RATE_LIMITS_COLLECTION } from "@/constants/db";
+import {
+  POOL_PRACTICE_COLLECTION,
+  RATE_LIMITS_COLLECTION,
+  SAVED_POOLS_COLLECTION,
+} from "@/constants/db";
 
 /** Every index connectDb makes sure of. */
-export const RAW_INDEXES: readonly IndexSpec[] = [counterTtlIndex(RATE_LIMITS_COLLECTION)];
+export const RAW_INDEXES: readonly IndexSpec[] = [
+  counterTtlIndex(RATE_LIMITS_COLLECTION),
+  // training: a player's pools newest first; practice by pool and by owner (account delete).
+  { collection: SAVED_POOLS_COLLECTION, key: { ownerId: 1, importedAt: -1 } },
+  { collection: POOL_PRACTICE_COLLECTION, key: { poolId: 1 } },
+  { collection: POOL_PRACTICE_COLLECTION, key: { ownerId: 1 } },
+];
 
 /**
  * @function ensureIndexes

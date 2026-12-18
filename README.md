@@ -9,6 +9,7 @@ Not affiliated with or endorsed by ppy Pty Ltd.
 - **Profiles:** `/me` for you once signed in, `/u/<username>` for anyone. Per skill: rating, peak, spread, the scores left out as outliers, and a confidence. Per mod bucket: how many scores, typical stars and accuracy, and when you last played it.
 - **Difficulty after mods:** every map is rated with the mods you played it with (rosu-pp, lazer rules) and kept, so a profile only computes maps it hasn't seen.
 - **Notes:** days to leave out (an off day, a new tablet), mod buckets whose chokes don't count, and how you rate each skill yourself. Your own rating is shown next to what scores say; it never changes the numbers.
+- **Tournament training:** `/training` imports a mappool (pasted slots like `NM1 1234567`, or a public pools.haruhime.moe link) and shows how each map fits you: load, verdict and the skill that limits you, then a practice plan by skill. Save up to 20 pools and check your best score on each map since import.
 - **Accounts:** sign in with osu! through haruhime.moe. `/account` deletes your train notes once you type your username.
 
 ## Setup

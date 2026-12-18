@@ -72,9 +72,12 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 - `PUT /api/adjustments`: session, `refuseCrossSite`, strict body (`src/schemas/adjustments.ts`: at most 50 ranges, from before to), 20 a minute per user keyed `osu:<osuId>`, replaces the notes, 204.
 - Sign-in belongs to the haruhime.moe hub: `src/lib/auth.ts` reads the hub's session with next-kit's `createSessionReader` (zero writes; read-only on `identity`). `/signin` and `requireUser` redirect to the hub's `/api/signin/osu?next=<absolute train URL>`. Sign-out is `POST /api/signout` (`src/lib/signout.ts`).
 - "Delete my train data" (`DELETE /api/account`, 3 an hour) deletes the notes, the owned collections and the notes counters; map ratings aren't personal and stay. The hub's fan-out (`/api/internal/account/[op]`, Bearer `ACCOUNT_FANOUT_SECRET`) exports and deletes the same.
+- Training (`/training`, `src/services/training-*.ts`, `practice.ts`): pools parsed by `src/utils/pool-text.ts` (max 40 maps, 20 saved per player), fitted by `src/utils/training-fit.ts` (FM is the better of NM and HD); practice refresh calls `getBeatmapUserScores` per map through `osuBudget.gate(userSubject)`, skips maps checked in the last 10 minutes and stops partial when the gate says no.
 - `USER_ID_REFERENCES` is empty: train keys people by osu! ID.
 
 ## 10. Commits and PRs
 
 - Conventional Commits. Before pushing: `bun run check && bun run typecheck && bun run test && bun run standards && SKIP_ENV_VALIDATION=true bun run build`.
 - When a change affects conventions, update this file in the same PR.
+
+
