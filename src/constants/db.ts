@@ -3,7 +3,7 @@
  * @desc Collection names and query limits for train's database.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 /** Per-IP and per-account rate-limit counters (next-kit's limiter and osu! budget). */
@@ -14,6 +14,31 @@ export const MAP_DEMANDS_COLLECTION = "map_demands";
 
 /** A player's notes on their own scores: one row per osu! id. */
 export const ADJUSTMENTS_COLLECTION = "adjustments";
+
+/** The map skill catalog: one row per beatmap and mods ("<beatmapId>:<MODS>"). Not personal. */
+export const MAP_CATALOG_COLLECTION = "map_catalog";
+
+/** Where the catalog walk left off, one row per beatmap status. */
+export const CATALOG_CURSOR_COLLECTION = "catalog_cursor";
+
+/** Fetched osu! multiplayer matches, keyed by match id. */
+export const MATCH_CACHE_COLLECTION = "match_cache";
+
+/** Mappools a player imported for training, keyed by ownerId (osu! id). */
+export const SAVED_POOLS_COLLECTION = "saved_pools";
+
+/** A player's best score and attempts per saved pool map, keyed by ownerId (osu! id). */
+export const POOL_PRACTICE_COLLECTION = "pool_practice";
+
+/** Teams a player saved (their own and opponents), keyed by ownerId (osu! id). */
+export const TEAMS_COLLECTION = "teams";
+
+/** Collections with one owner's rows (ownerId = osu! id): exported and deleted with the account. */
+export const OWNED_COLLECTIONS = [
+  SAVED_POOLS_COLLECTION,
+  POOL_PRACTICE_COLLECTION,
+  TEAMS_COLLECTION,
+] as const;
 
 /** Collections holding an identity user id (none yet: train keys people by osu! id). */
 export const USER_ID_REFERENCES: readonly { collection: string; field: string }[] = [];

@@ -1,15 +1,16 @@
 /**
  * @file tests/integration/app/api/internal-account.test.ts
  * @desc /api/internal/account/[op]: the hub's account fan-out. 503 while ACCOUNT_FANOUT_SECRET is
- *       unset, 401 without it, 404 for an unknown op, export with the user's notes,
- *       delete removing them (and answering 204 again on a repeat).
+ *       unset, 401 without it, 404 for an unknown op, export with the user's notes and owned
+ *       rows (pools, practice, teams), delete removing them (and answering 204 again on a repeat).
  * @author David @dvhsh (https://dvh.sh)
  * @created Tue Oct 6, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/internal/account/[op]/route";
+import { getDb } from "@/lib/db";
 import { getAdjustments, saveAdjustments } from "@/services/adjustments";
 import { createTestUser } from "../../../helpers/auth";
 import { setupTestDb } from "../../../helpers/db";
@@ -51,12 +52,25 @@ describe("/api/internal/account/[op]", () => {
     vi.stubEnv("ACCOUNT_FANOUT_SECRET", SECRET);
     const user = await createTestUser(2);
     await saveAdjustments(user.osuId, { ignoreChokes: ["DT"] });
+    const db = getDb();
+    await db.collection("teams").insertMany([
+      { name: "mine", ownerId: user.osuId },
+      { name: "theirs", ownerId: user.osuId + 1 },
+    ]);
+    await db.collection("saved_pools").insertOne({ name: "pool", ownerId: user.osuId });
     const exported = await call("export", user.id);
     expect(exported.status).toBe(200);
-    expect(await exported.json()).toEqual({ adjustments: { ignoreChokes: ["DT"] } });
+    expect(await exported.json()).toMatchObject({
+      adjustments: { ignoreChokes: ["DT"] },
+      saved_pools: [{ name: "pool" }],
+      pool_practice: [],
+      teams: [{ name: "mine" }],
+    });
 
     expect((await call("delete", user.id)).status).toBe(204);
     expect(await getAdjustments(user.osuId)).toEqual({});
+    expect(await db.collection("teams").countDocuments({})).toBe(1);
+    expect(await db.collection("saved_pools").countDocuments({})).toBe(0);
     expect((await call("delete", user.id)).status).toBe(204);
   });
 });

@@ -1,0 +1,24 @@
+{
+  "train": {
+    "nav": {
+      "maps": "Maps",
+      "scout": "Scout",
+      "matches": "Matches",
+      "training": "Train",
+      "teams": "Teams"
+    },
+    "sections": {
+      "skills": "Skills",
+      "insights": "Insights",
+      "mapsForYou": "Maps for you"
+    },
+    "stub": {
+      "soon": "Coming soon."
+    },
+    "maps": {},
+    "insights": {},
+    "scout": {},
+    "training": {},
+    "teams": {}
+  }
+}

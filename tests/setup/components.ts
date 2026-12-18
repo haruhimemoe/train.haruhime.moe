@@ -3,10 +3,10 @@
  * @desc Setup for the jsdom "components" project: jest-dom matchers, DOM cleanup between tests,
  *       the Range measurements CodeMirror asks for (jsdom doesn't have them), and enough of
  *       <dialog>'s showModal/close for ui's ConfirmDialog (jsdom has neither), and next-intl
- *       translating from the English catalogs.
+ *       translating from the English catalogs with train's overlay merged over them.
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import "@testing-library/jest-dom/vitest";
@@ -64,4 +64,7 @@ beforeAll(async () => {
   const { loadMessages, NAMESPACES } = await import("@haruhimemoe/messages");
   for (const namespace of NAMESPACES)
     Object.assign(intl.messages, await loadMessages("en", namespace));
+  const { deepMerge } = await import("@/utils/merge-messages");
+  const { default: overlay } = await import("@/messages/overlay.json");
+  intl.messages = deepMerge(intl.messages, overlay);
 });

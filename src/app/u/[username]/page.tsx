@@ -3,15 +3,18 @@
  * @desc Any player's profile by osu! username (or id), read with their own saved notes. Never indexed: it changes with every score.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import { PageHeader } from "@haruhimemoe/ui";
 import type { Metadata } from "next";
-import { ProfileView } from "@/components/profile/ProfileView";
-import { loadProfile } from "@/lib/profile-request";
+import { ProfileSections } from "@/components/profile/ProfileSections";
+import { loadProfileWithSamples } from "@/lib/profile-request";
 
-type Params = { params: Promise<{ username: string }> };
+type Params = {
+  params: Promise<{ username: string }>;
+  searchParams: Promise<{ skill?: string }>;
+};
 
 /**
  * @function generateMetadata
@@ -28,15 +31,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * @param props {Params} the route's username
  * @returns {Promise<JSX.Element>} the player's profile
  */
-export default async function PlayerPage({ params }: Params) {
+export default async function PlayerPage({ params, searchParams }: Params) {
+  const skill = (await searchParams).skill;
   const username = decodeURIComponent((await params).username)
     .trim()
     .slice(0, 32);
-  const result = await loadProfile(username);
+  const result = await loadProfileWithSamples(username);
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={`${username}'s profile`} />
-      <ProfileView result={result} />
+      <ProfileSections result={result} skill={skill} />
     </div>
   );
 }

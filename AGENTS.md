@@ -8,6 +8,8 @@ train.haruhime.moe is an osu! skill profile. `/u/<username>` (anyone) and `/me` 
 
 **Temporary, review before launch:**
 - `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
+- `src/lib/osu-search.ts` calls osu!'s beatmapset search itself (client-credentials token, `beforeCall` first) because `@haruhimemoe/osu` 0.11.0 has none. Move it into `@haruhimemoe/osu` as `searchBeatmapsets` at its next release.
+- `src/messages/overlay.json` holds message keys not yet in the `train` catalog of `@haruhimemoe/messages` (English only). `src/i18n/request.ts` and `tests/setup/components.ts` merge it over the catalog with `deepMerge` (`src/utils/merge-messages.ts`). Each slice of the training platform (`docs/specs/2026-12-18-training-platform.md`) owns one key under `train` (`maps`, `insights`, `scout`, `training`, `teams`); `train.nav`, `train.sections` and `train.stub` are shared. Upstream it into the catalog later.
 - The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It joins the hub's tool list and `/account`'s connected apps at launch.
 
 ## 2. Layout
@@ -21,6 +23,7 @@ src/utils/          pure helpers (score to sample, rosu numbers to MapDemand, .o
 src/lib/            plumbing from @haruhimemoe/next-kit (db, auth, rate limits, route guards), rosu-pp (difficulty.ts),
                     .osu downloads (osu-files.ts), the profile request guard
 src/services/       database and osu! work: scores, demands (the map cache), profile, adjustments, account
+src/messages/       overlay.json, message keys merged over the train catalog (see section 1)
 src/schemas/        zod schemas (notes body, account delete, session user)
 content/legal/      MDX legal pages, registered in src/constants/content.ts
 tests/              unit/ (node), components/ (jsdom), integration/ (node + in-memory Mongo), helpers/, setup/
@@ -60,14 +63,15 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 - `getPlayerProfile` (`src/services/profile.ts`): `osuBudget.gate` (50 a minute across instances, 20 per IP) wraps every osu! call; a spent budget is `{ status: "busy" }`. Profile lookups also count 20 a minute per IP (`profileLookups`).
 - Scores: `fetchScores` (`src/services/scores.ts`) gets pinned, best and recent at once and keeps each score once, pinned first. Only `ruleset: "osu"` scores become samples.
 - Difficulty: `demandKey(beatmapId, mods)` sorts acronyms and drops mods that don't change difficulty (CL, NF, SD, PF, SO, TD, MR, AC, BG, MU); settings stay in the key. `getDemands` reads `map_demands` (`{ _id: key, map, maxCombo, computedAt }`), computes at most `MAX_NEW_MAPS_PER_PROFILE` (120) missing ones per request, 6 at a time, and reports the rest as `pending`. A map is downloaded from `https://osu.ppy.sh/osu/<id>` (5 MB cap, 15 s timeout), checked against the score's beatmap checksum, rated with `lazer: true`, and its length read from `[HitObjects]` (`playSeconds`), divided by the clock rate. Non-standard maps and maps with no objects are skipped.
+- `getProfileWithSamples` returns the profile plus its `samples` and `scores` (`ScoreMeta`: map names, mapper, stars per score), so pages that need more than the tables share one score fetch; `getPlayerProfile` is it without them. Pages load it through `loadProfileWithSamples` (`src/lib/profile-request.ts`, one profile lookup per call). `/u` and `/me` render `ProfileSections`: the tables, then slot components `src/components/insights/InsightsSection.tsx` and (own page only) `src/components/maps/MapsForYou.tsx`, filled by their slices.
 - `toMapDemand` clamps AR and OD to [-10, 13], CS to [0, 10] and slider factor to [0, 1], and scales BPM by the clock rate.
 
 ## 9. Notes, accounts and data
 
-- The database is always `train` (`DB_NAME` in `src/lib/db.ts`); collections `map_demands`, `adjustments` (`{ _id: osuId, adjustments, updatedAt }`), `rate_limits`. Server env comes from `src/env.ts` only. Never print a secret; never read `.env.local` in a tool call.
+- The database is always `train` (`DB_NAME` in `src/lib/db.ts`); collections `map_demands`, `adjustments` (`{ _id: osuId, adjustments, updatedAt }`), `rate_limits`, and for the training platform `map_catalog`, `catalog_cursor`, `match_cache`, `saved_pools`, `pool_practice`, `teams` (names in `src/constants/db.ts`). `saved_pools`, `pool_practice` and `teams` are `OWNED_COLLECTIONS` keyed by `ownerId` (osu! id): `src/services/owned.ts` exports and deletes them with the account. Server env comes from `src/env.ts` only. Never print a secret; never read `.env.local` in a tool call.
 - `PUT /api/adjustments`: session, `refuseCrossSite`, strict body (`src/schemas/adjustments.ts`: at most 50 ranges, from before to), 20 a minute per user keyed `osu:<osuId>`, replaces the notes, 204.
 - Sign-in belongs to the haruhime.moe hub: `src/lib/auth.ts` reads the hub's session with next-kit's `createSessionReader` (zero writes; read-only on `identity`). `/signin` and `requireUser` redirect to the hub's `/api/signin/osu?next=<absolute train URL>`. Sign-out is `POST /api/signout` (`src/lib/signout.ts`).
-- "Delete my train data" (`DELETE /api/account`, 3 an hour) deletes the notes and the notes counters; map ratings aren't personal and stay. The hub's fan-out (`/api/internal/account/[op]`, Bearer `ACCOUNT_FANOUT_SECRET`) exports and deletes the same.
+- "Delete my train data" (`DELETE /api/account`, 3 an hour) deletes the notes, the owned collections and the notes counters; map ratings aren't personal and stay. The hub's fan-out (`/api/internal/account/[op]`, Bearer `ACCOUNT_FANOUT_SECRET`) exports and deletes the same.
 - `USER_ID_REFERENCES` is empty: train keys people by osu! ID.
 
 ## 10. Commits and PRs

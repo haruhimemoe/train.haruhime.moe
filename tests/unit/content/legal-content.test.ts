@@ -4,7 +4,7 @@
  *       browser, the per-IP and per-account counters, what reports keep, and account deletion.
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Tue Oct 6, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import { readFileSync } from "node:fs";
@@ -29,7 +29,8 @@ describe("legal pages", () => {
     "keep only those numbers",
     "lookups count per IP address",
     "until you change or delete them",
-    "deletes your notes at once",
+    "deletes your notes, saved pools, practice records and teams at once",
+    "Pools, practice and teams",
     "`haruhime-signed-in`",
     "writes nothing to it",
   ])("privacy says %s", (clause) => {

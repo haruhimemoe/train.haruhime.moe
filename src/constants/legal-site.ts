@@ -3,7 +3,7 @@
  * @desc What train stores and who processes it, for next-kit's legal page templates.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import type { LegalSite } from "@haruhimemoe/next-kit/legal";
@@ -18,6 +18,14 @@ export const LEGAL_SITE: LegalSite = {
     {
       what: "Your notes on your scores, if you save them",
       why: "off-day ranges, mod groups whose chokes don't count, and how you rate your own skills, so your profile reads the way you asked",
+    },
+    {
+      what: "Your saved pools, practice records and teams, if you save them",
+      why: "osu! user IDs and beatmap IDs only (with your best score and tries per pool map, and a profile copy per team player for up to six hours), so you can train on a pool and plan a team",
+    },
+    {
+      what: "Looked-up matches and the map catalog",
+      why: "osu! multiplayer matches for up to 30 days and each public map's skill class; neither is about you",
     },
     {
       what: "Map difficulty",

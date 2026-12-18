@@ -3,7 +3,7 @@
  * @desc The content registry (next-kit's defineContent): the legal pages only. train has no docs or guides yet, so those sections ship no routes.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import { defineContent } from "@haruhimemoe/next-kit/docs";
@@ -18,7 +18,7 @@ export const CONTENT = defineContent({
     privacy: {
       title: "Privacy",
       description: "What train.haruhime.moe stores, why, and for how long.",
-      lastUpdated: "2026-12-16",
+      lastUpdated: "2026-12-18",
     },
     terms: {
       title: "Terms",

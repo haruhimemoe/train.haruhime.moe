@@ -3,7 +3,7 @@
  * @desc osu! API budgets, score fetch sizes, and how long fetched files and lookups are kept.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 /** Every osu! API call across instances: 50 a minute. */
@@ -34,3 +34,15 @@ export const MAX_NEW_MAPS_PER_PROFILE = 120;
 
 /** How many .osu files are fetched at once. */
 export const OSU_FILE_CONCURRENCY = 6;
+
+/** osu!'s beatmapset search (osu! standard only, filtered by status). */
+export const OSU_SEARCH_URL = "https://osu.ppy.sh/api/v2/beatmapsets/search";
+
+/** osu!'s OAuth token endpoint, for the client-credentials token search uses. */
+export const OSU_TOKEN_URL = "https://osu.ppy.sh/oauth/token";
+
+/** How long one search call may take. */
+export const OSU_SEARCH_TIMEOUT_MS = 15_000;
+
+/** Beatmapset statuses the catalog walks. */
+export const SEARCH_STATUSES = ["ranked", "loved", "graveyard", "pending"] as const;

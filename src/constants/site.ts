@@ -3,7 +3,7 @@
  * @desc train's identity, links, sign-in paths, and the header, account menu and footer links.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Fri Dec 18, 2026
  */
 
 import { SHARED_MARKER_COOKIE } from "@haruhimemoe/next-kit/auth-react";
@@ -57,6 +57,11 @@ type T = (key: string) => string;
 export const navLinks = (t: T): { href: string; label: string }[] => [
   { href: "/", label: t("nav.home") },
   { href: "/me", label: t("nav.profile") },
+  { href: "/maps", label: t("nav.maps") },
+  { href: "/scout", label: t("nav.scout") },
+  { href: "/matches", label: t("nav.matches") },
+  { href: "/training", label: t("nav.training") },
+  { href: "/teams", label: t("nav.teams") },
 ];
 
 /**
@@ -78,10 +83,7 @@ export const accountMenuItems = (t: T): { href: string; label: string }[] => [
 export const footerColumns = (t: T, common: T): SiteFooterColumn[] => [
   {
     title: "train",
-    items: [
-      { href: "/", label: t("nav.home") },
-      { href: "/me", label: t("nav.profile") },
-    ],
+    items: navLinks(t),
   },
   {
     title: common("footer.about"),
