@@ -1,0 +1,94 @@
+/**
+ * @file tests/unit/utils/catalog-query.test.ts
+ * @desc /maps params: unreadable values drop out, stars snap to 0.5 steps, the query combines
+ *       every filter, and links keep the filter without defaults.
+ * @author David @dvhsh (https://dvh.sh)
+ * @created Fri Dec 18, 2026
+ * @modified Fri Dec 18, 2026
+ */
+
+import { describe, expect, it } from "vitest";
+import { catalogHref, catalogQuery, parseCatalogFilter, parseStars } from "@/utils/catalog-query";
+
+describe("parseCatalogFilter", () => {
+  it("reads every filter and drops what it can't read", () => {
+    expect(
+      parseCatalogFilter({
+        skill: "aim",
+        status: "loved",
+        stars: "5-6",
+        length: "long",
+        mods: "dt",
+        page: "3",
+      }),
+    ).toEqual({
+      skill: "aim",
+      status: "loved",
+      stars: [5, 6],
+      length: "long",
+      mods: "DT",
+      page: 3,
+    });
+    expect(
+      parseCatalogFilter({
+        skill: "flow",
+        status: "qualified",
+        stars: "x",
+        length: "huge",
+        mods: "EZ",
+        page: "-2",
+      }),
+    ).toEqual({ skill: null, status: null, stars: null, length: null, mods: "NM", page: 1 });
+    expect(parseCatalogFilter({ skill: ["speed", "aim"] }).skill).toBe("speed");
+  });
+
+  it("snaps stars to half steps, low first, within range", () => {
+    expect(parseStars("6.3-5.1")).toEqual([5, 6.5]);
+    expect(parseStars("0-99")).toEqual([0, 15]);
+    expect(parseStars("5")).toBeNull();
+  });
+});
+
+describe("catalogQuery", () => {
+  it("combines the filters", () => {
+    expect(catalogQuery(parseCatalogFilter({}))).toEqual({ bucket: "NM" });
+    expect(
+      catalogQuery(
+        parseCatalogFilter({
+          skill: "tech",
+          status: "graveyard",
+          stars: "4-5",
+          length: "mid",
+          mods: "HR",
+        }),
+      ),
+    ).toEqual({
+      bucket: "HR",
+      "class.primary": "tech",
+      status: "graveyard",
+      stars: { $gte: 4, $lt: 5.005 },
+      lengthSec: { $gte: 90, $lt: 180 },
+    });
+    expect(catalogQuery(parseCatalogFilter({ length: "marathon" })).lengthSec).toEqual({
+      $gte: 300,
+    });
+  });
+});
+
+describe("catalogHref", () => {
+  it("keeps the filter and leaves defaults out", () => {
+    expect(catalogHref(parseCatalogFilter({}), 1)).toBe("/maps");
+    expect(
+      catalogHref(
+        parseCatalogFilter({
+          skill: "aim",
+          stars: "5-6",
+          mods: "DT",
+          status: "ranked",
+          length: "short",
+        }),
+        2,
+      ),
+    ).toBe("/maps?skill=aim&status=ranked&stars=5-6&length=short&mods=DT&page=2");
+  });
+});

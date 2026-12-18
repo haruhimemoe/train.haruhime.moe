@@ -15,7 +15,61 @@
     "stub": {
       "soon": "Coming soon."
     },
-    "maps": {},
+    "maps": {
+      "title": "Maps",
+      "lead": "osu! standard maps sorted by the skill they ask for most. Ranked, loved, graveyard and pending.",
+      "filters": {
+        "legend": "Filter maps",
+        "skill": "Skill",
+        "status": "Status",
+        "stars": "Stars",
+        "length": "Length",
+        "mods": "Mods",
+        "any": "Any",
+        "apply": "Show maps",
+        "clear": "Clear"
+      },
+      "skills": {
+        "aim": "Aim",
+        "speed": "Speed",
+        "stamina": "Stamina",
+        "accuracy": "Accuracy",
+        "reading": "Reading",
+        "precision": "Precision",
+        "tech": "Tech"
+      },
+      "statuses": {
+        "ranked": "Ranked",
+        "loved": "Loved",
+        "graveyard": "Graveyard",
+        "pending": "Pending"
+      },
+      "lengths": {
+        "short": "Short (under 1:30)",
+        "mid": "Mid (1:30 to 3:00)",
+        "long": "Long (3:00 to 5:00)",
+        "marathon": "Marathon (over 5:00)"
+      },
+      "table": {
+        "caption": "Maps",
+        "map": "Map",
+        "mapper": "Mapper",
+        "stars": "Stars",
+        "length": "Length",
+        "bpm": "BPM",
+        "skill": "Skill",
+        "open": "Open {name} on osu!"
+      },
+      "count": "{total, plural, one {# map} other {# maps}}",
+      "empty": "No maps match these filters.",
+      "forYou": {
+        "title": "Maps for your weak skill",
+        "lead": "Your lowest skill is {skill}. These {skill} maps sit near your usual stars and should push you without being out of reach.",
+        "noSkill": "Not enough scores yet to pick a weak skill.",
+        "none": "No {skill} maps near your level in the catalog yet.",
+        "browse": "Browse {skill} maps"
+      }
+    },
     "insights": {},
     "scout": {},
     "training": {},

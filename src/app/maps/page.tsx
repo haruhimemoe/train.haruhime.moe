@@ -1,28 +1,58 @@
 /**
  * @file src/app/maps/page.tsx
- * @desc /maps placeholder, so the header link lands somewhere. The maps slice replaces it.
+ * @desc /maps: the map skill catalog. Filters (skill, status, stars, length, mods) and the page
+ *       come from search params; 50 rows a page, easiest first, each linking to osu!.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Fri Dec 18, 2026
  */
 
-import { PageHeader, Text } from "@haruhimemoe/ui";
+import { EmptyState, PageHeader, Pagination, Text } from "@haruhimemoe/ui";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { MapsFilters } from "@/components/maps/MapsFilters";
+import { MapsTable } from "@/components/maps/MapsTable";
+import { CATALOG_PAGE_SIZE } from "@/constants/catalog";
+import { readCatalog } from "@/services/catalog-read";
+import { catalogHref, parseCatalogFilter, type RawParams } from "@/utils/catalog-query";
 
-/** Page metadata (not indexed until the page is built). */
-export const metadata: Metadata = { title: "Maps", robots: { index: false } };
+type Props = { searchParams: Promise<RawParams> };
+
+/** Page metadata. */
+export const metadata: Metadata = {
+  title: "Maps",
+  description: "osu! standard maps sorted by the skill they ask for most.",
+};
 
 /**
  * @function MapsPage
- * @returns {Promise<JSX.Element>} a placeholder
+ * @param props {Props} the filter as search params
+ * @returns {Promise<JSX.Element>} the filters, the count, the table and the pages
  */
-export default async function MapsPage() {
-  const t = await getTranslations("train");
+export default async function MapsPage({ searchParams }: Props) {
+  const filter = parseCatalogFilter(await searchParams);
+  const [t, { rows, total }] = await Promise.all([
+    getTranslations("train.maps"),
+    readCatalog(filter),
+  ]);
+  const pageCount = Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE));
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t("nav.maps")} />
-      <Text tone="muted">{t("stub.soon")}</Text>
+      <PageHeader title={t("title")} lead={t("lead")} />
+      <MapsFilters filter={filter} />
+      <Text tone="muted">{t("count", { total })}</Text>
+      {rows.length === 0 ? (
+        <EmptyState>{t("empty")}</EmptyState>
+      ) : (
+        <>
+          <MapsTable rows={rows} />
+          <Pagination
+            page={filter.page}
+            pageCount={pageCount}
+            hrefFor={(page) => catalogHref(filter, page)}
+          />
+        </>
+      )}
     </div>
   );
 }
