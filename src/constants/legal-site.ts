@@ -50,6 +50,7 @@ export const LEGAL_SITE: LegalSite = {
   ],
   cookies: [
     "haruhime.moe's session cookie (on .haruhime.moe) keeps you signed in; train only reads it. It's HttpOnly, so page scripts can't read it.",
+    "`tz`, set by train, holds your browser's time zone so play times show in your local hours. It lasts a year and holds nothing else.",
     "`haruhime-signed-in`, also set by haruhime.moe, tells the page to check whether you're signed in. Page scripts can read it, and it holds no personal data.",
   ],
   hosting:

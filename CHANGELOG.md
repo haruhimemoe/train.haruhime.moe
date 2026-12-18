@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Insights on `/u` and `/me`: skills in detail (`?skill=`, driver scores, monthly trend) and
+  when you play (weekday by hour, plays per week, mod use, star and length histograms, top
+  mappers), counted in the browser's time zone from a `tz` cookie.
 - osu! sign-in through the haruhime.moe hub.
 - Skill profiles at `/me` and `/u/<username>`: pinned, best and recent scores, difficulty after
   mods from rosu-pp, and `@haruhimemoe/analysis`'s per-skill rating, peak, spread, outliers and
