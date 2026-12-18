@@ -18,7 +18,6 @@ Arrow functions only in new code (`export const X = () => ...`); `function` stay
 **Temporary, review before launch:**
 - `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
 - `src/lib/osu-search.ts` calls osu!'s beatmapset search itself (client-credentials token, `beforeCall` first) because `@haruhimemoe/osu` 0.11.0 has none. Move it into `@haruhimemoe/osu` as `searchBeatmapsets` at its next release.
-- `src/messages/overlay.json` holds message keys not yet in the `train` catalog of `@haruhimemoe/messages` (English only). `src/i18n/request.ts` and `tests/setup/components.ts` merge it over the catalog with `deepMerge` (`src/utils/merge-messages.ts`). Each slice of the training platform (`docs/specs/2026-12-18-training-platform.md`) owns one key under `train` (`maps`, `insights`, `scout`, `training`, `teams`); `train.nav`, `train.sections` and `train.stub` are shared. Upstream it into the catalog later.
 - The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It joins the hub's tool list and `/account`'s connected apps at launch.
 
 ## 2. Layout
@@ -32,7 +31,6 @@ src/utils/          pure helpers (score to sample, rosu numbers to MapDemand, .o
 src/lib/            plumbing from @haruhimemoe/next-kit (db, auth, rate limits, route guards), rosu-pp (difficulty.ts),
                     .osu downloads (osu-files.ts), the profile request guard
 src/services/       database and osu! work: scores, demands (the map cache), profile, adjustments, account
-src/messages/       overlay.json, message keys merged over the train catalog (see section 1)
 src/schemas/        zod schemas (notes body, account delete, session user)
 content/legal/      MDX legal pages, registered in src/constants/content.ts
 tests/              unit/ (node), components/ (jsdom), integration/ (node + in-memory Mongo), helpers/, setup/

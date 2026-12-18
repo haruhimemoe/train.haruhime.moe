@@ -27,7 +27,7 @@
   "dependencies": {
     "@haruhimemoe/analysis": "file:../analysis",
     "@haruhimemoe/brand": "0.11.0",
-    "@haruhimemoe/messages": "0.2.12",
+    "@haruhimemoe/messages": "0.2.13",
     "@haruhimemoe/next-kit": "0.20.1",
     "@haruhimemoe/osu": "0.11.0",
     "@haruhimemoe/ui": "0.27.1",

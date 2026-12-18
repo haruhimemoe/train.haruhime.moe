@@ -20,7 +20,7 @@ const SHARED: Readonly<Record<string, string>> = {
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
   "@haruhimemoe/brand": "0.11.0",
-  "@haruhimemoe/messages": "0.2.12",
+  "@haruhimemoe/messages": "0.2.13",
 };
 
 // TEMPORARY: analysis is linked from a sibling checkout until it is on npm.
