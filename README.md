@@ -9,6 +9,7 @@ Not affiliated with or endorsed by ppy Pty Ltd.
 - **Profiles:** `/me` for you once signed in, `/u/<username>` for anyone. Per skill: rating, peak, spread, the scores left out as outliers, and a confidence. Per mod bucket: how many scores, typical stars and accuracy, and when you last played it.
 - **Difficulty after mods:** every map is rated with the mods you played it with (rosu-pp, lazer rules) and kept, so a profile only computes maps it hasn't seen.
 - **Notes:** days to leave out (an off day, a new tablet), mod buckets whose chokes don't count, and how you rate each skill yourself. Your own rating is shown next to what scores say; it never changes the numbers.
+- **Maps:** `/maps` lists osu! standard maps (ranked, loved, graveyard, pending) by the skill they ask for most: aim, speed, stamina, accuracy, reading, precision or tech. Filter by status, stars, length and mods; each map links to osu!. `/me` picks maps for your weakest skill near your usual stars.
 - **Accounts:** sign in with osu! through haruhime.moe. `/account` deletes your train notes once you type your username.
 
 ## Setup
@@ -26,7 +27,7 @@ train uses these shared haruhime.moe packages:
 - [`@haruhimemoe/analysis`](https://www.npmjs.com/package/@haruhimemoe/analysis): scores and maps after mods as samples, and the skill profile built from them (`buildProfile`), with the notes' schema.
 - [`@haruhimemoe/next-kit`](https://www.npmjs.com/package/@haruhimemoe/next-kit): JSON route helpers and rate limits in MongoDB (`/server`), env parsing (`/env`), the MongoDB client and its indexes (`/mongo`), the hub session reader (`/auth`) and the signed-in marker and account store for the browser (`/auth-react`), the hub's account export and delete fan-out (`/account`), SEO and llms.txt (`/seo`), the web app manifest and service worker (`/pwa`), the content registry for the legal pages (`/docs`), the legal convention (`/legal`), and the fake env and in-memory MongoDB the tests use (`/testing`).
 - [`@haruhimemoe/ui`](https://www.npmjs.com/package/@haruhimemoe/ui): the theme, tables, form fields, buttons, notices, the header, footer and page frame, the brand page, the MDX overrides (`/mdx`) and Markdown transforms (`/remark`).
-- [`@haruhimemoe/osu`](https://www.npmjs.com/package/@haruhimemoe/osu): the server client for users and scores, and score shapes and links (`/shapes`).
+- [`@haruhimemoe/osu`](https://www.npmjs.com/package/@haruhimemoe/osu): the server client for users and scores, and score shapes and links (`/shapes`), and map lengths, stars and BPM as text (`/format`).
 - [`@haruhimemoe/brand`](https://www.npmjs.com/package/@haruhimemoe/brand): what `/brand` shows (`/products`).
 - [`@haruhimemoe/messages`](https://www.npmjs.com/package/@haruhimemoe/messages): the shared words (nav, account menu, common copy), through next-intl.
 
