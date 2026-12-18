@@ -64,6 +64,7 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 - Scores: `fetchScores` (`src/services/scores.ts`) gets pinned, best and recent at once and keeps each score once, pinned first. Only `ruleset: "osu"` scores become samples.
 - Difficulty: `demandKey(beatmapId, mods)` sorts acronyms and drops mods that don't change difficulty (CL, NF, SD, PF, SO, TD, MR, AC, BG, MU); settings stay in the key. `getDemands` reads `map_demands` (`{ _id: key, map, maxCombo, computedAt }`), computes at most `MAX_NEW_MAPS_PER_PROFILE` (120) missing ones per request, 6 at a time, and reports the rest as `pending`. A map is downloaded from `https://osu.ppy.sh/osu/<id>` (5 MB cap, 15 s timeout), checked against the score's beatmap checksum, rated with `lazer: true`, and its length read from `[HitObjects]` (`playSeconds`), divided by the clock rate. Non-standard maps and maps with no objects are skipped.
 - `getProfileWithSamples` returns the profile plus its `samples` and `scores` (`ScoreMeta`: map names, mapper, stars per score), so pages that need more than the tables share one score fetch; `getPlayerProfile` is it without them. Pages load it through `loadProfileWithSamples` (`src/lib/profile-request.ts`, one profile lookup per call). `/u` and `/me` render `ProfileSections`: the tables, then slot components `src/components/insights/InsightsSection.tsx` and (own page only) `src/components/maps/MapsForYou.tsx`, filled by their slices.
+- Insights (`src/components/insights/`, `src/utils/play-times.ts`) read only `samples` and `scores`, never osu!. Play times count in the `tz` cookie's zone (set client-side by `TimeZoneCookie`, default UTC).
 - `toMapDemand` clamps AR and OD to [-10, 13], CS to [0, 10] and slider factor to [0, 1], and scales BPM by the clock rate.
 
 ## 9. Notes, accounts and data
@@ -78,3 +79,11 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 
 - Conventional Commits. Before pushing: `bun run check && bun run typecheck && bun run test && bun run standards && SKIP_ENV_VALIDATION=true bun run build`.
 - When a change affects conventions, update this file in the same PR.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
