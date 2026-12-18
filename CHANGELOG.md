@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
 - train's own brand (hue 235): icons, link preview image and `/brand` from `@haruhimemoe/brand`.
 - Map skill catalog: `/maps` sorts ranked, loved, graveyard and pending maps by the skill they ask for most, filled by `POST /api/internal/catalog` (Bearer `CATALOG_SECRET`) or `bun run catalog`; `/me` suggests maps for your weakest skill.
 - Scout (`/scout/<a>/vs/<b>`): two players compared skill by skill and mod by mod; match costs (`/matches/<id>`) with four formulas, warmups, team totals and map wins.
+- Teams at `/teams`: saved teams and opponents, skill coverage and weak spots, pool slot
+  assignment, and a pick and ban advisor with a draft simulator at `/teams/<id>/draft`.
 
 ### Changed
 

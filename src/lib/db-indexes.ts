@@ -19,6 +19,7 @@ import {
   POOL_PRACTICE_COLLECTION,
   RATE_LIMITS_COLLECTION,
   SAVED_POOLS_COLLECTION,
+  TEAMS_COLLECTION,
 } from "@/constants/db";
 import { MATCH_CACHE_TTL_SECONDS } from "@/constants/matches";
 
@@ -44,6 +45,8 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
   { collection: SAVED_POOLS_COLLECTION, key: { ownerId: 1, importedAt: -1 } },
   { collection: POOL_PRACTICE_COLLECTION, key: { poolId: 1 } },
   { collection: POOL_PRACTICE_COLLECTION, key: { ownerId: 1 } },
+  // teams: a player's teams, last changed first.
+  { collection: TEAMS_COLLECTION, key: { ownerId: 1, updatedAt: -1 } },
 ];
 
 /**

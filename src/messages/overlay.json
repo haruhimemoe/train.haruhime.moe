@@ -239,6 +239,103 @@
       "fromPools": "From pools.haruhime.moe",
       "previewFor": "{username} on {name}"
     },
-    "teams": {}
+    "teams": {
+      "title": "Teams",
+      "lead": "Save your team and the teams you play against. See who covers each skill, who should play each map, and what to pick and ban.",
+      "empty": "No teams yet. Make one below.",
+      "yours": "Your teams",
+      "create": "New team",
+      "kind": {
+        "ours": "Ours",
+        "opponent": "Opponent"
+      },
+      "players": "{count, plural, one {# player} other {# players}}",
+      "form": {
+        "name": "Team name",
+        "kind": "Whose team",
+        "members": "osu! usernames",
+        "membersHint": "2 to 8 players, one per line.",
+        "save": "Save team",
+        "saving": "Saving…",
+        "saved": "Saved.",
+        "failed": "Saving failed. Check the names and try again."
+      },
+      "delete": {
+        "button": "Delete team",
+        "confirm": "Delete for good",
+        "cancel": "Keep it",
+        "failed": "Deleting failed. Try again."
+      },
+      "edit": "Edit team",
+      "loading": "{count, plural, one {# player is still being read. Reload the page in a moment for them.} other {# players are still being read. Reload the page for the next one.}}",
+      "busy": "osu! is busy right now, so nobody new was read. Try again in a minute.",
+      "noScores": "No osu! standard scores to read for: {names}",
+      "noMembers": "Nobody on this team has a profile yet. Reload the page to read the first player.",
+      "coverage": {
+        "title": "Skill coverage",
+        "skill": "Skill",
+        "best": "Best",
+        "holder": "Held by",
+        "mean": "Team average",
+        "weak": "Weak spot",
+        "weakNote": "A weak spot is a skill where even your best player is 10% or more under the team's usual level.",
+        "noWeak": "No weak spots: every skill is near the team's level.",
+        "buckets": "Mods",
+        "bucket": "Mod",
+        "stars": "Best stars"
+      },
+      "roster": {
+        "title": "Players",
+        "player": "Player"
+      },
+      "pool": {
+        "title": "Who plays what",
+        "label": "Saved pool",
+        "choose": "Show",
+        "none": "Pick a pool",
+        "noPools": "No saved pools yet. Import one on the Train page first.",
+        "missing": "That pool is gone or not yours.",
+        "pending": "{count, plural, one {# map isn't rated yet. Reload in a moment.} other {# maps aren't rated yet. Reload in a moment.}}",
+        "perMap": "{count, plural, one {# player per map} other {# players per map}}"
+      },
+      "assign": {
+        "slot": "Map",
+        "players": "Players",
+        "load": "Load",
+        "note": "Load is how much of the players' reach the map asks for. Under 100% fits, over 100% is a stretch. No player gets more than 60% of the maps when someone else can take them."
+      },
+      "draft": {
+        "link": "Draft against a team",
+        "title": "Draft",
+        "lead": "Pick an opponent and a pool. Advice updates after every step.",
+        "opponent": "Opponent",
+        "noOpponents": "Save an opponent team first.",
+        "sameTeam": "Pick a different team.",
+        "advice": "Advice",
+        "ban": "Ban {key}",
+        "pick": "Pick {key}",
+        "noneOpen": "No maps left to pick or ban.",
+        "board": "Open maps",
+        "slot": "Map",
+        "ours": "Our load",
+        "theirs": "Their load",
+        "edge": "Edge",
+        "edgeNote": "Edge is their load minus ours. Positive means the map favours you.",
+        "side": "Side",
+        "action": "Action",
+        "us": "Us",
+        "them": "Them",
+        "banAction": "Ban",
+        "pickAction": "Pick",
+        "take": "{action} {key}",
+        "history": "Steps so far",
+        "noSteps": "No steps yet.",
+        "undo": "Undo last",
+        "reset": "Start over",
+        "reserved": "Tiebreaker, not pickable: {keys}",
+        "waitingBoth": "Both teams need at least one player with a profile. Open each team's page to read them."
+      },
+      "back": "All teams"
+    }
   }
 }
