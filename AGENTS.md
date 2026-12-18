@@ -6,6 +6,15 @@ Rules for any agent (or human) working in this repo. Authoritative; `CLAUDE.md` 
 
 train.haruhime.moe is an osu! skill profile. `/u/<username>` (anyone) and `/me` (signed in) read the player's pinned (100), best (100) and recent (50, fails included) osu! standard scores, rate each unique (beatmap, mods) after mods with rosu-pp-js, turn each score into an `@haruhimemoe/analysis` sample and render `buildProfile`: per skill rating, peak, spread, outliers and confidence; per mod bucket count, stars, accuracy and last played. Signed-in players keep notes that feed `buildProfile`'s adjustments. No public API and no API keys.
 
+The training platform (`docs/specs/2026-12-18-training-platform.md`) adds, by route:
+- `/maps`: the map catalog by skill, status (ranked, loved, graveyard, pending), stars and length; `/me` suggests maps for the weakest skill.
+- `/u` and `/me` insights: skills in detail (`?skill=`) and when you play (weekday by hour, plays per week, mods, stars, length, mappers).
+- `/scout/<a>/vs/<b>`: two players compared by skill and mod bucket. `/matches/<id>`: match costs, warmups, team totals.
+- `/training`: import a pool (text or a pools.haruhime.moe id), preview it for anyone (`/training/preview`), save it (signed in) and track practice per map (`/training/<id>`).
+- `/teams`: saved teams, skill coverage, slot assignment, and a pick and ban advisor at `/teams/<id>/draft`.
+
+Arrow functions only in new code (`export const X = () => ...`); `function` stays only in older files and default-export pages that already use it.
+
 **Temporary, review before launch:**
 - `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
 - `src/lib/osu-search.ts` calls osu!'s beatmapset search itself (client-credentials token, `beforeCall` first) because `@haruhimemoe/osu` 0.11.0 has none. Move it into `@haruhimemoe/osu` as `searchBeatmapsets` at its next release.
@@ -16,7 +25,7 @@ train.haruhime.moe is an osu! skill profile. `/u/<username>` (anyone) and `/me` 
 
 ```
 src/app/            routes only (thin; compose components)
-src/components/     feature folders (account/, home/, layout/, profile/); primitives from @haruhimemoe/ui
+src/components/     feature folders (account/, home/, insights/, layout/, maps/, matches/, profile/, scout/, teams/, training/); primitives from @haruhimemoe/ui
 src/constants/      static data (site, content registry, db names, api limits, osu limits, profile copy)
 src/content/        load.ts: one MDX loader per legal page
 src/utils/          pure helpers (score to sample, rosu numbers to MapDemand, .osu play length, formatting, notes form)
