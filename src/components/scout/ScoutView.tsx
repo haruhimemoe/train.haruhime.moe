@@ -1,0 +1,111 @@
+/**
+ * @file src/components/scout/ScoutView.tsx
+ * @desc A scout between two loaded profiles: a summary line, the skill edges and the mod bucket edges from compareProfiles. Either player without a profile shows why instead.
+ * @author David @dvhsh (https://dvh.sh)
+ * @created Fri Dec 18, 2026
+ * @modified Fri Dec 18, 2026
+ */
+
+import { BUCKETS, compareProfiles, SKILLS } from "@haruhimemoe/analysis";
+import { Card, EmptyState, ModBadge, Text } from "@haruhimemoe/ui";
+import { getTranslations } from "next-intl/server";
+import { type EdgeRow, EdgeTable } from "@/components/scout/EdgeTable";
+import { BUCKET_COPY, SKILL_COPY } from "@/constants/profile";
+import type { ProfileWithSamples } from "@/services/profile";
+
+/** Both players' profiles and the names typed for them. */
+export type ScoutViewProps = {
+  a: { name: string; result: ProfileWithSamples };
+  b: { name: string; result: ProfileWithSamples };
+};
+
+/**
+ * @function ScoutView
+ * @param props {ScoutViewProps} the two profiles
+ * @returns {Promise<JSX.Element>} the comparison, or why it can't be made
+ */
+export const ScoutView = async ({ a, b }: ScoutViewProps) => {
+  const t = await getTranslations("train.scout");
+  if (a.result.status === "busy" || b.result.status === "busy") {
+    return <EmptyState title={t("busyTitle")}>{t("busy")}</EmptyState>;
+  }
+  for (const side of [a, b]) {
+    if (side.result.status === "no-user") {
+      return <EmptyState title={t("cannotCompare")}>{t("noUser", { name: side.name })}</EmptyState>;
+    }
+    if (side.result.status === "no-scores") {
+      const name = side.result.user.username;
+      return <EmptyState title={t("cannotCompare")}>{t("noScores", { name })}</EmptyState>;
+    }
+  }
+  if (a.result.status !== "ok" || b.result.status !== "ok") return null;
+  const nameA = a.result.user.username;
+  const nameB = b.result.user.username;
+  const comparison = compareProfiles(a.result.profile, b.result.profile);
+  const skillRows: EdgeRow[] = SKILLS.map((skill) => ({
+    key: skill,
+    label: SKILL_COPY[skill].name,
+    edge: comparison.skills[skill],
+  }));
+  const bucketRows = BUCKETS.flatMap((bucket): EdgeRow[] => {
+    const edge = comparison.buckets[bucket];
+    if (!edge) return [];
+    const label = (
+      <span key={bucket} className="flex items-center gap-2">
+        <ModBadge mod={bucket} />
+        <span className="font-normal">{BUCKET_COPY[bucket]}</span>
+      </span>
+    );
+    return [{ key: bucket, label, edge }];
+  });
+  const all = [...skillRows, ...bucketRows];
+  const count = (side: "a" | "b" | "even") => all.filter((r) => r.edge.favours === side).length;
+  const labels = { gap: t("gap"), favours: t("favours"), even: t("even") };
+  return (
+    <div className="flex flex-col gap-6">
+      <Text>
+        {t("summary", {
+          a: nameA,
+          b: nameB,
+          aCount: count("a"),
+          bCount: count("b"),
+          even: count("even"),
+        })}
+      </Text>
+      <Card title={t("skills")}>
+        <div className="flex flex-col gap-2">
+          <EdgeTable
+            caption={t("skills")}
+            first={t("skill")}
+            a={nameA}
+            b={nameB}
+            rows={skillRows}
+            labels={labels}
+          />
+          <Text size="sm" tone="muted">
+            {t("skillsNote")}
+          </Text>
+        </div>
+      </Card>
+      <Card title={t("buckets")}>
+        {bucketRows.length === 0 ? (
+          <Text tone="muted">{t("noBuckets")}</Text>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <EdgeTable
+              caption={t("buckets")}
+              first={t("mods")}
+              a={nameA}
+              b={nameB}
+              rows={bucketRows}
+              labels={labels}
+            />
+            <Text size="sm" tone="muted">
+              {t("bucketsNote")}
+            </Text>
+          </div>
+        )}
+      </Card>
+    </div>
+  );
+};

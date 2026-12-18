@@ -12,6 +12,7 @@ Not affiliated with or endorsed by ppy Pty Ltd.
 - **Notes:** days to leave out (an off day, a new tablet), mod buckets whose chokes don't count, and how you rate each skill yourself. Your own rating is shown next to what scores say; it never changes the numbers.
 - **Maps:** `/maps` lists osu! standard maps (ranked, loved, graveyard, pending) by the skill they ask for most: aim, speed, stamina, accuracy, reading, precision or tech. Filter by status, stars, length and mods; each map links to osu!. `/me` picks maps for your weakest skill near your usual stars.
 - **Accounts:** sign in with osu! through haruhime.moe. `/account` deletes your train notes once you type your username.
+- **Scout and match costs:** `/scout` puts two players side by side per skill and mod. `/matches` reads any osu! multiplayer match and shows each player's match cost (Bathbot, osu!plus, Flashlight or Elitebotix), red and blue totals and map wins.
 
 ## Setup
 
@@ -29,6 +30,7 @@ train uses these shared haruhime.moe packages:
 - [`@haruhimemoe/next-kit`](https://www.npmjs.com/package/@haruhimemoe/next-kit): JSON route helpers and rate limits in MongoDB (`/server`), env parsing (`/env`), the MongoDB client and its indexes (`/mongo`), the hub session reader (`/auth`) and the signed-in marker and account store for the browser (`/auth-react`), the hub's account export and delete fan-out (`/account`), SEO and llms.txt (`/seo`), the web app manifest and service worker (`/pwa`), the content registry for the legal pages (`/docs`), the legal convention (`/legal`), and the fake env and in-memory MongoDB the tests use (`/testing`).
 - [`@haruhimemoe/ui`](https://www.npmjs.com/package/@haruhimemoe/ui): the theme, tables, form fields, buttons, notices, the header, footer and page frame, the brand page, the MDX overrides (`/mdx`) and Markdown transforms (`/remark`).
 - [`@haruhimemoe/osu`](https://www.npmjs.com/package/@haruhimemoe/osu): the server client for users and scores, and score shapes and links (`/shapes`), and map lengths, stars and BPM as text (`/format`).
+- [`@haruhimemoe/osu`](https://www.npmjs.com/package/@haruhimemoe/osu): the server client for users and scores, and score shapes and links (`/shapes`), and match costs and map wins (`/match`).
 - [`@haruhimemoe/brand`](https://www.npmjs.com/package/@haruhimemoe/brand): what `/brand` shows (`/products`).
 - [`@haruhimemoe/messages`](https://www.npmjs.com/package/@haruhimemoe/messages): the shared words (nav, account menu, common copy), through next-intl.
 

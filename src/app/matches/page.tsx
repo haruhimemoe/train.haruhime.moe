@@ -1,28 +1,40 @@
 /**
  * @file src/app/matches/page.tsx
- * @desc /matches placeholder, so the header link lands somewhere. The matches slice replaces it.
+ * @desc /matches: the match form. With ?match= (an mp link or id) it opens /matches/<id>.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Fri Dec 18, 2026
  */
 
-import { PageHeader, Text } from "@haruhimemoe/ui";
+import { PageHeader } from "@haruhimemoe/ui";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { MatchForm } from "@/components/matches/MatchForm";
+import { readMatchInput } from "@/utils/match-report";
 
-/** Page metadata (not indexed until the page is built). */
-export const metadata: Metadata = { title: "Matches", robots: { index: false } };
+type Props = { searchParams: Promise<{ match?: string }> };
+
+/** Page metadata. */
+export const metadata: Metadata = {
+  title: "Matches",
+  description: "Match costs for any osu! multiplayer match.",
+};
 
 /**
  * @function MatchesPage
- * @returns {Promise<JSX.Element>} a placeholder
+ * @param props {Props} the typed match, if any
+ * @returns {Promise<JSX.Element>} the form, or a redirect to the match
  */
-export default async function MatchesPage() {
-  const t = await getTranslations("train");
+export default async function MatchesPage({ searchParams }: Props) {
+  const { match } = await searchParams;
+  const id = readMatchInput(match);
+  if (id !== null) redirect(`/matches/${id}`);
+  const t = await getTranslations("train.scout.matches");
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t("nav.matches")} />
-      <Text tone="muted">{t("stub.soon")}</Text>
+      <PageHeader title={t("title")} lead={t("intro")} />
+      <MatchForm value={match} invalid={match !== undefined} />
     </div>
   );
 }

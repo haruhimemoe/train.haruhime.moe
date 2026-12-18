@@ -74,6 +74,7 @@ osu!-web look from `@haruhimemoe/ui`; `src/app/globals.css` pins `--hue: 235` an
 - Sign-in belongs to the haruhime.moe hub: `src/lib/auth.ts` reads the hub's session with next-kit's `createSessionReader` (zero writes; read-only on `identity`). `/signin` and `requireUser` redirect to the hub's `/api/signin/osu?next=<absolute train URL>`. Sign-out is `POST /api/signout` (`src/lib/signout.ts`).
 - "Delete my train data" (`DELETE /api/account`, 3 an hour) deletes the notes, the owned collections and the notes counters; map ratings aren't personal and stay. The hub's fan-out (`/api/internal/account/[op]`, Bearer `ACCOUNT_FANOUT_SECRET`) exports and deletes the same.
 - `USER_ID_REFERENCES` is empty: train keys people by osu! ID.
+- Scout: `/scout/<a>/vs/<b>` is two `loadProfileWithSamples` calls (two lookups) into `compareProfiles`. Matches: `loadMatch` (`src/services/matches.ts`) caches in `match_cache` (TTL 30 days on `fetchedAt`; finished matches never refetched, unfinished after 60 s, 10 pages max, `osuBudget` per page); costs come from `@haruhimemoe/osu/match` `matchCosts`, never re-implemented.
 
 - Map catalog (maps slice): `runCatalog` (`src/services/catalog.ts`) walks osu!'s search per status from `catalog_cursor` under `osuBudget.gate("catalog")` (20 a minute), at most 100 downloads a run, and stores NM/HD/HR/DT rows in `map_catalog`; `POST /api/internal/catalog` (Bearer `CATALOG_SECRET`, 404 while unset; cron every 10 minutes suggested) and `bun run catalog` run it.
 

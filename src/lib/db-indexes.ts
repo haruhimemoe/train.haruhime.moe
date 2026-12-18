@@ -1,8 +1,8 @@
 /**
  * @file src/lib/db-indexes.ts
  * @desc Indexes on train's collections, built with next-kit's ensureIndexes (each on its own,
- *       logged and skipped when it can't build, never thrown): the TTL on rate-limit counters, and map_catalog's
- *       filter indexes.
+ *       logged and skipped when it can't build, never thrown): the TTL on rate-limit counters and on cached matches,
+ *       and map_catalog's filter indexes.
  *       map_demands and adjustments are keyed by _id, which needs no index of its own.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
@@ -13,7 +13,12 @@ import "server-only";
 import { ensureIndexes as buildIndexes, type IndexSpec } from "@haruhimemoe/next-kit/mongo";
 import { counterTtlIndex } from "@haruhimemoe/next-kit/server";
 import type { Db } from "mongodb";
-import { MAP_CATALOG_COLLECTION, RATE_LIMITS_COLLECTION } from "@/constants/db";
+import {
+  MAP_CATALOG_COLLECTION,
+  MATCH_CACHE_COLLECTION,
+  RATE_LIMITS_COLLECTION,
+} from "@/constants/db";
+import { MATCH_CACHE_TTL_SECONDS } from "@/constants/matches";
 
 /** Every index connectDb makes sure of. */
 export const RAW_INDEXES: readonly IndexSpec[] = [
@@ -27,6 +32,12 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
       { beatmapId: 1 },
     ] as const
   ).map((key) => ({ collection: MAP_CATALOG_COLLECTION, key })),
+  // scout: cached matches go 30 days after they were read.
+  {
+    collection: MATCH_CACHE_COLLECTION,
+    key: { fetchedAt: 1 },
+    expireAfterSeconds: MATCH_CACHE_TTL_SECONDS,
+  },
 ];
 
 /**
