@@ -6,7 +6,7 @@
  *       first visit stays bounded; the rest wait for the next visit. Maps that fail are skipped.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -30,8 +30,8 @@ export type DemandWant = {
   checksum: string | null;
 };
 
-/** The maps found, and how many are left for a later visit. */
-export type DemandLookup = { found: Map<string, DemandRow>; pending: number };
+/** The maps found, how many are left for a later visit, and how many were downloaded now. */
+export type DemandLookup = { found: Map<string, DemandRow>; pending: number; tried: number };
 
 const compute = async (want: DemandWant): Promise<DemandRow | null> => {
   try {
@@ -50,10 +50,14 @@ const compute = async (want: DemandWant): Promise<DemandRow | null> => {
 /**
  * @function getDemands
  * @param wants {readonly DemandWant[]} the maps, one per key
+ * @param maxNew {number} the most maps worked out now (default MAX_NEW_MAPS_PER_PROFILE)
  * @returns {Promise<DemandLookup>} the cached and newly computed maps by key, and how many
  *          weren't tried this time
  */
-export const getDemands = async (wants: readonly DemandWant[]): Promise<DemandLookup> => {
+export const getDemands = async (
+  wants: readonly DemandWant[],
+  maxNew: number = MAX_NEW_MAPS_PER_PROFILE,
+): Promise<DemandLookup> => {
   const db = await connectedDb();
   const rows = db.collection<DemandRow>(MAP_DEMANDS_COLLECTION);
   const unique = [...new Map(wants.map((w) => [w.key, w])).values()];
@@ -62,7 +66,7 @@ export const getDemands = async (wants: readonly DemandWant[]): Promise<DemandLo
     .toArray();
   const found = new Map(cached.map((row) => [row._id, row]));
   const missing = unique.filter((w) => !found.has(w.key));
-  const now = missing.slice(0, MAX_NEW_MAPS_PER_PROFILE);
+  const now = missing.slice(0, Math.max(0, maxNew));
   for (let i = 0; i < now.length; i += OSU_FILE_CONCURRENCY) {
     const batch = await Promise.all(now.slice(i, i + OSU_FILE_CONCURRENCY).map(compute));
     for (const row of batch) {
@@ -71,5 +75,5 @@ export const getDemands = async (wants: readonly DemandWant[]): Promise<DemandLo
       await rows.replaceOne({ _id: row._id }, row, { upsert: true });
     }
   }
-  return { found, pending: missing.length - now.length };
+  return { found, pending: missing.length - now.length, tried: now.length };
 };

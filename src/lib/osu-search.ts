@@ -73,7 +73,12 @@ export const resetSearchToken = (): void => {
   token = null;
 };
 
-const accessToken = async (): Promise<string> => {
+/**
+ * @function accessToken
+ * @returns {Promise<string>} the client-credentials token, cached until a minute before it
+ *          expires (search and the most played reader share it)
+ */
+export const accessToken = async (): Promise<string> => {
   if (token && token.until > Date.now()) return token.value;
   const env = getServerEnv();
   const response = await fetch(OSU_TOKEN_URL, {

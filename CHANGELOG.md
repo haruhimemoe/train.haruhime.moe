@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- More plays on profiles: a background read pulls your most played maps and your scores on
+  each (loved and graveyard too), with live progress ("Reading 40 of 120 maps") instead of
+  the Busy notice.
 - Insights on `/u` and `/me`: skills in detail (`?skill=`, driver scores, monthly trend) and
   when you play (weekday by hour, plays per week, mod use, star and length histograms, top
   mappers), counted in the browser's time zone from a `tz` cookie.

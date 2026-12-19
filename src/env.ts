@@ -7,7 +7,7 @@
  *       first use (not at import), so `next build` and the public pages build without them.
  *       SKIP_ENV_VALIDATION=true (CI) swaps missing values for placeholders nothing connects
  *       with, and a production server refuses that when a secret would be one of them.
- *       ADMIN_OSU_IDS, HUB_URL, HUB_COOKIE_DOMAIN, ACCOUNT_FANOUT_SECRET and CATALOG_SECRET are read on every
+ *       ADMIN_OSU_IDS, HUB_URL, HUB_COOKIE_DOMAIN, ACCOUNT_FANOUT_SECRET, CATALOG_SECRET and READS_SECRET are read on every
  *       call by their own getters. Errors name variables and never print values.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
@@ -54,6 +54,8 @@ export const HUB_COOKIE_DOMAIN_KEY = "HUB_COOKIE_DOMAIN";
 export const ACCOUNT_FANOUT_SECRET_KEY = "ACCOUNT_FANOUT_SECRET";
 /** The map catalog cron's secret (POST /api/internal/catalog). */
 export const CATALOG_SECRET_KEY = "CATALOG_SECRET";
+/** The background score read cron's secret (POST /api/internal/reads). */
+export const READS_SECRET_KEY = "READS_SECRET";
 /** The variables read on every call, for .env.example's test. */
 export const OPTIONAL_ENV_KEYS = [
   ADMIN_OSU_IDS_KEY,
@@ -61,6 +63,7 @@ export const OPTIONAL_ENV_KEYS = [
   HUB_COOKIE_DOMAIN_KEY,
   ACCOUNT_FANOUT_SECRET_KEY,
   CATALOG_SECRET_KEY,
+  READS_SECRET_KEY,
 ] as const;
 
 const COOKIE_DOMAIN = /^\.[a-z0-9-]+(?:\.[a-z0-9-]+)*$/;
@@ -140,3 +143,10 @@ export const getAccountFanoutSecret = (): string | undefined =>
  *          route then answers 404)
  */
 export const getCatalogSecret = (): string | undefined => readOptional(CATALOG_SECRET_KEY);
+
+/**
+ * @function getReadsSecret
+ * @returns {string | undefined} READS_SECRET read now; undefined when unset (the reads route
+ *          then answers 404)
+ */
+export const getReadsSecret = (): string | undefined => readOptional(READS_SECRET_KEY);
