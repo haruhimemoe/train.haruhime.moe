@@ -7,7 +7,7 @@
  * @modified Sat Dec 19, 2026
  */
 
-import { StatList, Text } from "@haruhimemoe/ui";
+import { Progress, SectionHeading, StatList, Text } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import type { PeriodTotals } from "@/utils/period-calendar";
 import { goalMessageKey } from "@/utils/period-goals";
@@ -39,30 +39,25 @@ export const PeriodSummary = async ({ totals, streaks, daysLeft }: PeriodSummary
         ]}
       />
       <section className="flex flex-col gap-2" aria-labelledby="period-focus">
-        <h3 id="period-focus" className="font-semibold text-c1 text-sm">
+        <SectionHeading level={3} id="period-focus">
           {t("focus.title")}
-        </h3>
+        </SectionHeading>
         {totals.focus.length === 0 ? (
           <Text size="sm" tone="muted">
             {t("focus.empty")}
           </Text>
         ) : (
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-3">
             {totals.focus.map((f) => (
-              <li key={f.focus} className="flex flex-col gap-0.5">
-                <span className="text-c2 text-sm">
-                  {t("focus.item", {
+              <li key={f.focus}>
+                <Progress
+                  label={t("focus.item", {
                     focus: t(goalMessageKey(f.focus) as "other"),
                     minutes: f.minutes,
                     share: Math.round(f.share * 100),
                   })}
-                </span>
-                <span aria-hidden="true" className="h-1.5 rounded-full bg-b3">
-                  <span
-                    className="block h-full rounded-full bg-h1"
-                    style={{ width: `${Math.max(2, f.share * 100)}%` }}
-                  />
-                </span>
+                  value={f.share}
+                />
               </li>
             ))}
           </ul>

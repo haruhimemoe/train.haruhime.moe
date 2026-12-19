@@ -7,7 +7,7 @@
  * @modified Sat Dec 19, 2026
  */
 
-import { Disclosure, EmptyState, Text, TextLink } from "@haruhimemoe/ui";
+import { Disclosure, EmptyState, Surface, Text, TextLink } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import { DeleteButton } from "@/components/periods/DeleteButton";
 import { SessionForm } from "@/components/periods/SessionForm";
@@ -27,12 +27,14 @@ export const SessionList = async ({ period, sessions }: SessionListProps) => {
   const t = await getTranslations("train.periods");
   if (sessions.length === 0) return <EmptyState size="sm">{t("session.empty")}</EmptyState>;
   return (
-    <ul className="flex flex-col divide-y divide-b3">
+    <ul className="flex flex-col gap-2">
       {sessions.map((s, i) => (
-        <li
+        <Surface
+          as="li"
+          padding="md"
           key={s.id}
           id={sessions[i - 1]?.date === s.date ? undefined : `day-${s.date}`}
-          className="flex scroll-mt-20 flex-col gap-2 py-3"
+          className="flex scroll-mt-20 flex-col gap-2"
         >
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-semibold text-c1">{s.date}</span>
@@ -79,7 +81,7 @@ export const SessionList = async ({ period, sessions }: SessionListProps) => {
               />
             </div>
           </Disclosure>
-        </li>
+        </Surface>
       ))}
     </ul>
   );

@@ -3,11 +3,11 @@
  * @desc The practice plan on a training pool: per limiting skill the playable and stretch slots, easiest first.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
-import { type PracticePlan, SKILLS } from "@haruhimemoe/analysis";
-import { Text } from "@haruhimemoe/ui";
+import type { PracticePlan } from "@haruhimemoe/analysis";
+import { SectionHeading, Surface, Text } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { MapCell } from "@/components/training/MapCell";
 import { SKILL_COPY } from "@/constants/profile";
@@ -29,16 +29,18 @@ export type PracticePlanListProps = {
  */
 export const PracticePlanList = ({ plan, rows, metas }: PracticePlanListProps) => {
   const t = useTranslations("train.training");
-  const skills = SKILLS.filter((s) => (plan[s]?.length ?? 0) > 0);
+  const skills = Object.entries(plan).filter(([, fits]) => (fits?.length ?? 0) > 0);
   if (skills.length === 0) return <Text tone="muted">{t("planEmpty")}</Text>;
   const bySlot = new Map(rows.map((r) => [r.slot, r]));
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {skills.map((skill) => (
-        <section key={skill} className="flex flex-col gap-2">
-          <h3 className="font-bold">{SKILL_COPY[skill].name}</h3>
+      {skills.map(([skill, fits]) => (
+        <Surface as="section" padding="md" key={skill} className="flex flex-col gap-3">
+          <SectionHeading level={3}>
+            {(SKILL_COPY as Readonly<Record<string, { name: string }>>)[skill]?.name ?? skill}
+          </SectionHeading>
           <ol className="flex list-decimal flex-col gap-2 pl-5">
-            {(plan[skill] ?? []).map((fit) => {
+            {(fits ?? []).map((fit) => {
               const row = bySlot.get(fit.key);
               return row ? (
                 <li key={fit.key}>
@@ -51,7 +53,7 @@ export const PracticePlanList = ({ plan, rows, metas }: PracticePlanListProps) =
               ) : null;
             })}
           </ol>
-        </section>
+        </Surface>
       ))}
     </div>
   );
