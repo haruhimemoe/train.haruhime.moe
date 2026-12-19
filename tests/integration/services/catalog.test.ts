@@ -93,6 +93,18 @@ describe("runCatalog", () => {
     expect(run).toMatchObject({ processed: 3, rated: 0, skipped: 3 });
   });
 
+  it("writes sub-skill shares, and rates stored maps without them again (backfill)", async () => {
+    await runCatalog({ status: "ranked", maxCalls: 1, rate: fakeRater().rate });
+    const rows = getDb().collection("map_catalog");
+    const row = await rows.findOne({ _id: "11:NM" as never });
+    expect(row?.subShares?.aim?.jumps).toBeGreaterThan(0.3);
+    await rows.updateMany({ beatmapId: 12 }, { $unset: { subShares: "" } });
+    await getDb().collection("catalog_cursor").deleteMany({});
+    const again = fakeRater();
+    await runCatalog({ status: "ranked", maxCalls: 1, rate: again.rate });
+    expect(again.rated).toEqual([12]);
+  });
+
   it("stops at the download cap and searches the cut page again", async () => {
     const one = fakeRater();
     const cut = await runCatalog({ status: "ranked", maxDownloads: 2, rate: one.rate });

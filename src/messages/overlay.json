@@ -71,7 +71,80 @@
       "reassure": "This profile fills in as maps are rated. You can leave and come back.",
       "done": "All caught up. Loading the full profile."
     },
-    "subskills": {},
+    "subskills": {
+      "title": "Sub-skills",
+      "lead": "Each skill split by what the maps ask for. The index uses the same scale as the skill: 50 means you handle what maps at your usual star rating ask for.",
+      "empty": "Sub-skills show up once train has read the shape of some of your maps. It reads them as it rates new plays.",
+      "sub": "Sub-skill",
+      "rating": "Rating",
+      "index": "Index",
+      "scores": "Scores",
+      "noIndex": "not enough plays",
+      "drivers": "Scores behind {sub}",
+      "map": "Map",
+      "mods": "Mods",
+      "value": "Value",
+      "noDrivers": "No scores yet.",
+      "summary": "{skill}: {count, plural, one {# sub-skill} other {# sub-skills}}",
+      "filter": "Sub-skill",
+      "filterAny": "Any",
+      "names": {
+        "aim": {
+          "jumps": "Jumps",
+          "flow": "Flow",
+          "sliders": "Sliders"
+        },
+        "speed": {
+          "bursts": "Bursts",
+          "streams": "Streams",
+          "deathstreams": "Deathstreams"
+        },
+        "stamina": {
+          "sustained": "Sustained"
+        },
+        "accuracy": {
+          "od": "OD",
+          "rhythm": "Rhythm"
+        },
+        "reading": {
+          "lowAr": "Low AR",
+          "highAr": "High AR",
+          "hidden": "Hidden"
+        },
+        "precision": {
+          "smallCs": "Small CS",
+          "sharpAngles": "Sharp angles"
+        }
+      },
+      "lines": {
+        "aim": {
+          "jumps": "Big spaced jumps between notes",
+          "flow": "Smooth, wide-angle movement",
+          "sliders": "Slider paths and slider-heavy patterns"
+        },
+        "speed": {
+          "bursts": "Short runs of 3 to 8 quick notes",
+          "streams": "Runs of 9 to 32 notes",
+          "deathstreams": "Runs of 33 notes or more"
+        },
+        "stamina": {
+          "sustained": "Long maps that keep the pressure on"
+        },
+        "accuracy": {
+          "od": "Hitting on time at high OD",
+          "rhythm": "Changing snaps and uneven rhythm"
+        },
+        "reading": {
+          "lowAr": "Reading slow approach rates (below 9)",
+          "highAr": "Reading fast approach rates (10 and up)",
+          "hidden": "Reading with HD"
+        },
+        "precision": {
+          "smallCs": "Small circles (CS 5 and up)",
+          "sharpAngles": "Sharp back-and-forth angles"
+        }
+      }
+    },
     "charts": {},
     "periods": {}
   }

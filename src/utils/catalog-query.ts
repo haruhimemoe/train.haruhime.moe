@@ -7,7 +7,12 @@
  * @modified Fri Dec 18, 2026
  */
 
-import { MAP_CATEGORIES, type MapCategory } from "@haruhimemoe/analysis";
+import {
+  MAP_CATEGORIES,
+  type MapCategory,
+  SUB_SKILL_IDS,
+  type SubSkill,
+} from "@haruhimemoe/analysis";
 import {
   CATALOG_MODS,
   type CatalogMods,
@@ -27,8 +32,12 @@ export type CatalogFilter = {
   stars: readonly [number, number] | null;
   length: LengthBucket | null;
   mods: CatalogMods;
+  sub: SubSkill | null;
   page: number;
 };
+
+/** The share of its skill a sub-skill needs for ?sub= to keep a map. */
+export const MIN_SUB_SHARE = 0.3;
 
 /** Raw search params as Next.js passes them. */
 export type RawParams = Record<string, string | string[] | undefined>;
@@ -69,6 +78,7 @@ export const parseCatalogFilter = (params: RawParams): CatalogFilter => {
     stars: parseStars(one(params.stars)),
     length: pick(Object.keys(LENGTH_BUCKETS) as LengthBucket[], one(params.length)),
     mods: pick(CATALOG_MODS, one(params.mods)?.toUpperCase()) ?? "NM",
+    sub: pick(SUB_SKILL_IDS, one(params.sub)),
     page: Number.isFinite(page) && page > 1 ? Math.min(page, 10_000) : 1,
   };
 };
@@ -82,6 +92,7 @@ export const catalogQuery = (filter: CatalogFilter): Record<string, unknown> => 
   const query: Record<string, unknown> = { bucket: filter.mods };
   if (filter.skill) query["class.primary"] = filter.skill;
   if (filter.status) query.status = filter.status;
+  if (filter.sub) query[`subShares.${filter.sub}`] = { $gte: MIN_SUB_SHARE };
   if (filter.stars) query.stars = { $gte: filter.stars[0], $lt: filter.stars[1] + 0.005 };
   if (filter.length) {
     const [from, to] = LENGTH_BUCKETS[filter.length];
@@ -103,6 +114,7 @@ export const catalogHref = (filter: CatalogFilter, page: number): string => {
   if (filter.stars) params.set("stars", `${filter.stars[0]}-${filter.stars[1]}`);
   if (filter.length) params.set("length", filter.length);
   if (filter.mods !== "NM") params.set("mods", filter.mods);
+  if (filter.sub) params.set("sub", filter.sub);
   if (page > 1) params.set("page", String(page));
   const text = params.toString();
   return text ? `/maps?${text}` : "/maps";

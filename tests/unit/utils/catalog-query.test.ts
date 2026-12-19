@@ -19,6 +19,7 @@ describe("parseCatalogFilter", () => {
         stars: "5-6",
         length: "long",
         mods: "dt",
+        sub: "speed.streams",
         page: "3",
       }),
     ).toEqual({
@@ -27,6 +28,7 @@ describe("parseCatalogFilter", () => {
       stars: [5, 6],
       length: "long",
       mods: "DT",
+      sub: "speed.streams",
       page: 3,
     });
     expect(
@@ -36,9 +38,18 @@ describe("parseCatalogFilter", () => {
         stars: "x",
         length: "huge",
         mods: "EZ",
+        sub: "aim.wiggle",
         page: "-2",
       }),
-    ).toEqual({ skill: null, status: null, stars: null, length: null, mods: "NM", page: 1 });
+    ).toEqual({
+      skill: null,
+      status: null,
+      stars: null,
+      length: null,
+      mods: "NM",
+      sub: null,
+      page: 1,
+    });
     expect(parseCatalogFilter({ skill: ["speed", "aim"] }).skill).toBe("speed");
   });
 
@@ -46,6 +57,17 @@ describe("parseCatalogFilter", () => {
     expect(parseStars("6.3-5.1")).toEqual([5, 6.5]);
     expect(parseStars("0-99")).toEqual([0, 15]);
     expect(parseStars("5")).toBeNull();
+  });
+});
+
+describe("sub-skill filter", () => {
+  it("keeps maps where the sub-skill is at least 0.3 of its skill, and stays in links", () => {
+    const filter = parseCatalogFilter({ sub: "aim.jumps" });
+    expect(catalogQuery(filter)).toEqual({
+      bucket: "NM",
+      "subShares.aim.jumps": { $gte: 0.3 },
+    });
+    expect(catalogHref(filter, 2)).toBe("/maps?sub=aim.jumps&page=2");
   });
 });
 

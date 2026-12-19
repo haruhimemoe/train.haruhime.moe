@@ -14,6 +14,7 @@ import { MapsFilters } from "@/components/maps/MapsFilters";
 import { MapsTable } from "@/components/maps/MapsTable";
 import { CATALOG_PAGE_SIZE } from "@/constants/catalog";
 import { readCatalog } from "@/services/catalog-read";
+import { catalogHasSubShares } from "@/services/catalog-subs";
 import { catalogHref, parseCatalogFilter, type RawParams } from "@/utils/catalog-query";
 
 type Props = { searchParams: Promise<RawParams> };
@@ -31,15 +32,16 @@ export const metadata: Metadata = {
  */
 export default async function MapsPage({ searchParams }: Props) {
   const filter = parseCatalogFilter(await searchParams);
-  const [t, { rows, total }] = await Promise.all([
+  const [t, { rows, total }, subs] = await Promise.all([
     getTranslations("train.maps"),
     readCatalog(filter),
+    catalogHasSubShares(),
   ]);
   const pageCount = Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE));
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t("title")} lead={t("lead")} />
-      <MapsFilters filter={filter} />
+      <MapsFilters filter={filter} subs={subs || filter.sub !== null} />
       <Text tone="muted">{t("count", { total })}</Text>
       {rows.length === 0 ? (
         <EmptyState>{t("empty")}</EmptyState>

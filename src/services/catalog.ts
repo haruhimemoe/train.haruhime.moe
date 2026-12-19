@@ -5,7 +5,8 @@
  *       classifies them and upserts map_catalog rows. Each search page goes through the osu!
  *       budget under its own "catalog" subject (20 a minute, so users keep the rest of the
  *       global 50). The cursor is saved after each finished page; a page cut short by the
- *       download cap is searched again next run, and its stored maps are skipped.
+ *       download cap is searched again next run, and its stored maps are skipped. Stored maps
+ *       without sub-skill shares are rated again within the same download cap (backfill).
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Fri Dec 18, 2026
@@ -121,12 +122,16 @@ export const runCatalog = async (options: CatalogOptions = {}): Promise<CatalogR
     const stored = await rows
       .find(
         { _id: { $in: work.map((w) => catalogId(w.beatmapId, "NM")) } },
-        { projection: { beatmapId: 1, sourceUpdated: 1 } },
+        { projection: { beatmapId: 1, sourceUpdated: 1, subShares: 1 } },
       )
       .toArray();
     const known = new Map(stored.map((r) => [r.beatmapId, r.sourceUpdated]));
+    const shaped = new Set(stored.filter((r) => r.subShares).map((r) => r.beatmapId));
     const todo = work.filter(
-      (w) => !known.has(w.beatmapId) || isNewer(w.sourceUpdated, known.get(w.beatmapId)),
+      (w) =>
+        !known.has(w.beatmapId) ||
+        !shaped.has(w.beatmapId) ||
+        isNewer(w.sourceUpdated, known.get(w.beatmapId)),
     );
     run.processed += work.length - todo.length;
     run.skipped += work.length - todo.length;

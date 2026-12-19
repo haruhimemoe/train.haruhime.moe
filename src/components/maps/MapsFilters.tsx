@@ -1,32 +1,35 @@
 /**
  * @file src/components/maps/MapsFilters.tsx
  * @desc The /maps filters: a plain GET form (works without JavaScript) with skill, status,
- *       stars, length and mods. Submitting starts again from page 1.
+ *       stars, length and mods, plus a sub-skill once the catalog has shares. Submitting starts
+ *       again from page 1.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Fri Dec 18, 2026
  */
 
-import { MAP_CATEGORIES } from "@haruhimemoe/analysis";
+import { MAP_CATEGORIES, parentOf, SUB_SKILL_IDS } from "@haruhimemoe/analysis";
 import { Button, ButtonLink, Select } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { CATALOG_MODS, LENGTH_BUCKETS, type LengthBucket } from "@/constants/catalog";
 import { SEARCH_STATUSES } from "@/constants/osu";
+import { SKILL_COPY } from "@/constants/profile";
 import type { CatalogFilter } from "@/utils/catalog-query";
 
 /** Star ranges offered in the form ("min-max"); any 0.5 step works in the URL. */
 const STAR_RANGES = ["0-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-15"] as const;
 
-/** The current filter. */
-export type MapsFiltersProps = { filter: CatalogFilter };
+/** The current filter, and whether to offer the sub-skill filter. */
+export type MapsFiltersProps = { filter: CatalogFilter; subs?: boolean };
 
 /**
  * @function MapsFilters
  * @param props {MapsFiltersProps} the current filter, shown as the form's values
  * @returns {JSX.Element} the form
  */
-export const MapsFilters = ({ filter }: MapsFiltersProps) => {
+export const MapsFilters = ({ filter, subs = false }: MapsFiltersProps) => {
   const t = useTranslations("train.maps");
+  const ts = useTranslations("train.subskills");
   const stars = filter.stars ? `${filter.stars[0]}-${filter.stars[1]}` : "";
   const starOptions =
     STAR_RANGES.includes(stars as (typeof STAR_RANGES)[number]) || !stars
@@ -93,6 +96,16 @@ export const MapsFilters = ({ filter }: MapsFiltersProps) => {
           </option>
         ))}
       </Select>
+      {subs ? (
+        <Select id="maps-sub" name="sub" label={ts("filter")} defaultValue={filter.sub ?? ""}>
+          <option value="">{ts("filterAny")}</option>
+          {SUB_SKILL_IDS.map((id) => (
+            <option key={id} value={id}>
+              {`${SKILL_COPY[parentOf(id)].name}: ${ts(`names.${id}`)}`}
+            </option>
+          ))}
+        </Select>
+      ) : null}
       <div className="flex gap-2">
         <Button type="submit" variant="primary">
           {t("filters.apply")}

@@ -136,7 +136,7 @@ export const getProfileWithSamples = async (
     const row = found.get(s.key);
     const maxCombo = s.score.beatmap?.maxCombo ?? row?.maxCombo ?? 0;
     const sample = row ? toSample(s.score, s.source, row.map, maxCombo) : null;
-    return sample ? [sample] : [];
+    return sample ? [row?.shape ? { ...sample, shape: row.shape } : sample] : [];
   });
   const read = await noteRead(
     user,
