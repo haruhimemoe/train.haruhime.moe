@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Sub-skills on `/u` and `/me` (one expandable block per skill: rating, index, scores and the maps behind each), read from map shapes in the `.osu` files train already downloads, and a sub-skill filter on `/maps` (`?sub=`).
 - Insights on `/u` and `/me`: skills in detail (`?skill=`, driver scores, monthly trend) and
   when you play (weekday by hour, plays per week, mod use, star and length histograms, top
   mappers), counted in the browser's time zone from a `tz` cookie.

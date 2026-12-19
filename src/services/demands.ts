@@ -10,17 +10,24 @@
  */
 
 import "server-only";
-import type { MapDemand } from "@haruhimemoe/analysis";
+import type { MapDemand, MapShape } from "@haruhimemoe/analysis";
 import type { OsuMod } from "@haruhimemoe/osu/shapes";
 import { MAP_DEMANDS_COLLECTION, QUERY_TIME_MS } from "@/constants/db";
 import { MAX_NEW_MAPS_PER_PROFILE, OSU_FILE_CONCURRENCY } from "@/constants/osu";
 import { connectedDb } from "@/lib/db";
 import { computeDifficulty } from "@/lib/difficulty";
 import { fetchOsuFile } from "@/lib/osu-files";
+import { mapShape } from "@/utils/map-shape";
 import { toMapDemand } from "@/utils/samples";
 
-/** A cached map: its difficulty and max combo. */
-export type DemandRow = { _id: string; map: MapDemand; maxCombo: number; computedAt: Date };
+/** A cached map: its difficulty, max combo and (rows rated since sub-skills) its shape. */
+export type DemandRow = {
+  _id: string;
+  map: MapDemand;
+  maxCombo: number;
+  shape?: MapShape;
+  computedAt: Date;
+};
 
 /** One map to look up. */
 export type DemandWant = {
@@ -40,7 +47,14 @@ const compute = async (want: DemandWant): Promise<DemandRow | null> => {
     const difficulty = computeDifficulty(bytes, want.mods);
     const map = difficulty ? toMapDemand(difficulty.numbers) : null;
     if (!difficulty || !map) return null;
-    return { _id: want.key, map, maxCombo: difficulty.maxCombo, computedAt: new Date() };
+    const shape = mapShape(new TextDecoder().decode(bytes), difficulty.numbers.bpm);
+    return {
+      _id: want.key,
+      map,
+      maxCombo: difficulty.maxCombo,
+      ...(shape ? { shape } : {}),
+      computedAt: new Date(),
+    };
   } catch (error) {
     console.error(`[demands] ${want.key}`, error);
     return null;

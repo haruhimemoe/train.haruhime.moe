@@ -47,6 +47,19 @@ export const setOf = (id: number, beatmapIds: number[], status = "ranked") => ({
   })),
 });
 
+/** A jump-heavy map shape the fake rater gives every map. */
+export const SHAPE = {
+  jumpShare: 0.6,
+  flowShare: 0.1,
+  sliderShare: 0.2,
+  sharpShare: 0.3,
+  burstShare: 0.1,
+  streamShare: 0,
+  deathShare: 0,
+  longestRun: 6,
+  rhythmChange: 0.1,
+};
+
 export const fakeRater = () => {
   const rated: number[] = [];
   const rate: RateMap = async (beatmapId) => {
@@ -55,6 +68,7 @@ export const fakeRater = () => {
       NM: demandOf({ stars: 4 + (beatmapId % 10) / 10 }),
       HR: demandOf({ stars: 4.5, ar: 10 }),
       DT: demandOf({ stars: 6, bpm: 270 }),
+      shape: SHAPE,
     };
   };
   return { rated, rate };
