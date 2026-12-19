@@ -25,18 +25,18 @@ export type EnslowRow = {
   rank: string;
   total_score: number | null;
   legacy_total_score: number | null;
-  accuracy: number;
+  accuracy: number | null;
   max_combo: number | null;
   great: number | null;
   ok: number | null;
   meh: number | null;
   miss: number | null;
   mods_settings: unknown;
-  passed: number;
+  passed: number | null;
   is_perfect_combo: number | null;
-  ended_at: Date | string;
+  ended_at: Date | string | null;
   beatmapset_id: number;
-  version: string;
+  version: string | null;
   sr: number | null;
   title: string | null;
   artist: string | null;
@@ -73,7 +73,8 @@ const SQL = `SELECT s.event_id, s.beatmap_id, s.rank, s.total_score, s.legacy_to
 FROM scores s
 JOIN beatmaps b ON b.beatmap_id = s.beatmap_id
 LEFT JOIN beatmapsets bs ON bs.beatmapset_id = b.beatmapset_id
-WHERE s.user_id = ? AND s.ruleset = 'osu' AND s.passed = 1 AND s.event_id < ?
+WHERE s.user_id = ? AND s.ruleset = 'osu' AND s.passed = 1 AND s.accuracy IS NOT NULL
+  AND s.event_id < ?
 ORDER BY s.event_id DESC
 LIMIT ?`;
 
@@ -100,7 +101,7 @@ export const toEnslowScore = (row: EnslowRow, osuId: number): OsuScore => {
           m.settings ? { acronym: m.acronym, settings: m.settings } : { acronym: m.acronym },
         )
       : [],
-    accuracy: row.accuracy,
+    accuracy: row.accuracy ?? 0,
     maxCombo: count(row.max_combo),
     statistics: {
       great: count(row.great),
@@ -115,12 +116,12 @@ export const toEnslowScore = (row: EnslowRow, osuId: number): OsuScore => {
     legacyTotalScore: row.legacy_total_score,
     passed: row.passed === 1,
     perfectCombo: row.is_perfect_combo === 1,
-    endedAt: new Date(row.ended_at).toISOString(),
+    endedAt: new Date(row.ended_at ?? 0).toISOString(),
     weightedPp: null,
     beatmap: {
       beatmapId: row.beatmap_id,
       beatmapsetId: row.beatmapset_id,
-      version: row.version,
+      version: row.version ?? "",
       starRating: row.sr ?? 0,
       mode: "osu",
       checksum: null,
