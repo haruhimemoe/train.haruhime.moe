@@ -1,10 +1,10 @@
 /**
  * @file src/components/maps/MapsForYou.tsx
- * @desc The maps-for-you slot on /me: the player's lowest skill (confidence 0.3 or more), and up
+ * @desc The maps-for-you slot on /me: the player's lowest skill index (confidence 0.3 or more), and up
  *       to 10 catalog maps led by it near their usual stars that fit as playable or a stretch.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { Card, Text, TextLink } from "@haruhimemoe/ui";
@@ -25,9 +25,11 @@ export type MapsForYouProps = { result: Extract<ProfileWithSamples, { status: "o
  */
 export const MapsForYou = async ({ result }: MapsForYouProps) => {
   const t = await getTranslations("train.maps");
+  const ti = await getTranslations("train.index");
   const skill = weakSkill(result.profile);
+  const index = skill ? result.index?.skills[skill]?.index : undefined;
   const window = starWindow(result.profile);
-  if (!skill || !window)
+  if (!skill || !window || index === undefined)
     return (
       <Card title={t("forYou.title")}>
         <Text tone="muted">{t("forYou.noSkill")}</Text>
@@ -46,7 +48,9 @@ export const MapsForYou = async ({ result }: MapsForYouProps) => {
   return (
     <Card title={t("forYou.title")}>
       <div className="flex flex-col gap-3">
-        <Text tone="muted">{t("forYou.lead", { skill: name.toLowerCase() })}</Text>
+        <Text tone="muted">
+          {`${ti("weakest", { skill: name.toLowerCase(), index })} ${ti("mapsLead", { skill: name.toLowerCase() })}`}
+        </Text>
         {rows.length > 0 ? (
           <MapsTable rows={rows} />
         ) : (

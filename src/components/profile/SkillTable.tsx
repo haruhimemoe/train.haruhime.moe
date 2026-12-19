@@ -1,31 +1,35 @@
 /**
  * @file src/components/profile/SkillTable.tsx
- * @desc The skill table: per skill its rating, peak, spread, outliers left out, confidence, and the player's own rating when they gave one.
+ * @desc The skill table: per skill its index (0 to 100, when known), rating, peak, spread, outliers left out, confidence, and the player's own rating when they gave one.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
-import { SKILLS, type SkillRead } from "@haruhimemoe/analysis";
+import { SKILLS, type SkillIndex, type SkillRead } from "@haruhimemoe/analysis";
 import { Table, TBody, Td, Text, THead, Th } from "@haruhimemoe/ui";
 import { SKILL_COPY, SKILL_TABLE_NOTE } from "@/constants/profile";
 import { confidenceLabel, fixed, percent } from "@/utils/format";
 
-/** The profile's skill reads. */
-export type SkillTableProps = { skills: Readonly<Record<(typeof SKILLS)[number], SkillRead>> };
+/** The profile's skill reads and, when known, its skill index (0 to 100). */
+export type SkillTableProps = {
+  skills: Readonly<Record<(typeof SKILLS)[number], SkillRead>>;
+  index?: SkillIndex | null;
+};
 
 /**
  * @function SkillTable
  * @param props {SkillTableProps} the reads
  * @returns {JSX.Element} one row per skill, then what the columns mean
  */
-export function SkillTable({ skills }: SkillTableProps) {
+export function SkillTable({ skills, index = null }: SkillTableProps) {
   return (
     <div className="flex flex-col gap-2">
       <Table caption="Skills" hideCaption scrollLabel="Skills">
         <THead>
           <tr>
             <Th>Skill</Th>
+            {index ? <Th numeric>Index</Th> : null}
             <Th numeric>Rating</Th>
             <Th numeric>Peak</Th>
             <Th numeric>Spread</Th>
@@ -45,6 +49,7 @@ export function SkillTable({ skills }: SkillTableProps) {
                     {SKILL_COPY[skill].from}
                   </span>
                 </Th>
+                {index ? <Td numeric>{index.skills[skill]?.index ?? "-"}</Td> : null}
                 <Td numeric>{fixed(read.rating)}</Td>
                 <Td numeric>{fixed(read.peak)}</Td>
                 <Td numeric>{read.samples >= 4 ? percent(read.spread) : "-"}</Td>

@@ -1,15 +1,16 @@
 /**
  * @file src/components/scout/ScoutView.tsx
- * @desc A scout between two loaded profiles: a summary line, the skill edges and the mod bucket edges from compareProfiles. Either player without a profile shows why instead.
+ * @desc A scout between two loaded profiles: a summary line, the skill index overlay, the skill edges and the mod bucket edges from compareProfiles. Either player without a profile shows why instead.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { BUCKETS, compareProfiles, SKILLS } from "@haruhimemoe/analysis";
 import { Card, EmptyState, ModBadge, Text } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import { type EdgeRow, EdgeTable } from "@/components/scout/EdgeTable";
+import { ScoutRadar } from "@/components/scout/ScoutRadar";
 import { BUCKET_COPY, SKILL_COPY } from "@/constants/profile";
 import type { ProfileWithSamples } from "@/services/profile";
 
@@ -72,6 +73,10 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
           even: count("even"),
         })}
       </Text>
+      <ScoutRadar
+        a={{ name: nameA, profile: a.result.profile }}
+        b={{ name: nameB, profile: b.result.profile }}
+      />
       <Card title={t("skills")}>
         <div className="flex flex-col gap-2">
           <EdgeTable
