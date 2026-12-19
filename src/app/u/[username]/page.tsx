@@ -3,7 +3,7 @@
  * @desc Any player's profile by osu! username (or id), read with their own saved notes. Never indexed: it changes with every score.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { PageHeader } from "@haruhimemoe/ui";
@@ -21,17 +21,17 @@ type Params = {
  * @param props {Params} the route's username
  * @returns {Promise<Metadata>} the title, not indexed
  */
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export const generateMetadata = async ({ params }: Params): Promise<Metadata> => {
   const { username } = await params;
   return { title: `${decodeURIComponent(username)}'s profile`, robots: { index: false } };
-}
+};
 
 /**
  * @function PlayerPage
  * @param props {Params} the route's username
  * @returns {Promise<JSX.Element>} the player's profile
  */
-export default async function PlayerPage({ params, searchParams }: Params) {
+const PlayerPage = async ({ params, searchParams }: Params) => {
   const skill = (await searchParams).skill;
   const username = decodeURIComponent((await params).username)
     .trim()
@@ -43,4 +43,6 @@ export default async function PlayerPage({ params, searchParams }: Params) {
       <ProfileSections result={result} skill={skill} />
     </div>
   );
-}
+};
+
+export default PlayerPage;

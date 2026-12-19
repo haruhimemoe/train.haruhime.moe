@@ -4,7 +4,7 @@
  *       repo, sign-in or the account page) plus "Open my profile" and sign-out when signed in.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 "use client";
@@ -19,7 +19,7 @@ import { signOut, useAccount } from "@/lib/account";
  * @function AppPalette
  * @returns {JSX.Element} the palette, mounted once in the root layout
  */
-export function AppPalette() {
+export const AppPalette = () => {
   const t = useTranslations("train");
   const ui = uiLabels(useTranslations("ui"));
   const account = useAccount();
@@ -59,4 +59,4 @@ export function AppPalette() {
       label={ui.paletteProps.label}
     />
   );
-}
+};

@@ -5,7 +5,7 @@
  *       root layout) and the account menu (client-side, so public pages still read no cookies).
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { CommandPaletteButton, SiteHeader } from "@haruhimemoe/ui";
@@ -19,7 +19,7 @@ import { AccountMenu } from "@/lib/account";
  * @returns {JSX.Element} ui's SiteHeader with the wordmark, the nav, the palette button and the
  *          account menu
  */
-export function Header() {
+export const Header = () => {
   const t = useTranslations("train");
   const ui = useTranslations("ui");
   return (
@@ -46,4 +46,4 @@ export function Header() {
       }
     />
   );
-}
+};

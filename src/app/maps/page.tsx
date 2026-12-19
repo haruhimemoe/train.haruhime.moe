@@ -4,7 +4,7 @@
  *       come from search params; 50 rows a page, easiest first, each linking to osu!.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { EmptyState, PageHeader, Pagination, Text } from "@haruhimemoe/ui";
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
  * @param props {Props} the filter as search params
  * @returns {Promise<JSX.Element>} the filters, the count, the table and the pages
  */
-export default async function MapsPage({ searchParams }: Props) {
+const MapsPage = async ({ searchParams }: Props) => {
   const filter = parseCatalogFilter(await searchParams);
   const [t, { rows, total }, subs] = await Promise.all([
     getTranslations("train.maps"),
@@ -57,4 +57,6 @@ export default async function MapsPage({ searchParams }: Props) {
       )}
     </div>
   );
-}
+};
+
+export default MapsPage;

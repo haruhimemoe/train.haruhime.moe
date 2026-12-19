@@ -8,7 +8,7 @@
  */
 
 import type { Skill, SkillDriver, SubSkill, SubSkillRead } from "@haruhimemoe/analysis";
-import { Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
+import { Disclosure, Surface, Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { SKILL_COPY } from "@/constants/profile";
 import { fixed } from "@/utils/format";
@@ -52,20 +52,28 @@ const Drivers = ({
 /**
  * @function SubSkillGroup
  * @param props {SubSkillGroupProps} the skill and its sub-skill reads
- * @returns {JSX.Element} a details element, closed by default
+ * @returns {JSX.Element} a Disclosure in a Surface, closed by default
  */
 export const SubSkillGroup = ({ skill, reads, names }: SubSkillGroupProps) => {
   const t = useTranslations("train.subskills");
   const skillName = SKILL_COPY[skill].name;
   return (
-    <details className="group rounded-md border border-b4 bg-b2">
-      <summary className="flex cursor-pointer items-center justify-between gap-3 px-3 py-2 font-semibold text-c1 text-sm">
-        <span>{skillName}</span>
-        <span className="font-normal text-c3 text-xs">
-          {reads.map(([id, read]) => `${t(`names.${id}`)} ${read.index ?? "-"}`).join(" / ")}
-        </span>
-      </summary>
-      <div className="px-3 pb-3">
+    <Surface>
+      <Disclosure
+        summary={
+          <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span className="font-semibold text-c1">{skillName}</span>
+            <span className="font-normal text-c3 text-xs">
+              {reads
+                .map(
+                  ([id, read]) =>
+                    `${t(`names.${id}`)} ${read.index === null ? "-" : Math.round(read.index)}`,
+                )
+                .join(" / ")}
+            </span>
+          </span>
+        }
+      >
         <Table
           caption={t("summary", { skill: skillName, count: reads.length })}
           hideCaption
@@ -109,7 +117,7 @@ export const SubSkillGroup = ({ skill, reads, names }: SubSkillGroupProps) => {
             })}
           </TBody>
         </Table>
-      </div>
-    </details>
+      </Disclosure>
+    </Surface>
   );
 };

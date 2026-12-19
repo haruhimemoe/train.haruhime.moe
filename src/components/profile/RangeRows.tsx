@@ -3,7 +3,7 @@
  * @desc The off-day rows of the notes form: from and to days, a reason, and a remove button per row.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 "use client";
@@ -19,7 +19,7 @@ export type RangeRowsProps = { ranges: DayRange[]; onChange: (ranges: DayRange[]
  * @param props {RangeRowsProps} the rows and the change handler
  * @returns {JSX.Element} one fieldset per row, then "Add an off day"
  */
-export function RangeRows({ ranges, onChange }: RangeRowsProps) {
+export const RangeRows = ({ ranges, onChange }: RangeRowsProps) => {
   const set = (i: number, patch: Partial<DayRange>) =>
     onChange(ranges.map((r, j) => (j === i ? { ...r, ...patch } : r)));
   return (
@@ -73,4 +73,4 @@ export function RangeRows({ ranges, onChange }: RangeRowsProps) {
       </div>
     </div>
   );
-}
+};

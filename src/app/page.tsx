@@ -3,7 +3,7 @@
  * @desc Home: what train does, a player lookup and a link to your own profile, with the Organization, WebSite and WebApplication JSON-LD.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { HARUHIME_ORG, homeMetadata, ld } from "@haruhimemoe/next-kit/seo";
@@ -29,7 +29,7 @@ const HOME_LD = ld.graph(
  * @function HomePage
  * @returns {JSX.Element} the home page
  */
-export default function HomePage() {
+const HomePage = () => {
   const t = useTranslations("train.home");
   return (
     <div className="flex flex-col gap-6">
@@ -44,4 +44,6 @@ export default function HomePage() {
       </Card>
     </div>
   );
-}
+};
+
+export default HomePage;
