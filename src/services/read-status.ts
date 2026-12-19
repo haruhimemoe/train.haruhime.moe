@@ -11,11 +11,15 @@ import type { OsuUser } from "@haruhimemoe/osu/shapes";
 import type { SourceCursor } from "@/services/score-sources/types";
 import { readEtaSeconds } from "@/utils/read-eta";
 
-/** A player's read: idle (no job), running or done, maps rated of the total, scores found. */
+/**
+ * A player's read: idle (no job), running or done, maps rated of the maps found so far, and
+ * whether the sources are still finding maps (then mapsTotal will grow).
+ */
 export type ReadStatus = {
   state: "idle" | "running" | "done";
   mapsRated: number;
   mapsTotal: number;
+  finding: boolean;
   scores: number;
   etaSeconds: number | null;
 };
@@ -35,6 +39,8 @@ export type ReadJob = {
   mapsRated: number;
   /** osu! calls the sources still expect to make (an estimate, for the ETA). */
   callsLeft: number;
+  /** Calls plus downloads background runs made so far, for the ETA's pace. */
+  workDone?: number;
   /** Beatmap id to when its user scores were last asked for (ms). */
   checked: Record<string, number>;
   /** The osu! user as last read, so a page can show them while osu!'s budget is spent. */
@@ -56,6 +62,7 @@ export const idleRead = (scores: number): ReadStatus => ({
   state: "idle",
   mapsRated: 0,
   mapsTotal: 0,
+  finding: false,
   scores,
   etaSeconds: null,
 });
@@ -68,12 +75,14 @@ export const idleRead = (scores: number): ReadStatus => ({
 export const statusOf = (job: ReadJob | null): ReadStatus => {
   if (!job) return idleRead(0);
   const mapsTotal = Math.max(job.mapsTotal, job.mapsRated);
+  const running = job.state === "running";
+  const pace = { work: job.workDone ?? 0, ms: job.updatedAt.getTime() - job.startedAt.getTime() };
   return {
     state: job.state,
     mapsRated: job.mapsRated,
     mapsTotal,
+    finding: running && job.phase !== "rating",
     scores: job.scoresFound,
-    etaSeconds:
-      job.state === "running" ? readEtaSeconds(job.callsLeft, mapsTotal - job.mapsRated) : null,
+    etaSeconds: running ? readEtaSeconds(job.callsLeft, mapsTotal - job.mapsRated, pace) : null,
   };
 };

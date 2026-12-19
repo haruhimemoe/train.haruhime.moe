@@ -5,13 +5,14 @@
  *       on the way in and on the way out, so a bad row reads as no notes.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
 import { type Adjustments, AdjustmentsSchema } from "@haruhimemoe/analysis";
 import { ADJUSTMENTS_COLLECTION, QUERY_TIME_MS } from "@/constants/db";
 import { connectedDb } from "@/lib/db";
+import { currentAdjustments } from "@/utils/skill-ids";
 
 type Row = { _id: number; adjustments: Adjustments; updatedAt: Date };
 
@@ -24,7 +25,7 @@ const collection = async () => (await connectedDb()).collection<Row>(ADJUSTMENTS
  */
 export const getAdjustments = async (osuId: number): Promise<Adjustments> => {
   const row = await (await collection()).findOne({ _id: osuId }, { maxTimeMS: QUERY_TIME_MS });
-  const parsed = AdjustmentsSchema.safeParse(row?.adjustments ?? {});
+  const parsed = AdjustmentsSchema.safeParse(currentAdjustments(row?.adjustments ?? {}));
   return parsed.success ? parsed.data : {};
 };
 

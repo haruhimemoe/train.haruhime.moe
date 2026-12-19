@@ -69,10 +69,10 @@ const VALUES: IndexValues = {
     stars: 5,
     skills: {
       aim: { index: 42, confidence: 1 },
-      speed: null,
-      stamina: null,
-      accuracy: null,
+      tapping: null,
       reading: null,
+      alt: null,
+      tech: null,
       precision: null,
     },
   },

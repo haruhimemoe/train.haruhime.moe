@@ -59,7 +59,7 @@ describe("osuSource", () => {
   it("reads most played, then each uncovered map's scores with the map filled in", async () => {
     const covered = new Set([1]);
     const first = await osuSource.step(9, null, { beforeCall: yes, covered });
-    expect(first).toMatchObject({ done: false, scores: [], left: 2 });
+    expect(first).toMatchObject({ done: false, scores: [], left: 1 });
     expect(first.cursor).toMatchObject({ phase: "map_scores", at: 0 });
     const second = await osuSource.step(9, first.cursor, { beforeCall: yes, covered });
     expect(asked.maps).toEqual([3]);

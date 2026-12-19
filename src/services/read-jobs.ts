@@ -113,7 +113,7 @@ const advance = async (
   scores = await storedScores(job._id);
   const wants = wantsOf(scores);
   const room = shared.maxDownloads - shared.downloads;
-  const { found, pending, tried } = await getDemands(wants, room);
+  const { found, pending, tried } = await getDemands(wants, room, { refreshStale: true });
   shared.downloads += tried;
   const done = job.sourceAt >= sources.length && pending === 0;
   return {
@@ -123,6 +123,7 @@ const advance = async (
     scoresFound: scores.length,
     mapsTotal: wants.length,
     mapsRated: found.size,
+    workDone: (start.workDone ?? 0) + calls + tried,
     nextAt: new Date(now.getTime() + (refused ? READ_BACKOFF_MS : READ_STEP_MS)),
     updatedAt: now,
   };

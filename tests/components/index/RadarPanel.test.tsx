@@ -19,10 +19,10 @@ const index: SkillIndex = {
   stars: 5,
   skills: {
     aim: { index: 62, confidence: 0.8 },
-    speed: { index: 48, confidence: 0.5 },
-    stamina: null,
-    accuracy: { index: 50, confidence: 0.9 },
+    tapping: { index: 48, confidence: 0.5 },
     reading: { index: 38, confidence: 0.7 },
+    alt: null,
+    tech: { index: 50, confidence: 0.9 },
     precision: { index: 45, confidence: 0.2 },
   },
 };
@@ -38,8 +38,8 @@ describe("RadarPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show as table" }));
     const table = screen.getByRole("table");
     expect(within(table).getAllByRole("row")).toHaveLength(7);
-    const stamina = within(table).getByRole("rowheader", { name: "STAMINA" }).closest("tr");
-    expect(stamina).toHaveTextContent("notEnough");
+    const alt = within(table).getByRole("rowheader", { name: "ALT" }).closest("tr");
+    expect(alt).toHaveTextContent("notEnough");
     expect(screen.getByRole("button", { name: "Show as chart" })).toBeInTheDocument();
   });
 

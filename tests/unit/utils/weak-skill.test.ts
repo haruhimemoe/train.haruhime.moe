@@ -42,17 +42,18 @@ const bucket = (stars: number, count: number) => ({
 
 describe("weakSkill", () => {
   const nm = { NM: bucket(6, 10) };
-  const even = { aim: read(3.12), precision: read(3.12), accuracy: read(8.9), reading: read(9.5) };
+  const even = {
+    aim: read(3.12),
+    alt: read(3.12),
+    tech: read(3.12),
+    precision: read(3.12),
+    reading: read(9.5),
+  };
 
   it("picks the lowest index the profile is sure about, not the lowest raw rating", () => {
-    const profile = profileOf(
-      { ...even, speed: read(1.5), stamina: read(2), aim: read(1, 0.1) },
-      nm,
-    );
-    expect(weakSkill(profile)).toBe("speed");
-    expect(weakSkill(profileOf({ ...even, speed: read(3.12), stamina: read(2) }, nm))).toBe(
-      "stamina",
-    );
+    const profile = profileOf({ ...even, tapping: read(1.5), alt: read(2), aim: read(1, 0.1) }, nm);
+    expect(weakSkill(profile)).toBe("tapping");
+    expect(weakSkill(profileOf({ ...even, tapping: read(3.12), alt: read(2) }, nm))).toBe("alt");
   });
 
   it("is null without a read or usual stars", () => {

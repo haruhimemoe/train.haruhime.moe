@@ -11,6 +11,7 @@ import {
   fitMap,
   type MapDemand,
   type MapFit,
+  type MapShape,
   type Profile,
   profileIndex,
   type Skill,
@@ -59,7 +60,7 @@ export const starWindow = (profile: Profile): StarWindow | null => {
 };
 
 /** A catalog map to fit. */
-export type Candidate = { key: string; map: MapDemand; mods: string[] };
+export type Candidate = { key: string; map: MapDemand; mods: string[]; shape?: MapShape };
 
 /**
  * @function practiceFits
@@ -74,6 +75,13 @@ export const practiceFits = (
   limit: number,
 ): MapFit[] =>
   candidates
-    .map((c) => fitMap(profile, { key: c.key, map: c.map, mods: c.mods }))
+    .map((c) =>
+      fitMap(profile, {
+        key: c.key,
+        map: c.map,
+        mods: c.mods,
+        ...(c.shape ? { shape: c.shape } : {}),
+      }),
+    )
     .filter((fit) => fit.verdict === "playable" || fit.verdict === "stretch")
     .slice(0, limit);

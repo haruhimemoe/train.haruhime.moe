@@ -15,6 +15,7 @@ const KEYS = [
   "title",
   "label",
   "progress",
+  "progressFinding",
   "starting",
   "found",
   "eta",

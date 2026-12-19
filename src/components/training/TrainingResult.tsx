@@ -5,7 +5,7 @@
  *       PoolFitView; a plain notice when there is no profile to fit against.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -35,7 +35,7 @@ export const TrainingResult = async ({ maps, result, practice }: TrainingResultP
   if (result.status !== "ok") return <ProfileProblem status={result.status} />;
   try {
     const view = await loadPoolView(maps, await requestGate());
-    const fit = fitTrainingPool(result.profile, maps, view.demandOf);
+    const fit = fitTrainingPool(result.profile, maps, view.demandOf, view.shapeOf);
     return <PoolFitView fit={fit} metas={view.metas} pending={view.pending} practice={practice} />;
   } catch (error) {
     if (error instanceof OsuApiError && error.code === "budget") {

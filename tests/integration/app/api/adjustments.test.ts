@@ -3,7 +3,7 @@
  * @desc PUT /api/adjustments: saves the signed-in user's notes; refuses a visitor, another site, a bad body and a range that ends before it starts; 20 saves a minute per osu! account.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { describe, expect, it } from "vitest";
@@ -24,7 +24,7 @@ const NOTES = {
     { from: "2026-12-17T00:00:00.000Z", to: "2026-12-17T23:59:59.999Z", reason: "off day" },
   ],
   ignoreChokes: ["DT"],
-  claims: { aim: "strong", speed: "weak" },
+  claims: { aim: "strong", tapping: "weak" },
 };
 
 describe("PUT /api/adjustments", () => {

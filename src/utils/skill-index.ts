@@ -1,7 +1,8 @@
 /**
  * @file src/utils/skill-index.ts
  * @desc Skill index data for the radar and its table: one axis per skill or sub-skill, the
- *       aria summary of a series, and whether short maps were left out of stamina.
+ *       aria summary of a series, the skills grouped by tier, and whether short maps were left
+ *       out of tapping stamina.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026
@@ -17,7 +18,20 @@ import {
   SUB_SKILL_IDS,
   type SubSkill,
   type SubSkillRead,
+  TIERS,
+  type Tier,
+  tierOf,
 } from "@haruhimemoe/analysis";
+
+/** One tier and its skills, in SKILLS order. */
+export type TierGroup = { tier: Tier; skills: Skill[] };
+
+/**
+ * @function skillsByTier
+ * @returns {TierGroup[]} core (aim, tapping), reading, then tourney (alt, tech, precision)
+ */
+export const skillsByTier = (): TierGroup[] =>
+  TIERS.map((tier) => ({ tier, skills: SKILLS.filter((skill) => tierOf(skill) === tier) }));
 
 /** One axis of one player: its index (null when unread) and how sure, as a 0 to 1 confidence
  *  for skills or a score count for sub-skills. */
@@ -87,7 +101,7 @@ export const staminaNote = (samples: readonly Pick<Sample, "map">[]): StaminaNot
  * @function indexSummary
  * @param axes {readonly { label: string; index: number | null }[]} labelled axes
  * @param gap {string} what to say for an axis without an index
- * @returns {string} "Aim 62, Speed 48, Stamina not enough plays", for an aria label
+ * @returns {string} "Aim 62, Tapping 48, Alt not enough plays", for an aria label
  */
 export const indexSummary = (
   axes: readonly { label: string; index: number | null }[],

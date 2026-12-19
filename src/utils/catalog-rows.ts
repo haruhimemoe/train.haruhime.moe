@@ -4,7 +4,7 @@
  *       with HD's reading boost), HR and DT, each with its skill class from classifyMap.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import {
@@ -17,7 +17,7 @@ import {
   SUB_SKILL_IDS,
   subShares,
 } from "@haruhimemoe/analysis";
-import type { CatalogMods } from "@/constants/catalog";
+import { type CatalogMods, RATING_VERSION } from "@/constants/catalog";
 
 /** One map_catalog row: a beatmap at one mod set. */
 export type CatalogRow = {
@@ -40,6 +40,10 @@ export type CatalogRow = {
   map: MapDemand;
   class: MapClass;
   subShares?: SubShareDoc;
+  /** The map's shape (before mods), so fits on catalog rows can read alt and tech. */
+  shape?: MapShape;
+  /** RATING_VERSION when written; missing on rows from before it. */
+  ratingVersion?: number;
   sourceUpdated: string | null;
   updatedAt: Date;
 };
@@ -116,8 +120,9 @@ const row = (
     od: map.od,
     cs: map.cs,
     map,
-    class: classifyMap(map, acronyms),
-    ...(shape ? { subShares: subShareDoc(map, shape, acronyms) } : {}),
+    class: classifyMap(map, acronyms, shape ?? undefined),
+    ...(shape ? { shape, subShares: subShareDoc(map, shape, acronyms) } : {}),
+    ratingVersion: RATING_VERSION,
     updatedAt: now,
   };
 };

@@ -6,10 +6,11 @@
  *       budget under its own "catalog" subject (20 a minute, so users keep the rest of the
  *       global 50). The cursor is saved after each finished page; a page cut short by the
  *       download cap is searched again next run, and its stored maps are skipped. Stored maps
- *       without sub-skill shares are rated again within the same download cap (backfill).
+ *       without sub-skill shares, or rated under an older RATING_VERSION, are rated again within the
+ *       same download cap (backfill); a status walked under an older version walks again.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -18,6 +19,7 @@ import {
   CATALOG_SUBJECT,
   DEFAULT_CATALOG_CALLS,
   MAX_CATALOG_DOWNLOADS,
+  RATING_VERSION,
 } from "@/constants/catalog";
 import { CATALOG_CURSOR_COLLECTION, MAP_CATALOG_COLLECTION } from "@/constants/db";
 import { OSU_FILE_CONCURRENCY, SEARCH_STATUSES } from "@/constants/osu";
@@ -33,6 +35,8 @@ export type CursorRow = {
   cursor: string | null;
   pages: number;
   done: boolean;
+  /** RATING_VERSION the walk ran under; missing on walks from before it. */
+  ratingVersion?: number;
   updatedAt: Date;
 };
 
@@ -74,7 +78,9 @@ const workOf = (set: OsuBeatmapsetRow): Work[] =>
     }));
 
 const nextStatus = (rows: readonly CursorRow[]): SearchStatus => {
-  const open = SEARCH_STATUSES.find((s) => !rows.some((r) => r._id === s && r.done));
+  const open = SEARCH_STATUSES.find(
+    (s) => !rows.some((r) => r._id === s && r.done && (r.ratingVersion ?? 0) >= RATING_VERSION),
+  );
   if (open) return open;
   return (
     [...rows].sort((a, b) => a.updatedAt.getTime() - b.updatedAt.getTime())[0]?._id ?? "ranked"
@@ -101,12 +107,19 @@ export const runCatalog = async (options: CatalogOptions = {}): Promise<CatalogR
   const status = options.status ?? nextStatus(await cursors.find({}).toArray());
   const saved = await cursors.findOne({ _id: status });
   const run: CatalogRun = { status, processed: 0, rated: 0, skipped: 0, cursor: null, done: false };
-  if (saved?.done && now.getTime() - saved.updatedAt.getTime() < CATALOG_REWALK_MS)
+  // A walk finished under an older rating starts again from the top, to re-rate every row.
+  const stale = (saved?.ratingVersion ?? 0) < RATING_VERSION;
+  if (saved?.done && !stale && now.getTime() - saved.updatedAt.getTime() < CATALOG_REWALK_MS)
     return { ...run, done: true };
-  let cursor = saved?.done ? null : (saved?.cursor ?? null);
-  let pages = saved?.done ? 0 : (saved?.pages ?? 0);
+  const restart = saved?.done || stale;
+  let cursor = restart ? null : (saved?.cursor ?? null);
+  let pages = restart ? 0 : (saved?.pages ?? 0);
   const save = (done: boolean) =>
-    cursors.replaceOne({ _id: status }, { cursor, pages, done, updatedAt: now }, { upsert: true });
+    cursors.replaceOne(
+      { _id: status },
+      { cursor, pages, done, ratingVersion: RATING_VERSION, updatedAt: now },
+      { upsert: true },
+    );
   const gate = osuBudget.gate(CATALOG_SUBJECT);
   let downloads = 0;
   for (let calls = 0; calls < maxCalls; calls++) {
@@ -122,15 +135,19 @@ export const runCatalog = async (options: CatalogOptions = {}): Promise<CatalogR
     const stored = await rows
       .find(
         { _id: { $in: work.map((w) => catalogId(w.beatmapId, "NM")) } },
-        { projection: { beatmapId: 1, sourceUpdated: 1, subShares: 1 } },
+        { projection: { beatmapId: 1, sourceUpdated: 1, subShares: 1, ratingVersion: 1 } },
       )
       .toArray();
     const known = new Map(stored.map((r) => [r.beatmapId, r.sourceUpdated]));
-    const shaped = new Set(stored.filter((r) => r.subShares).map((r) => r.beatmapId));
+    const current = new Set(
+      stored
+        .filter((r) => r.subShares && (r.ratingVersion ?? 0) >= RATING_VERSION)
+        .map((r) => r.beatmapId),
+    );
     const todo = work.filter(
       (w) =>
         !known.has(w.beatmapId) ||
-        !shaped.has(w.beatmapId) ||
+        !current.has(w.beatmapId) ||
         isNewer(w.sourceUpdated, known.get(w.beatmapId)),
     );
     run.processed += work.length - todo.length;

@@ -4,7 +4,7 @@
  *       every filter, and links keep the filter without defaults.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,7 @@ describe("parseCatalogFilter", () => {
         stars: "5-6",
         length: "long",
         mods: "dt",
-        sub: "speed.streams",
+        sub: "tapping.streams",
         page: "3",
       }),
     ).toEqual({
@@ -28,7 +28,7 @@ describe("parseCatalogFilter", () => {
       stars: [5, 6],
       length: "long",
       mods: "DT",
-      sub: "speed.streams",
+      sub: "tapping.streams",
       page: 3,
     });
     expect(
@@ -50,7 +50,12 @@ describe("parseCatalogFilter", () => {
       sub: null,
       page: 1,
     });
-    expect(parseCatalogFilter({ skill: ["speed", "aim"] }).skill).toBe("speed");
+    expect(parseCatalogFilter({ skill: ["tapping", "aim"] }).skill).toBe("tapping");
+    // Links from before analysis 0.3 map to the new ids.
+    expect(parseCatalogFilter({ skill: "speed", sub: "accuracy.od" })).toMatchObject({
+      skill: "tapping",
+      sub: "precision.highOd",
+    });
   });
 
   it("snaps stars to half steps, low first, within range", () => {
@@ -86,7 +91,7 @@ describe("catalogQuery", () => {
       ),
     ).toEqual({
       bucket: "HR",
-      "class.primary": "tech",
+      "class.primary": { $in: ["tech"] },
       status: "graveyard",
       stars: { $gte: 4, $lt: 5.005 },
       lengthSec: { $gte: 90, $lt: 180 },

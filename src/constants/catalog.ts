@@ -4,8 +4,15 @@
  *       length buckets and the /maps page size.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
+
+/**
+ * The rating stamp on catalog rows and map_demands shapes. Rows under it were rated with an
+ * older skill set (analysis 0.2: speed, stamina, accuracy) and get rated again. Bump it when
+ * the skill ids, classes or shape fields change.
+ */
+export const RATING_VERSION = 3;
 
 /** The mods each beatmap is stored at. HD shares the NM rating (no extra download). */
 export const CATALOG_MODS = ["NM", "HD", "HR", "DT"] as const;

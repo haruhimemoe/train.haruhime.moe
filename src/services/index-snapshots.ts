@@ -13,6 +13,7 @@ import { INDEX_SNAPSHOTS_COLLECTION, QUERY_TIME_MS } from "@/constants/db";
 import { connectedDb } from "@/lib/db";
 import type { ProfileWithSamples } from "@/services/profile";
 import type { IndexValues } from "@/utils/period-goals";
+import { currentIndexValues } from "@/utils/skill-ids";
 
 /** A stored snapshot. */
 export type SnapshotRow = IndexValues & { _id: string; ownerId: number; at: Date };
@@ -70,7 +71,7 @@ export const recordVisit = async (
 };
 
 const strip = (row: SnapshotRow | null): IndexValues | null =>
-  row ? { index: row.index, subIndex: row.subIndex } : null;
+  row ? currentIndexValues({ index: row.index, subIndex: row.subIndex }) : null;
 
 /**
  * @function latestSnapshot

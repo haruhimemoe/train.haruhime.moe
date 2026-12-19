@@ -5,16 +5,16 @@
  *       (getDemands, cached in map_demands). Maps not rated yet count as pending.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
-import type { MapDemand } from "@haruhimemoe/analysis";
+import type { MapDemand, MapShape } from "@haruhimemoe/analysis";
 import { getOsuClient } from "@/lib/osu";
 import { getDemands } from "@/services/demands";
 import { type PoolMap, slotModOptions } from "@/utils/pool-text";
 import { demandKey } from "@/utils/samples";
-import type { DemandOf } from "@/utils/training-fit";
+import type { DemandOf, ShapeOf } from "@/utils/training-fit";
 
 /** What a row shows about its map. */
 export type PoolMapMeta = {
@@ -30,7 +30,12 @@ export type PoolMapMeta = {
 };
 
 /** The pool's map names and demands. */
-export type PoolView = { metas: Map<number, PoolMapMeta>; demandOf: DemandOf; pending: number };
+export type PoolView = {
+  metas: Map<number, PoolMapMeta>;
+  demandOf: DemandOf;
+  shapeOf: ShapeOf;
+  pending: number;
+};
 
 const keyOf = (beatmapId: number, mods: readonly string[]): string =>
   demandKey(
@@ -76,8 +81,15 @@ export const loadPoolView = async (
   const { found } = await getDemands(wants);
   const demandOf: DemandOf = (beatmapId, mods): MapDemand | undefined =>
     found.get(keyOf(beatmapId, mods))?.map;
+  // The shape is read before mods, so any rated mod set of the map has it.
+  const shapes = new Map<number, MapShape>();
+  for (const w of wants) {
+    const shape = found.get(w.key)?.shape;
+    if (shape && !shapes.has(w.beatmapId)) shapes.set(w.beatmapId, shape);
+  }
+  const shapeOf: ShapeOf = (beatmapId) => shapes.get(beatmapId);
   const pending = maps.filter((m) =>
     slotModOptions(m.slot).every((mods) => !found.has(keyOf(m.beatmapId, mods))),
   ).length;
-  return { metas, demandOf, pending };
+  return { metas, demandOf, shapeOf, pending };
 };

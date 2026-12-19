@@ -25,10 +25,10 @@ const index: SkillIndex = {
   stars: 5,
   skills: {
     aim: { index: 60, confidence: 0.8 },
-    speed: { index: 40, confidence: 0.5 },
-    stamina: null,
-    accuracy: { index: 50, confidence: 0.9 },
-    reading: { index: 55, confidence: 0.7 },
+    tapping: { index: 40, confidence: 0.5 },
+    reading: null,
+    alt: { index: 50, confidence: 0.9 },
+    tech: { index: 55, confidence: 0.7 },
     precision: { index: 45, confidence: 0.4 },
   },
 };
@@ -48,10 +48,10 @@ describe("skillAxes", () => {
     const axes = skillAxes(index);
     expect(axes.map((a) => a.key)).toEqual([
       "aim",
-      "speed",
-      "stamina",
-      "accuracy",
+      "tapping",
       "reading",
+      "alt",
+      "tech",
       "precision",
     ]);
     expect(axes[2]).toMatchObject({ index: null, confidence: null });
@@ -63,7 +63,7 @@ describe("sub-skills", () => {
   it("needs at least one indexed sub-skill", () => {
     expect(hasSubIndex(null)).toBe(false);
     expect(hasSubIndex(subs({}))).toBe(false);
-    expect(hasSubIndex(subs({ "speed.streams": 30 }))).toBe(true);
+    expect(hasSubIndex(subs({ "tapping.streams": 30 }))).toBe(true);
   });
 
   it("groups axes by parent", () => {

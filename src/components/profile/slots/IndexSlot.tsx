@@ -1,7 +1,8 @@
 /**
  * @file src/components/profile/slots/IndexSlot.tsx
  * @desc The skill index summary in the profile header: the radar of the six skills (and
- *       sub-skills when read) on 0 to 100, with a table view, and the index line.
+ *       sub-skills when read) on 0 to 100, with a table view, the index line and the note that
+ *       the tourney tier is for tourney prep.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026
@@ -56,6 +57,9 @@ export const IndexSlot = async ({ result }: SlotProps) => {
           stamina={staminaNote(samples)}
         />
         <RadarPanel skills={skills} subSkills={subs} />
+        <Text size="sm" tone="muted">
+          {t("tourneyNote")}
+        </Text>
       </div>
     </Card>
   );

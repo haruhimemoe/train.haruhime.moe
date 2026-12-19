@@ -1,12 +1,21 @@
 /**
  * @file src/components/scout/ScoutView.tsx
- * @desc A scout between two loaded profiles: a summary line, the skill index overlay, the skill edges and the mod bucket edges from compareProfiles. Either player without a profile shows why instead.
+ * @desc A scout between two loaded profiles: a summary line, the play style verdict (skill and
+ *       sub-skill shapes with each player's own level taken out), the skill index overlay, the skill edges and the mod bucket edges from compareProfiles. Either player without a profile shows why instead.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Sat Dec 19, 2026
  */
 
-import { BUCKETS, compareProfiles } from "@haruhimemoe/analysis";
+import {
+  BUCKETS,
+  compareProfiles,
+  profileIndexAt,
+  type Similarity,
+  skillSimilarity,
+  subSkillSimilarity,
+  usualStars,
+} from "@haruhimemoe/analysis";
 import { Card, CardGrid, EmptyState, ModBadge, PlayerCard, Text } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import { type EdgeRow, EdgeTable } from "@/components/scout/EdgeTable";
@@ -64,6 +73,30 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
     return [{ key: bucket, label, edge }];
   });
   const all = [...skillRows, ...bucketRows];
+  // Style: both indexed at a's usual stars, then each centred on its own mean (level drops out).
+  const stars = usualStars(a.result.profile);
+  const style: Similarity | null =
+    stars === null
+      ? null
+      : skillSimilarity(
+          profileIndexAt(a.result.profile, stars),
+          profileIndexAt(b.result.profile, stars),
+        );
+  const subStyle: Similarity | null =
+    a.result.subSkills && b.result.subSkills
+      ? subSkillSimilarity(a.result.subSkills, b.result.subSkills)
+      : null;
+  const styleLine =
+    !style || style.distance === null
+      ? t("shape.unknown")
+      : [
+          t(style.similar ? "shape.similar" : "shape.different", { a: nameA, b: nameB }),
+          subStyle && subStyle.distance !== null
+            ? t(subStyle.similar ? "shape.subSimilar" : "shape.subDifferent")
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
   const count = (side: "a" | "b" | "even") => all.filter((r) => r.edge.favours === side).length;
   const labels = { gap: t("gap"), favours: t("favours"), even: t("even") };
   return (
@@ -88,6 +121,14 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
           even: count("even"),
         })}
       </Text>
+      <Card title={t("shape.title")}>
+        <div className="flex flex-col gap-2">
+          <Text>{styleLine}</Text>
+          <Text size="sm" tone="muted">
+            {t("shape.note")}
+          </Text>
+        </div>
+      </Card>
       <ScoutRadar
         a={{ name: nameA, profile: a.result.profile }}
         b={{ name: nameB, profile: b.result.profile }}

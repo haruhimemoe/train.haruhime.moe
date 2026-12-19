@@ -4,6 +4,8 @@
  *       the mods that change difficulty). A map not cached yet is fetched from osu! and worked
  *       out with rosu-pp, a few at a time and at most MAX_NEW_MAPS_PER_PROFILE per call, so a
  *       first visit stays bounded; the rest wait for the next visit. Maps that fail are skipped.
+ *       Rows under RATING_VERSION are still used; background reads (refreshStale) redo them
+ *       with whatever room is left, so page views never wait on them.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
  * @modified Sat Dec 19, 2026
@@ -12,6 +14,7 @@
 import "server-only";
 import type { MapDemand, MapShape } from "@haruhimemoe/analysis";
 import type { OsuMod } from "@haruhimemoe/osu/shapes";
+import { RATING_VERSION } from "@/constants/catalog";
 import { MAP_DEMANDS_COLLECTION, QUERY_TIME_MS } from "@/constants/db";
 import { MAX_NEW_MAPS_PER_PROFILE, OSU_FILE_CONCURRENCY } from "@/constants/osu";
 import { connectedDb } from "@/lib/db";
@@ -26,6 +29,8 @@ export type DemandRow = {
   map: MapDemand;
   maxCombo: number;
   shape?: MapShape;
+  /** RATING_VERSION of the shape; rows under it are worked out again when there's room. */
+  ratingVersion?: number;
   computedAt: Date;
 };
 
@@ -53,6 +58,7 @@ const compute = async (want: DemandWant): Promise<DemandRow | null> => {
       map,
       maxCombo: difficulty.maxCombo,
       ...(shape ? { shape } : {}),
+      ratingVersion: RATING_VERSION,
       computedAt: new Date(),
     };
   } catch (error) {
@@ -65,12 +71,14 @@ const compute = async (want: DemandWant): Promise<DemandRow | null> => {
  * @function getDemands
  * @param wants {readonly DemandWant[]} the maps, one per key
  * @param maxNew {number} the most maps worked out now (default MAX_NEW_MAPS_PER_PROFILE)
+ * @param options {{ refreshStale?: boolean }} redo rows under RATING_VERSION too (background)
  * @returns {Promise<DemandLookup>} the cached and newly computed maps by key, and how many
  *          weren't tried this time
  */
 export const getDemands = async (
   wants: readonly DemandWant[],
   maxNew: number = MAX_NEW_MAPS_PER_PROFILE,
+  options: { refreshStale?: boolean } = {},
 ): Promise<DemandLookup> => {
   const db = await connectedDb();
   const rows = db.collection<DemandRow>(MAP_DEMANDS_COLLECTION);
@@ -80,7 +88,13 @@ export const getDemands = async (
     .toArray();
   const found = new Map(cached.map((row) => [row._id, row]));
   const missing = unique.filter((w) => !found.has(w.key));
-  const now = missing.slice(0, Math.max(0, maxNew));
+  // Rows from an older rating stay usable; background reads redo them after the missing ones.
+  const stale = unique.filter((w) => {
+    if (!options.refreshStale) return false;
+    const row = found.get(w.key);
+    return row !== undefined && (row.ratingVersion ?? 0) < RATING_VERSION;
+  });
+  const now = [...missing, ...stale].slice(0, Math.max(0, maxNew));
   for (let i = 0; i < now.length; i += OSU_FILE_CONCURRENCY) {
     const batch = await Promise.all(now.slice(i, i + OSU_FILE_CONCURRENCY).map(compute));
     for (const row of batch) {
@@ -89,5 +103,9 @@ export const getDemands = async (
       await rows.replaceOne({ _id: row._id }, row, { upsert: true });
     }
   }
-  return { found, pending: missing.length - now.length, tried: now.length };
+  return {
+    found,
+    pending: Math.max(0, missing.length - now.length),
+    tried: now.length,
+  };
 };

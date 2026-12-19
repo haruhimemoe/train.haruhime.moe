@@ -147,6 +147,7 @@ const mostPlayedStep = async (
   osuId: number,
   cursor: Extract<OsuCursor, { phase: "most_played" }>,
   beforeCall: () => Promise<boolean>,
+  covered: ReadonlySet<number>,
 ): Promise<SourceStep> => {
   const page = await fetchMostPlayed(osuId, cursor.offset, beforeCall);
   const seen = new Set(cursor.queue.map((m) => m.id));
@@ -157,7 +158,8 @@ const mostPlayedStep = async (
     ? { phase: "map_scores", at: 0, queue }
     : { phase: "most_played", offset, queue };
   const pagesLeft = last ? 0 : Math.ceil((MOST_PLAYED_MAX - offset) / MOST_PLAYED_PAGE);
-  return { scores: [], cursor: next, done: false, left: pagesLeft + queue.length };
+  const toAsk = queue.filter((m) => !covered.has(m.id)).length;
+  return { scores: [], cursor: next, done: false, left: pagesLeft + toAsk };
 };
 
 /** osu!: most played maps, then the player's scores on each. */
@@ -165,7 +167,7 @@ export const osuSource: ScoreSource = {
   id: "osu",
   step: async (osuId, raw, { beforeCall, covered }) => {
     const cursor = readCursor(raw);
-    if (cursor.phase === "most_played") return mostPlayedStep(osuId, cursor, beforeCall);
+    if (cursor.phase === "most_played") return mostPlayedStep(osuId, cursor, beforeCall, covered);
     let at = cursor.at;
     while (at < cursor.queue.length && covered.has(cursor.queue[at]?.id ?? 0)) at++;
     const map = cursor.queue[at];
@@ -182,7 +184,8 @@ export const osuSource: ScoreSource = {
       cursor: { ...cursor, at: next },
       done: false,
       checked: [map.id],
-      left: cursor.queue.length - next,
+      // Maps already covered are skipped without a call, so they don't count toward the ETA.
+      left: cursor.queue.slice(next).filter((m) => !covered.has(m.id)).length,
     };
   },
 };

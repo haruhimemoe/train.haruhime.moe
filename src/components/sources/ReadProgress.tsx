@@ -22,6 +22,7 @@ export type ReadProgressCopy = {
   title: string;
   label: string;
   progress: string;
+  progressFinding: string;
   starting: string;
   found: string;
   eta: string;
@@ -72,11 +73,15 @@ export const ReadProgress = ({ osuId, initial, copy }: ReadProgressProps) => {
   }, [status.state, router]);
   const values = { rated: status.mapsRated, total: status.mapsTotal, scores: status.scores };
   const running = status.state === "running";
+  // While the sources still find maps the total keeps growing, so it isn't shown as a total.
+  const finding = running && status.finding === true;
   const line = !running
     ? copy.done
-    : status.mapsTotal > 0
-      ? fill(copy.progress, values)
-      : copy.starting;
+    : status.mapsTotal === 0
+      ? copy.starting
+      : finding
+        ? fill(copy.progressFinding, values)
+        : fill(copy.progress, values);
   const eta =
     status.etaSeconds === null
       ? copy.soon
@@ -88,7 +93,7 @@ export const ReadProgress = ({ osuId, initial, copy }: ReadProgressProps) => {
         <Progress
           label={copy.label}
           hideLabel
-          value={status.mapsTotal > 0 ? status.mapsRated : undefined}
+          value={status.mapsTotal > 0 && !finding ? status.mapsRated : undefined}
           max={Math.max(1, status.mapsTotal)}
           status={line}
         />

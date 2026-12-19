@@ -14,6 +14,7 @@ import { MAX_SESSIONS } from "@/constants/periods";
 import { connectedDb } from "@/lib/db";
 import type { SessionBody, SessionPatch } from "@/schemas/periods";
 import { idOf } from "@/services/periods";
+import { currentId } from "@/utils/skill-ids";
 
 /** A stored session. */
 export type SessionRow = {
@@ -35,10 +36,12 @@ export type Session = Omit<SessionRow, "_id" | "periodId"> & { id: string; perio
 const sessions = async () =>
   (await connectedDb()).collection<SessionRow>(TRAINING_SESSIONS_COLLECTION);
 
+// Rows from before analysis 0.3 may focus on an old skill id: map it, or fall back to "other".
 const toSession = ({ _id, periodId, ...rest }: SessionRow): Session => ({
   id: _id.toHexString(),
   periodId: periodId.toHexString(),
   ...rest,
+  focus: currentId(rest.focus, ["other"]) ?? "other",
 });
 
 /**

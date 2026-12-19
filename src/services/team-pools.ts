@@ -6,7 +6,7 @@
  *       bad row reads as no pool.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -93,7 +93,16 @@ export const loadPoolInputs = async (ownerId: number, id: string): Promise<PoolI
   const { found } = await getDemands(wants.map((w) => ({ ...w, checksum: null })));
   const inputs = wants.flatMap((w): FitInput[] => {
     const row = found.get(w.key);
-    return row ? [{ key: w.slot, map: row.map, mods: w.mods.map((m) => m.acronym) }] : [];
+    return row
+      ? [
+          {
+            key: w.slot,
+            map: row.map,
+            mods: w.mods.map((m) => m.acronym),
+            ...(row.shape ? { shape: row.shape } : {}),
+          },
+        ]
+      : [];
   });
   return {
     id: pool.id,

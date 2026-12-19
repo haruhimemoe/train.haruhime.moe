@@ -6,7 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Skills follow `@haruhimemoe/analysis` 0.3.0, grouped in tiers: mechanics (aim, tapping), reading, and tourney (alt, tech, precision). Speed is now tapping, stamina is a tapping sub-skill, and OD only feeds precision. Profiles, sub-skills, `/maps`, training fits, teams and periods all use the new ids.
+- Stored goals, session focus, claims, index snapshots, map classes and old `?skill=`/`?sub=` links with the old ids are mapped on read (speed to tapping, stamina to `tapping.stamina`, accuracy to `precision.highOd`) or dropped. Catalog rows and cached map shapes carry a `ratingVersion`; the catalog walk and background reads rate older rows again.
+
+### Added
+
+- Scout shows a play style verdict: skill and sub-skill shapes with each player's own level taken out, called similar only when the shapes really match.
+- Map shapes read spaced streams, cut streams, odd bursts and mixed snaps for the alt and tech sub-skills.
+
 ### Fixed
+
+- Read progress no longer shows "199 of 199" while the read is still finding maps: the total is marked as growing until the sources finish, the ETA leaves out maps already covered, and once a read has some history the ETA uses the pace it actually kept.
 
 - Stamina is no longer named your weakest skill just because you mostly play short DT maps: its index is measured at the stars of the long maps it reads.
 - Radar points no longer take keyboard focus without a name; use the table view for exact values.

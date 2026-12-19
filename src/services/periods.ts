@@ -21,6 +21,7 @@ import { connectedDb } from "@/lib/db";
 import type { PeriodBody, PeriodPatch } from "@/schemas/periods";
 import { latestSnapshot } from "@/services/index-snapshots";
 import type { IndexValues } from "@/utils/period-goals";
+import { currentGoals, currentIndexValues } from "@/utils/skill-ids";
 
 /** A stored period. Dates are YYYY-MM-DD. */
 export type PeriodRow = {
@@ -52,7 +53,13 @@ const sessions = async () => (await connectedDb()).collection(TRAINING_SESSIONS_
 export const idOf = (id: string): ObjectId | null =>
   /^[a-f\d]{24}$/i.test(id) ? new ObjectId(id) : null;
 
-const toPeriod = ({ _id, ...rest }: PeriodRow): Period => ({ id: _id.toHexString(), ...rest });
+// Rows from before analysis 0.3 hold old skill ids: map them on read.
+const toPeriod = ({ _id, ...rest }: PeriodRow): Period => ({
+  id: _id.toHexString(),
+  ...rest,
+  goals: currentGoals(rest.goals ?? []),
+  startIndex: currentIndexValues(rest.startIndex ?? null),
+});
 
 /**
  * @function listPeriods

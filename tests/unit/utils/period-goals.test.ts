@@ -14,10 +14,10 @@ const snap = (aim: number | null, jumps: number | null): IndexValues => ({
     stars: 5,
     skills: {
       aim: aim === null ? null : { index: aim, confidence: 1 },
-      speed: null,
-      stamina: null,
-      accuracy: null,
+      tapping: null,
       reading: null,
+      alt: null,
+      tech: null,
       precision: null,
     },
   },
@@ -33,9 +33,9 @@ describe("goalDeltas", () => {
   });
 
   it("leaves unknown values and missing snapshots null", () => {
-    expect(goalDeltas(["aim", "speed", "aim.flow"], null, snap(50, null))).toEqual([
+    expect(goalDeltas(["aim", "tapping", "aim.flow"], null, snap(50, null))).toEqual([
       { goal: "aim", start: null, now: 50, delta: null },
-      { goal: "speed", start: null, now: null, delta: null },
+      { goal: "tapping", start: null, now: null, delta: null },
       { goal: "aim.flow", start: null, now: null, delta: null },
     ]);
   });

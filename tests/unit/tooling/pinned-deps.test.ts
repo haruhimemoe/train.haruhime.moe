@@ -15,12 +15,12 @@ const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
 /** The shared packages and the versions train uses. */
 const SHARED: Readonly<Record<string, string>> = {
-  "@haruhimemoe/analysis": "0.2.0",
+  "@haruhimemoe/analysis": "0.3.0",
   "@haruhimemoe/ui": "0.27.1",
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
   "@haruhimemoe/brand": "0.11.0",
-  "@haruhimemoe/messages": "0.2.14",
+  "@haruhimemoe/messages": "0.2.15",
 };
 
 describe("package.json", () => {

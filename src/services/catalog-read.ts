@@ -4,7 +4,7 @@
  *       skill block. Empty while SKIP_ENV_VALIDATION builds without a database.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -15,6 +15,7 @@ import { skipsDatabase } from "@/env";
 import { connectedDb } from "@/lib/db";
 import { type CatalogFilter, catalogQuery } from "@/utils/catalog-query";
 import type { CatalogRow } from "@/utils/catalog-rows";
+import { categoryAliases } from "@/utils/skill-ids";
 import type { StarWindow } from "@/utils/weak-skill";
 
 /** One /maps page and how many rows match in all. */
@@ -57,7 +58,7 @@ export const readSkillMaps = async (
   return (await collection())
     .find(
       {
-        "class.primary": skill,
+        "class.primary": { $in: categoryAliases(skill) },
         bucket: window.bucket,
         stars: { $gte: window.min, $lte: window.max },
       },

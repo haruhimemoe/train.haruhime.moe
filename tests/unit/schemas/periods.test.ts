@@ -16,7 +16,7 @@ import {
 } from "@/schemas/periods";
 
 const PERIOD = { name: "EGC", start: "2026-12-01", end: "2027-01-31", goals: ["aim", "aim.jumps"] };
-const SESSION = { date: "2026-12-19", minutes: 45, focus: "speed.streams", maps: [1], notes: "" };
+const SESSION = { date: "2026-12-19", minutes: 45, focus: "tapping.streams", maps: [1], notes: "" };
 const ok = (schema: { safeParse: (v: unknown) => { success: boolean } }, v: unknown) =>
   schema.safeParse(v).success;
 
@@ -37,7 +37,7 @@ describe("periodBodySchema", () => {
     expect(
       ok(periodBodySchema, {
         ...PERIOD,
-        goals: ["aim", "speed", "stamina", "accuracy", "reading", "precision", "aim.flow"],
+        goals: ["aim", "tapping", "reading", "alt", "tech", "precision", "aim.flow"],
       }),
     ).toBe(false);
     expect(ok(periodBodySchema, { ...PERIOD, x: 1 })).toBe(false);

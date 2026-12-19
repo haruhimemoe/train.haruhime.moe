@@ -11,11 +11,11 @@ import type { Bucket, Claim, Skill } from "@haruhimemoe/analysis";
 /** Each skill's name and what it's read from. */
 export const SKILL_COPY: Readonly<Record<Skill, { name: string; from: string }>> = {
   aim: { name: "Aim", from: "aim difficulty" },
-  speed: { name: "Speed", from: "speed difficulty" },
-  stamina: { name: "Stamina", from: "speed held over many hard notes" },
-  accuracy: { name: "Accuracy", from: "the OD you keep a high accuracy on" },
+  tapping: { name: "Tapping", from: "speed difficulty, held over long maps" },
   reading: { name: "Reading", from: "approach rate, harder with HD" },
-  precision: { name: "Precision", from: "aim on small circles" },
+  alt: { name: "Alt", from: "tapping on maps built around spaced, cut or odd streams" },
+  tech: { name: "Tech", from: "aim and tapping on maps built around rhythm, snaps or sliders" },
+  precision: { name: "Precision", from: "aim on small circles, at high OD and accuracy" },
 };
 
 /** Each mod bucket's name. */

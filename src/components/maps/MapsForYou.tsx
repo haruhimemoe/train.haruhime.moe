@@ -39,7 +39,12 @@ export const MapsForYou = async ({ result }: MapsForYouProps) => {
   const candidates = await readSkillMaps(skill, window);
   const fits = practiceFits(
     result.profile,
-    candidates.map((row) => ({ key: row._id, map: row.map, mods: row.mods })),
+    candidates.map((row) => ({
+      key: row._id,
+      map: row.map,
+      mods: row.mods,
+      ...(row.shape ? { shape: row.shape } : {}),
+    })),
     WEAK_SKILL_ROWS,
   );
   const byId = new Map(candidates.map((row) => [row._id, row]));

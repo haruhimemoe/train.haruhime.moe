@@ -5,7 +5,7 @@
  *       practicePlan over the same picks. Pure; the maps' demands come in from the caller.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import {
@@ -13,6 +13,7 @@ import {
   fitMap,
   type MapDemand,
   type MapFit,
+  type MapShape,
   type PracticePlan,
   type Profile,
   practicePlan,
@@ -34,6 +35,9 @@ export type PoolFit = { rows: SlotFit[]; plan: PracticePlan };
 /** Looks up a map's demand with mods. */
 export type DemandOf = (beatmapId: number, mods: readonly string[]) => MapDemand | undefined;
 
+/** Looks up a map's shape (alt and tech only count with one); undefined while not read. */
+export type ShapeOf = (beatmapId: number) => MapShape | undefined;
+
 const slotOrder = (slot: string): number => {
   const group = SLOT_GROUPS.indexOf(slotGroupOf(slot));
   return group * 100 + (Number(slot.slice(2)) || 0);
@@ -52,12 +56,14 @@ export const sortSlots = <T extends { slot: string }>(maps: readonly T[]): T[] =
  * @param profile {Profile} the player
  * @param maps {readonly PoolMap[]} the pool
  * @param demandOf {DemandOf} each map's demand after mods (undefined while not rated)
+ * @param shapeOf {ShapeOf} optional: each map's shape
  * @returns {PoolFit} a row per slot in pool order, and the practice plan keyed by slot
  */
 export const fitTrainingPool = (
   profile: Profile,
   maps: readonly PoolMap[],
   demandOf: DemandOf,
+  shapeOf?: ShapeOf,
 ): PoolFit => {
   const picks: FitInput[] = [];
   const rows = sortSlots(maps).map((m): SlotFit => {
@@ -65,7 +71,8 @@ export const fitTrainingPool = (
     for (const mods of slotModOptions(m.slot)) {
       const map = demandOf(m.beatmapId, mods);
       if (!map) continue;
-      const input: FitInput = { key: m.slot, map, mods };
+      const shape = shapeOf?.(m.beatmapId);
+      const input: FitInput = { key: m.slot, map, mods, ...(shape ? { shape } : {}) };
       const fit = fitMap(profile, input);
       if (!best || fit.load < best.fit.load) best = { fit, input };
     }

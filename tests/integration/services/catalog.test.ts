@@ -5,12 +5,13 @@
  *       the "catalog" budget runs out with the cursor saved.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { setupMsw } from "@haruhimemoe/next-kit/testing";
 import { HttpResponse, http } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
+import { RATING_VERSION } from "@/constants/catalog";
 import { OSU_SEARCH_URL, OSU_TOKEN_URL } from "@/constants/osu";
 import { getDb } from "@/lib/db";
 import { resetSearchToken } from "@/lib/osu-search";
@@ -103,6 +104,24 @@ describe("runCatalog", () => {
     const again = fakeRater();
     await runCatalog({ status: "ranked", maxCalls: 1, rate: again.rate });
     expect(again.rated).toEqual([12]);
+  });
+
+  it("walks a finished status again and re-rates rows from an older rating version", async () => {
+    await runCatalog({ status: "ranked", maxCalls: 1, rate: fakeRater().rate });
+    const rows = getDb().collection("map_catalog");
+    expect(await rows.findOne({ _id: "11:NM" as never })).toMatchObject({
+      ratingVersion: RATING_VERSION,
+    });
+    await rows.updateMany({ beatmapId: 11 }, { $unset: { ratingVersion: "" } });
+    await getDb()
+      .collection("catalog_cursor")
+      .updateOne(
+        { _id: "ranked" as never },
+        { $set: { done: true }, $unset: { ratingVersion: "" } },
+      );
+    const again = fakeRater();
+    await runCatalog({ status: "ranked", maxCalls: 1, rate: again.rate });
+    expect(again.rated).toEqual([11]);
   });
 
   it("stops at the download cap and searches the cut page again", async () => {

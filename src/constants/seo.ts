@@ -3,7 +3,7 @@
  * @desc train's site for next-kit's seo helpers, and each page's title and description.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { HARUHIME_ORG, type Site } from "@haruhimemoe/next-kit/seo";
@@ -17,7 +17,7 @@ export const SEO_SITE: Site = {
   titleSuffix: SITE.title,
   shortTitleSuffix: "train",
   description:
-    "See your osu! skills from your usual play: aim, speed, stamina, accuracy, reading and precision, per mod, with off days and farm chokes left out.",
+    "See your osu! skills from your usual play: aim, tapping, reading, and the tourney skills alt, tech and precision, per mod, with off days and farm chokes left out.",
   ogImages: [
     {
       url: "/opengraph-image.png",

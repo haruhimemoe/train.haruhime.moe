@@ -4,15 +4,10 @@
  *       an error), turned into a map_catalog query, and written back into links.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
-import {
-  MAP_CATEGORIES,
-  type MapCategory,
-  SUB_SKILL_IDS,
-  type SubSkill,
-} from "@haruhimemoe/analysis";
+import { type MapCategory, SUB_SKILL_IDS, type SubSkill } from "@haruhimemoe/analysis";
 import {
   CATALOG_MODS,
   type CatalogMods,
@@ -21,6 +16,7 @@ import {
   MAX_FILTER_STARS,
 } from "@/constants/catalog";
 import { SEARCH_STATUSES } from "@/constants/osu";
+import { categoryAliases, currentCategory, currentId } from "@/utils/skill-ids";
 
 /** A beatmapset status the catalog holds. */
 export type CatalogStatus = (typeof SEARCH_STATUSES)[number];
@@ -73,12 +69,12 @@ export const parseStars = (value: string | undefined): readonly [number, number]
 export const parseCatalogFilter = (params: RawParams): CatalogFilter => {
   const page = Number.parseInt(one(params.page) ?? "", 10);
   return {
-    skill: pick(MAP_CATEGORIES, one(params.skill)),
+    skill: currentCategory(one(params.skill)),
     status: pick(SEARCH_STATUSES, one(params.status)),
     stars: parseStars(one(params.stars)),
     length: pick(Object.keys(LENGTH_BUCKETS) as LengthBucket[], one(params.length)),
     mods: pick(CATALOG_MODS, one(params.mods)?.toUpperCase()) ?? "NM",
-    sub: pick(SUB_SKILL_IDS, one(params.sub)),
+    sub: pick(SUB_SKILL_IDS, currentId(one(params.sub) ?? "") ?? undefined),
     page: Number.isFinite(page) && page > 1 ? Math.min(page, 10_000) : 1,
   };
 };
@@ -90,7 +86,7 @@ export const parseCatalogFilter = (params: RawParams): CatalogFilter => {
  */
 export const catalogQuery = (filter: CatalogFilter): Record<string, unknown> => {
   const query: Record<string, unknown> = { bucket: filter.mods };
-  if (filter.skill) query["class.primary"] = filter.skill;
+  if (filter.skill) query["class.primary"] = { $in: categoryAliases(filter.skill) };
   if (filter.status) query.status = filter.status;
   if (filter.sub) query[`subShares.${filter.sub}`] = { $gte: MIN_SUB_SHARE };
   if (filter.stars) query.stars = { $gte: filter.stars[0], $lt: filter.stars[1] + 0.005 };
