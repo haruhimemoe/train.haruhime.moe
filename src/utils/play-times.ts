@@ -1,9 +1,9 @@
 /**
  * @file src/utils/play-times.ts
- * @desc Insights helpers: a profile's samples as PlayTimes (mapper from the score rows), the time zone from the tz cookie, and the geometry the plain SVG charts need. Pure.
+ * @desc Insights helpers: a profile's samples as PlayTimes (mapper from the score rows), the time zone from the tz cookie, and the heatmap shade step. Pure.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { type PlayTimes, type Sample, SKILLS, type Skill } from "@haruhimemoe/analysis";
@@ -53,33 +53,6 @@ export const resolveTimeZone = (value: string | undefined): string => {
  */
 export const skillParam = (value: string | undefined): Skill =>
   (SKILLS as readonly string[]).includes(value ?? "") ? (value as Skill) : "aim";
-
-/**
- * @function linePoints
- * @param values {readonly number[]} the values, in order
- * @param width {number} the chart width
- * @param height {number} the chart height
- * @param pad {number} space kept clear on every side (default 4)
- * @returns {string} an SVG points list, lowest value at the bottom; one value sits in the middle
- */
-export const linePoints = (
-  values: readonly number[],
-  width: number,
-  height: number,
-  pad = 4,
-): string => {
-  if (values.length === 0) return "";
-  const min = Math.min(...values);
-  const range = Math.max(...values) - min;
-  const stepX = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
-  return values
-    .map((v, i) => {
-      const x = values.length > 1 ? pad + i * stepX : width / 2;
-      const y = range > 0 ? height - pad - ((v - min) / range) * (height - pad * 2) : height / 2;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-};
 
 /**
  * @function level

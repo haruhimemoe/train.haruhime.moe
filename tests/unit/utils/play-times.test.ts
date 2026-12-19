@@ -1,6 +1,6 @@
 /**
  * @file tests/unit/utils/play-times.test.ts
- * @desc Insights helpers: samples to PlayTimes, the tz cookie, ?skill=, chart geometry, and playFrequency on PlayTimes across a DST change.
+ * @desc Insights helpers: samples to PlayTimes, the tz cookie, ?skill=, heatmap levels, and playFrequency on PlayTimes across a DST change.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
  * @modified Fri Dec 18, 2026
@@ -8,7 +8,7 @@
 
 import { playFrequency, type Sample } from "@haruhimemoe/analysis";
 import { describe, expect, it } from "vitest";
-import { level, linePoints, resolveTimeZone, skillParam, toPlayTimes } from "@/utils/play-times";
+import { level, resolveTimeZone, skillParam, toPlayTimes } from "@/utils/play-times";
 
 const sample = (scoreId: number, playedAt: string): Sample => ({
   scoreId,
@@ -85,18 +85,6 @@ describe("skillParam", () => {
     expect(skillParam("reading")).toBe("reading");
     expect(skillParam("toString")).toBe("aim");
     expect(skillParam(undefined)).toBe("aim");
-  });
-});
-
-describe("linePoints", () => {
-  it("puts the lowest value at the bottom and the highest at the top", () => {
-    expect(linePoints([1, 3], 100, 50, 0)).toBe("0.0,50.0 100.0,0.0");
-  });
-
-  it("centres a single or flat series and handles none", () => {
-    expect(linePoints([2], 100, 50)).toBe("50.0,25.0");
-    expect(linePoints([2, 2], 100, 50, 0)).toBe("0.0,25.0 100.0,25.0");
-    expect(linePoints([], 100, 50)).toBe("");
   });
 });
 

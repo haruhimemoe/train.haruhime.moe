@@ -3,7 +3,7 @@
  * @desc The insights slot on /u and /me: skills in detail (?skill=) and when the player plays, from the samples the profile already fetched (no extra osu! calls).
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { playFrequency, skillDrivers, skillTrend } from "@haruhimemoe/analysis";
@@ -12,6 +12,7 @@ import { SkillDetail } from "@/components/insights/SkillDetail";
 import { TimeZoneCookie } from "@/components/insights/TimeZoneCookie";
 import { WhenYouPlay } from "@/components/insights/WhenYouPlay";
 import type { ProfileWithSamples } from "@/services/profile";
+import { playBars } from "@/utils/chart-bins";
 import { resolveTimeZone, skillParam, toPlayTimes } from "@/utils/play-times";
 
 /** The profile the section reads (status "ok" only). */
@@ -40,12 +41,14 @@ export const InsightsSection = async ({ result, skill }: InsightsSectionProps) =
     };
   });
   const plays = toPlayTimes(result.samples, result.scores);
+  const frequency = playFrequency(plays, { timeZone, now });
   return (
     <>
       <TimeZoneCookie current={timeZone} />
       <SkillDetail skill={open} drivers={drivers} trend={skillTrend(result.samples, open)} />
       <WhenYouPlay
-        frequency={playFrequency(plays, { timeZone, now })}
+        frequency={frequency}
+        activity={playBars(frequency.perWeek, plays, { timeZone, now })}
         timeZone={timeZone}
         plays={plays.length}
       />

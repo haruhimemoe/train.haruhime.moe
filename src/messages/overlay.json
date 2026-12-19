@@ -3,7 +3,33 @@
     "index": {},
     "sources": {},
     "subskills": {},
-    "charts": {},
+    "charts": {
+      "summary": "{title}. Most: {label}, {count, plural, one {# play} other {# plays}}.",
+      "summaryEmpty": "{title}. No plays yet.",
+      "over": "10m+",
+      "lengthsLabel": "Plays by map length, one bar per minute up to 10 minutes, then 10 minutes and over",
+      "weeksLabel": "Plays per week since your first play here, {count, plural, one {# week} other {# weeks}}",
+      "months": "Plays per month",
+      "monthsLabel": "Plays per month, {count, plural, one {# month} other {# months}}",
+      "month": "Month",
+      "noRecent": "No plays in the last year.",
+      "busiest": "Busiest: {day} at {hour}:00, {count, plural, one {# play} other {# plays}}.",
+      "heatmapLabel": "Plays by weekday and hour. Darker cells have more plays.",
+      "legend": "Plays per cell",
+      "fewer": "Fewer",
+      "more": "More",
+      "none": "None",
+      "latest": "Latest: {value} in {month}.",
+      "modsLabel": "Mod use: {list}",
+      "header": {
+        "scores": "Scores read",
+        "leftOut": "{count} left out by notes",
+        "stars": "Usual stars",
+        "lastPlayed": "Last played",
+        "unknown": "Not known yet",
+        "osu": "osu! profile"
+      }
+    },
     "periods": {}
   }
 }
