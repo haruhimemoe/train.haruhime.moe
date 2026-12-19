@@ -3,9 +3,10 @@
  * @desc A player's profile, or why there isn't one: the player, a note when some maps are still waiting to be read, the skill and mod tables.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
+import type { SkillIndex } from "@haruhimemoe/analysis";
 import { userUrl } from "@haruhimemoe/osu/shapes";
 import { Card, EmptyState, Notice, Text, TextLink } from "@haruhimemoe/ui";
 import { BucketTable } from "@/components/profile/BucketTable";
@@ -64,7 +65,10 @@ export function ProfileView({ result }: ProfileViewProps) {
         {`Read from ${profile.used} scores${profile.excluded > 0 ? `, ${profile.excluded} left out by notes` : ""}.`}
       </Text>
       <Card title="Skills">
-        <SkillTable skills={profile.skills} />
+        <SkillTable
+          skills={profile.skills}
+          index={"index" in result ? (result.index as SkillIndex | null) : null}
+        />
       </Card>
       <Card title="By mod">
         <BucketTable buckets={profile.buckets} />

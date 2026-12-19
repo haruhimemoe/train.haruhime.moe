@@ -1,6 +1,65 @@
 {
   "train": {
-    "index": {},
+    "index": {
+      "title": "Skill index",
+      "explain": "50 means you handle what maps at your usual star rating ask for; 100 means twice that.",
+      "at": "Measured at {stars} stars, the star rating you play most.",
+      "weakest": "Your lowest skill index is {skill} ({index}).",
+      "noWeakest": "Not enough plays yet to pick a lowest skill.",
+      "none": "No skill index yet. train needs scores with NM, HD, HR, HDHR or DT.",
+      "stamina": "Stamina only counts maps of 1 minute or longer.",
+      "staminaAll": "Stamina only counts maps of 1 minute or longer, and none of these scores are that long.",
+      "starLevel": "your star level",
+      "notEnough": "not enough plays",
+      "chart": "Skill index: {summary}",
+      "showTable": "Show as table",
+      "showChart": "Show as chart",
+      "view": "Show",
+      "skills": "Skills",
+      "subSkills": "Sub-skills",
+      "skill": "Skill",
+      "index": "Index",
+      "sure": "Confidence",
+      "scores": "{count, plural, one {# score} other {# scores}}",
+      "confidence": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "point": "{name}: {label} {value}",
+      "legend": "Players",
+      "scoutLead": "Both players measured at {stars} stars, {name}'s usual star rating.",
+      "scoutNone": "{name} has no usual star rating yet, so there is no shared scale.",
+      "mapsLead": "These {skill} maps sit near your usual stars and should push you without being out of reach.",
+      "sub": {
+        "aim": {
+          "jumps": "Jumps",
+          "flow": "Flow aim",
+          "sliders": "Sliders"
+        },
+        "speed": {
+          "bursts": "Bursts",
+          "streams": "Streams",
+          "deathstreams": "Deathstreams"
+        },
+        "stamina": {
+          "sustained": "Sustained"
+        },
+        "accuracy": {
+          "od": "OD",
+          "rhythm": "Rhythm"
+        },
+        "reading": {
+          "lowAr": "Low AR",
+          "highAr": "High AR",
+          "hidden": "Hidden"
+        },
+        "precision": {
+          "smallCs": "Small circles",
+          "sharpAngles": "Sharp angles"
+        }
+      }
+    },
     "sources": {},
     "subskills": {},
     "charts": {},

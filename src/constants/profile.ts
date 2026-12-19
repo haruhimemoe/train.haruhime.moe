@@ -3,7 +3,7 @@
  * @desc Copy for the profile page: what each skill and mod bucket means, and the self-rating choices.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import type { Bucket, Claim, Skill } from "@haruhimemoe/analysis";
@@ -40,4 +40,4 @@ export const CLAIM_OPTIONS: readonly { value: Claim | ""; label: string }[] = [
 
 /** What the numbers mean, shown under the skill table. */
 export const SKILL_TABLE_NOTE =
-  "Rating is your usual level: scores far above or below the rest are left out as pop-offs or bad days. Peak is your single best. Spread is how much your scores vary (lower is steadier). Each skill has its own scale, so compare a skill with the same skill on a map, not with another skill.";
+  "Index puts every skill on one 0 to 100 scale: 50 is what maps at your usual stars ask for. Rating is your usual level: scores far above or below the rest are left out as pop-offs or bad days. Peak is your single best. Spread is how much your scores vary (lower is steadier). Each rating has its own scale, so compare skills with each other by index.";
