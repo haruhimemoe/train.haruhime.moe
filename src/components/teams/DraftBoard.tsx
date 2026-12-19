@@ -3,7 +3,7 @@
  * @desc The draft simulator: every open map with both teams' load and the edge, a side and action to play, and the steps so far. Each step goes into the URL (?steps=us-ban-NM1,...), so the server page re-runs the advice and the draft can be shared.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 "use client";
@@ -12,6 +12,7 @@ import type { DraftStep, MapEdge } from "@haruhimemoe/analysis";
 import {
   Button,
   ButtonLink,
+  SectionHeading,
   SegmentedControl,
   Table,
   TBody,
@@ -112,7 +113,7 @@ export const DraftBoard = ({ edges, steps, base }: DraftBoardProps) => {
         {t("edgeNote")}
       </Text>
       <section className="flex flex-col gap-2" aria-label={t("history")}>
-        <h3 className="font-bold">{t("history")}</h3>
+        <SectionHeading level={3}>{t("history")}</SectionHeading>
         {steps.length === 0 ? (
           <Text tone="muted">{t("noSteps")}</Text>
         ) : (
