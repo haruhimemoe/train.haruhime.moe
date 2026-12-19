@@ -1,15 +1,13 @@
 /**
  * @file src/components/profile/ProfileHeader.tsx
- * @desc The profile header: avatar and name, scores read, usual stars and last played, with
+ * @desc The profile header: ui's PlayerCard (avatar, name, flag, osu! link), scores read, usual stars and last played, with
  *       the index summary slot under them. Statuses without a player show only the slot.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026
  */
 
-import { userUrl } from "@haruhimemoe/osu/shapes";
-import { type StatItem, StatList, Surface, TextLink } from "@haruhimemoe/ui";
-import Image from "next/image";
+import { PlayerCard, type StatItem, StatList, Surface } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { IndexSlot } from "@/components/profile/slots/IndexSlot";
 import type { SlotProps } from "@/components/profile/slots/types";
@@ -63,23 +61,12 @@ export const ProfileHeader = ({ result, own }: SlotProps) => {
   ];
   return (
     <Surface as="section" padding="lg" aria-label={user.username} className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-4">
-        {user.avatarUrl ? (
-          <Image
-            src={user.avatarUrl}
-            alt=""
-            width={64}
-            height={64}
-            className="size-16 rounded-full"
-          />
-        ) : null}
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="truncate font-semibold text-2xl text-c1">{user.username}</h2>
-          <TextLink href={userUrl(user.osuId)} rel="noopener" className="text-sm">
-            {t("osu")}
-          </TextLink>
-        </div>
-      </div>
+      <PlayerCard
+        username={user.username}
+        userId={user.osuId}
+        avatarUrl={user.avatarUrl ?? undefined}
+        countryCode={user.countryCode ?? undefined}
+      />
       <StatList items={items} variant="tiles" />
       <IndexSlot result={result} own={own} />
     </Surface>

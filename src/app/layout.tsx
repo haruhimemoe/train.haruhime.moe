@@ -5,7 +5,7 @@
  *       its Ctrl K / Cmd K hotkey works from any page).
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { pwaMetadata, pwaViewport, ServiceWorkerRegister } from "@haruhimemoe/next-kit/pwa";
@@ -36,7 +36,7 @@ export const viewport: Viewport = pwaViewport(PWA);
  * @param props {{ children: ReactNode }} the page
  * @returns {Promise<JSX.Element>} the html frame: header, the page and the footer
  */
-export default async function RootLayout({ children }: { children: ReactNode }) {
+const RootLayout = async ({ children }: { children: ReactNode }) => {
   const locale = await getLocale();
   const ui = await getTranslations("ui");
   return (
@@ -52,4 +52,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

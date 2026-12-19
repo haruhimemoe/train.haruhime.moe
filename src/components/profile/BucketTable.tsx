@@ -3,7 +3,7 @@
  * @desc The mod bucket table: per bucket how many scores, the usual star rating and accuracy of passes, and the last time it was played.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { BUCKETS, type Profile } from "@haruhimemoe/analysis";
@@ -19,7 +19,7 @@ export type BucketTableProps = { buckets: Profile["buckets"] };
  * @param props {BucketTableProps} the reads
  * @returns {JSX.Element} one row per bucket the player has scores in
  */
-export function BucketTable({ buckets }: BucketTableProps) {
+export const BucketTable = ({ buckets }: BucketTableProps) => {
   return (
     <Table caption="By mod" hideCaption scrollLabel="By mod">
       <THead>
@@ -53,4 +53,4 @@ export function BucketTable({ buckets }: BucketTableProps) {
       </TBody>
     </Table>
   );
-}
+};

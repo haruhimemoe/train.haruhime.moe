@@ -6,7 +6,7 @@
  *       server and the haruhimemoe GitHub org.
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { LOCALES } from "@haruhimemoe/messages";
@@ -19,7 +19,7 @@ import { footerColumns, SITE } from "@/constants/site";
  * @returns {JSX.Element} ui's SiteFooter with the columns, the Discord and GitHub links and the
  *          trademark notice
  */
-export function Footer() {
+export const Footer = () => {
   const t = useTranslations("train");
   const common = useTranslations("common");
   const ui = useTranslations("ui");
@@ -43,4 +43,4 @@ export function Footer() {
       discordHref={SITE.discordUrl}
     />
   );
-}
+};

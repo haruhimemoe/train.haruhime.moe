@@ -3,7 +3,7 @@
  * @desc The home page's player lookup: an osu! username, then /u/<username>.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 "use client";
@@ -20,7 +20,7 @@ export type PlayerLookupProps = { label: string; submit: string };
  * @param props {PlayerLookupProps} the labels
  * @returns {JSX.Element} the form
  */
-export function PlayerLookup({ label, submit }: PlayerLookupProps) {
+export const PlayerLookup = ({ label, submit }: PlayerLookupProps) => {
   const router = useRouter();
   const [name, setName] = useState("");
   const go = (event: FormEvent) => {
@@ -42,4 +42,4 @@ export function PlayerLookup({ label, submit }: PlayerLookupProps) {
       <Button type="submit">{submit}</Button>
     </form>
   );
-}
+};

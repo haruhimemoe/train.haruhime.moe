@@ -7,7 +7,7 @@
  * @modified Sat Dec 19, 2026
  */
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SubSkillGroup } from "@/components/subskills/SubSkillGroup";
 
@@ -31,6 +31,7 @@ describe("SubSkillGroup", () => {
         names={new Map([[1, "Artist - Song [Insane]"]])}
       />,
     );
+    fireEvent.click(screen.getByRole("button"));
     expect(screen.getByText("Big spaced jumps between notes")).toBeInTheDocument();
     expect(screen.getByText("Smooth, wide-angle movement")).toBeInTheDocument();
     expect(screen.getByText("61")).toBeInTheDocument();

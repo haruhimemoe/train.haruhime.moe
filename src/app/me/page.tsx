@@ -3,7 +3,7 @@
  * @desc The signed-in player's own profile, then their notes form. Signed out: the hub's sign-in, back here. Never indexed.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { Card, PageHeader } from "@haruhimemoe/ui";
@@ -24,7 +24,7 @@ export const metadata: Metadata = { title: "My profile", robots: { index: false 
  * @param props {SearchParams} ?skill= opens one skill in insights
  * @returns {Promise<JSX.Element>} the profile and the notes form
  */
-export default async function MyProfilePage({ searchParams }: SearchParams) {
+const MyProfilePage = async ({ searchParams }: SearchParams) => {
   const skill = (await searchParams).skill;
   const user = await requireUser("/me");
   const [result, adjustments] = await Promise.all([
@@ -43,4 +43,6 @@ export default async function MyProfilePage({ searchParams }: SearchParams) {
       </Card>
     </div>
   );
-}
+};
+
+export default MyProfilePage;

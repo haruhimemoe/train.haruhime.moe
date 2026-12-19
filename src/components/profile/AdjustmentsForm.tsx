@@ -3,7 +3,7 @@
  * @desc The signed-in player's notes form: off days, mod groups whose chokes don't count, and how they rate each skill. Saves with PUT /api/adjustments, then reloads the page so the profile reads with them.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 "use client";
@@ -24,7 +24,7 @@ export type AdjustmentsFormProps = { initial: Adjustments };
  * @param props {AdjustmentsFormProps} the saved notes
  * @returns {JSX.Element} the form
  */
-export function AdjustmentsForm({ initial }: AdjustmentsFormProps) {
+export const AdjustmentsForm = ({ initial }: AdjustmentsFormProps) => {
   const router = useRouter();
   const [state, setState] = useState<FormState>(() => toFormState(initial));
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "failed">("idle");
@@ -111,4 +111,4 @@ export function AdjustmentsForm({ initial }: AdjustmentsFormProps) {
       </div>
     </form>
   );
-}
+};
