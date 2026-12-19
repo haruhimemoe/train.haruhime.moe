@@ -4,6 +4,167 @@
     "sources": {},
     "subskills": {},
     "charts": {},
-    "periods": {}
+    "periods": {
+      "nav": "Periods",
+      "title": "Training periods",
+      "lead": "Set a block of practice with goals, log what you play, and see your skill index move.",
+      "yours": "Your periods",
+      "empty": "No periods yet. Start one below.",
+      "create": "New period",
+      "back": "All periods",
+      "status": {
+        "active": "Running",
+        "upcoming": "Upcoming",
+        "ended": "Ended"
+      },
+      "dates": "{start} to {end}",
+      "list": {
+        "name": "Name",
+        "dates": "Dates",
+        "status": "Status",
+        "goals": "Goals"
+      },
+      "form": {
+        "name": "Name",
+        "start": "Start",
+        "end": "End",
+        "pool": "Saved pool",
+        "noPool": "None",
+        "tournament": "Tournament",
+        "tournamentHint": "Optional, like \"EGC 2027\".",
+        "goals": "Goals",
+        "goalsHint": "Pick 1 to 6 skills or sub-skills to work on.",
+        "save": "Save period",
+        "saving": "Saving...",
+        "saved": "Saved.",
+        "failed": "That didn't save. Try again.",
+        "edit": "Edit period"
+      },
+      "skill": {
+        "aim": "Aim",
+        "speed": "Speed",
+        "stamina": "Stamina",
+        "accuracy": "Accuracy",
+        "reading": "Reading",
+        "precision": "Precision"
+      },
+      "sub": {
+        "aim": {
+          "jumps": "Aim: jumps",
+          "flow": "Aim: flow",
+          "sliders": "Aim: sliders"
+        },
+        "speed": {
+          "bursts": "Speed: bursts",
+          "streams": "Speed: streams",
+          "deathstreams": "Speed: deathstreams"
+        },
+        "stamina": {
+          "sustained": "Stamina: sustained"
+        },
+        "accuracy": {
+          "od": "Accuracy: OD",
+          "rhythm": "Accuracy: rhythm"
+        },
+        "reading": {
+          "lowAr": "Reading: low AR",
+          "highAr": "Reading: high AR",
+          "hidden": "Reading: HD"
+        },
+        "precision": {
+          "smallCs": "Precision: small CS",
+          "sharpAngles": "Precision: sharp angles"
+        }
+      },
+      "other": "Other",
+      "summary": {
+        "title": "So far",
+        "daysLeft": "Days left",
+        "current": "Current streak",
+        "longest": "Longest streak",
+        "minutes": "Minutes",
+        "sessions": "Sessions",
+        "days": "Days played",
+        "streakDays": "{count, plural, one {# day} other {# days}}"
+      },
+      "focus": {
+        "title": "Focus split",
+        "item": "{focus}: {minutes} min ({share}%)",
+        "empty": "Log a session to see where your time goes."
+      },
+      "goals": {
+        "title": "Goals",
+        "lead": "Skill index from the start of the period to your latest visit. 50 is what maps at your usual star level ask for.",
+        "goal": "Goal",
+        "start": "Start",
+        "now": "Now",
+        "change": "Change",
+        "unknown": "Not enough plays",
+        "noStart": "No index was saved when this period began, so changes count from your first visit after it."
+      },
+      "calendar": {
+        "title": "Sessions by day",
+        "cell": "{day}: {minutes} min, {sessions, plural, one {# session} other {# sessions}}",
+        "empty": "{day}: nothing logged",
+        "legend": "Less",
+        "legendMore": "More",
+        "table": "Show as table",
+        "day": "Day",
+        "minutes": "Minutes",
+        "sessions": "Sessions",
+        "weekdays": {
+          "0": "Mon",
+          "1": "Tue",
+          "2": "Wed",
+          "3": "Thu",
+          "4": "Fri",
+          "5": "Sat",
+          "6": "Sun"
+        }
+      },
+      "session": {
+        "title": "Log a session",
+        "list": "Sessions",
+        "empty": "Nothing logged yet.",
+        "date": "Day",
+        "minutes": "Minutes",
+        "focus": "Focus",
+        "maps": "Maps played",
+        "mapsHint": "Beatmap links or ids, one per line or comma separated. Up to 40.",
+        "notes": "Notes",
+        "feel": "How it felt",
+        "feelNone": "Skip",
+        "feelLevels": {
+          "1": "1, rough",
+          "2": "2",
+          "3": "3, okay",
+          "4": "4",
+          "5": "5, great"
+        },
+        "save": "Log session",
+        "saving": "Saving...",
+        "saved": "Logged.",
+        "failed": "That didn't save. Try again.",
+        "edit": "Edit",
+        "update": "Save changes",
+        "mapCount": "{count, plural, one {# map} other {# maps}}",
+        "rest": "Everything else"
+      },
+      "delete": {
+        "period": "Delete period",
+        "session": "Delete",
+        "confirm": "Delete",
+        "cancel": "Keep",
+        "failed": "That didn't delete. Try again."
+      },
+      "slot": {
+        "title": "Training period",
+        "none": "No period running.",
+        "start": "Start a training period",
+        "open": "Open {name}",
+        "left": "{count, plural, one {# day left} other {# days left}}",
+        "streak": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}"
+      }
+    }
   }
 }

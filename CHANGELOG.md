@@ -24,6 +24,7 @@ All notable changes to this project are documented here. The format follows
 - Scout (`/scout/<a>/vs/<b>`): two players compared skill by skill and mod by mod; match costs (`/matches/<id>`) with four formulas, warmups, team totals and map wins.
 - Teams at `/teams`: saved teams and opponents, skill coverage and weak spots, pool slot
   assignment, and a pick and ban advisor with a draft simulator at `/teams/<id>/draft`.
+- Training periods at `/training/periods`: a block of practice with dates, goals and an optional saved pool or tournament, a session log, a session calendar, streaks and each goal's skill index change since the start; the active one shows on `/me`.
 
 ### Changed
 

@@ -24,6 +24,7 @@ const COLLECTIONS = [
   "saved_pools",
   "pool_practice",
   "teams",
+  ...["training_periods", "training_sessions", "index_snapshots"],
 ];
 
 /** The identity collections the session reader reads. */
