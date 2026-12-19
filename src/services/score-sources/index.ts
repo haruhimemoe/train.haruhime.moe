@@ -1,7 +1,7 @@
 /**
  * @file src/services/score-sources/index.ts
  * @desc The score sources a read job runs, in SCORE_SOURCE_IDS order, without the ones not
- *       built yet (enslow is null until its API exists).
+ *       configured (enslow is done at once without ENSLOW_DB_URL).
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026

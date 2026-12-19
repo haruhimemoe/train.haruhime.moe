@@ -7,11 +7,11 @@
  *       first use (not at import), so `next build` and the public pages build without them.
  *       SKIP_ENV_VALIDATION=true (CI) swaps missing values for placeholders nothing connects
  *       with, and a production server refuses that when a secret would be one of them.
- *       ADMIN_OSU_IDS, HUB_URL, HUB_COOKIE_DOMAIN, ACCOUNT_FANOUT_SECRET, CATALOG_SECRET and READS_SECRET are read on every
+ *       ADMIN_OSU_IDS, HUB_URL, HUB_COOKIE_DOMAIN, ACCOUNT_FANOUT_SECRET, CATALOG_SECRET, READS_SECRET and ENSLOW_DB_URL are read on every
  *       call by their own getters. Errors name variables and never print values.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -56,6 +56,8 @@ export const ACCOUNT_FANOUT_SECRET_KEY = "ACCOUNT_FANOUT_SECRET";
 export const CATALOG_SECRET_KEY = "CATALOG_SECRET";
 /** The background score read cron's secret (POST /api/internal/reads). */
 export const READS_SECRET_KEY = "READS_SECRET";
+/** The enslow score DB, a mysql:// URL with read-only credentials. */
+export const ENSLOW_DB_URL_KEY = "ENSLOW_DB_URL";
 /** The variables read on every call, for .env.example's test. */
 export const OPTIONAL_ENV_KEYS = [
   ADMIN_OSU_IDS_KEY,
@@ -64,6 +66,7 @@ export const OPTIONAL_ENV_KEYS = [
   ACCOUNT_FANOUT_SECRET_KEY,
   CATALOG_SECRET_KEY,
   READS_SECRET_KEY,
+  ENSLOW_DB_URL_KEY,
 ] as const;
 
 const COOKIE_DOMAIN = /^\.[a-z0-9-]+(?:\.[a-z0-9-]+)*$/;
@@ -150,3 +153,10 @@ export const getCatalogSecret = (): string | undefined => readOptional(CATALOG_S
  *          then answers 404)
  */
 export const getReadsSecret = (): string | undefined => readOptional(READS_SECRET_KEY);
+
+/**
+ * @function getEnslowDbUrl
+ * @returns {string | undefined} ENSLOW_DB_URL read now; undefined when unset (reads then skip
+ *          the enslow score DB)
+ */
+export const getEnslowDbUrl = (): string | undefined => readOptional(ENSLOW_DB_URL_KEY);
