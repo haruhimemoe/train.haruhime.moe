@@ -67,7 +67,11 @@ const advance = async (
   callCap: number,
   now: Date,
 ): Promise<ReadJob> => {
-  let job = { ...start, checked: { ...start.checked } };
+  // Drop checks older than MAP_RECHECK_MS so a job's checked map stays bounded across refreshes.
+  const checked = Object.fromEntries(
+    Object.entries(start.checked).filter(([, at]) => now.getTime() - at < MAP_RECHECK_MS),
+  );
+  let job = { ...start, checked };
   let stopped = false;
   let refused = false;
   let calls = 0;

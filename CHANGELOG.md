@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Stamina is no longer named your weakest skill just because you mostly play short DT maps: its index is measured at the stars of the long maps it reads.
+- Radar points no longer take keyboard focus without a name; use the table view for exact values.
+- Read jobs drop map checks older than a day, and player name lookups on read jobs have an index.
+
 ### Added
 
 - Skill index radar on `/u`, `/me` and `/scout` (0 to 100 per skill, table view, sub-skills toggle), an index column in the skill table, and the lowest skill picked by index.

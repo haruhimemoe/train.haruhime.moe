@@ -2,8 +2,9 @@
  * @file src/components/index/RadarChart.tsx
  * @desc A plain SVG radar of skill indexes on 0 to 100: rings at 25, 50, 75 and 100 (50 marked as
  *       the player's star level), one outline per player (first filled with round points,
- *       second dashed with square points), gaps for axes without an index. Every point is
- *       focusable and carries its value in a <title>.
+ *       second dashed with square points), gaps for axes without an index. Every point
+ *       carries its value in a <title> on hover. Points are not focusable: inside role img they
+ *       would take focus with no name, so keyboard and screen reader users get the table view.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026
@@ -33,7 +34,7 @@ export type RadarChartProps = {
 const W = 420;
 const H = 340;
 const frame: RadarFrame = { cx: W / 2, cy: H / 2, radius: 118 };
-const POINT = "cursor-default outline-none focus-visible:stroke-c1 focus-visible:stroke-[3]";
+const POINT = "cursor-default";
 
 /**
  * @function RadarChart
@@ -121,13 +122,12 @@ export const RadarChart = ({ labels, gaps, series, title, starLevel, gap }: Rada
           const p = radarPoint(i, n, v, frame);
           const key = `${s.name}-${labels[i]}`;
           return k === 0 ? (
-            <circle key={key} tabIndex={0} cx={p.x} cy={p.y} r={4} className={`fill-h1 ${POINT}`}>
+            <circle key={key} cx={p.x} cy={p.y} r={4} className={`fill-h1 ${POINT}`}>
               <title>{s.titles[i]}</title>
             </circle>
           ) : (
             <rect
               key={key}
-              tabIndex={0}
               x={p.x - 3.5}
               y={p.y - 3.5}
               width={7}

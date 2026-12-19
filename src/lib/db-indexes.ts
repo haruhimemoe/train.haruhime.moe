@@ -54,12 +54,13 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
   { collection: POOL_PRACTICE_COLLECTION, key: { ownerId: 1 } },
   // teams: a player's teams, last changed first.
   { collection: TEAMS_COLLECTION, key: { ownerId: 1, updatedAt: -1 } },
-  // sources: due read jobs, and a player's scores newest first (also the account delete).
+  // sources: due read jobs, jobs by player name (profile lookups), and a player's scores newest first (also the account delete).
   {
     collection: READ_JOBS_COLLECTION,
     key: { nextAt: 1 },
     partialFilterExpression: { state: "running" },
   },
+  { collection: READ_JOBS_COLLECTION, key: { name: 1 } },
   { collection: PLAYER_SCORES_COLLECTION, key: { osuId: 1, "score.endedAt": -1 } },
   // periods: a player's periods newest first, sessions by period and day, snapshots by day.
   { collection: TRAINING_PERIODS_COLLECTION, key: { ownerId: 1, start: -1 } },

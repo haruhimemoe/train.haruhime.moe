@@ -34,7 +34,7 @@ describe("RadarPanel", () => {
     render(<RadarPanel skills={view} subSkills={null} />);
     expect(screen.getByRole("img", { name: /AIM 62/ })).toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("img")[0]?.querySelectorAll("[tabindex='0']")).toHaveLength(5);
+    expect(screen.getAllByRole("img")[0]?.querySelectorAll("circle")).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: "Show as table" }));
     const table = screen.getByRole("table");
     expect(within(table).getAllByRole("row")).toHaveLength(7);

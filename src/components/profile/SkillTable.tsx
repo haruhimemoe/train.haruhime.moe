@@ -22,48 +22,44 @@ export type SkillTableProps = {
  * @param props {SkillTableProps} the reads
  * @returns {JSX.Element} one row per skill, then what the columns mean
  */
-export function SkillTable({ skills, index = null }: SkillTableProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <Table caption="Skills" hideCaption scrollLabel="Skills">
-        <THead>
-          <tr>
-            <Th>Skill</Th>
-            {index ? <Th numeric>Index</Th> : null}
-            <Th numeric>Rating</Th>
-            <Th numeric>Peak</Th>
-            <Th numeric>Spread</Th>
-            <Th numeric>Left out</Th>
-            <Th>Confidence</Th>
-            <Th>You said</Th>
-          </tr>
-        </THead>
-        <TBody>
-          {SKILLS.map((skill) => {
-            const read = skills[skill];
-            return (
-              <tr key={skill}>
-                <Th scope="row">
-                  <span className="block">{SKILL_COPY[skill].name}</span>
-                  <span className="block font-normal text-c3 text-xs">
-                    {SKILL_COPY[skill].from}
-                  </span>
-                </Th>
-                {index ? <Td numeric>{index.skills[skill]?.index ?? "-"}</Td> : null}
-                <Td numeric>{fixed(read.rating)}</Td>
-                <Td numeric>{fixed(read.peak)}</Td>
-                <Td numeric>{read.samples >= 4 ? percent(read.spread) : "-"}</Td>
-                <Td numeric>{read.outliers}</Td>
-                <Td>{`${confidenceLabel(read.confidence)} (${read.samples} scores)`}</Td>
-                <Td>{read.claim ?? "-"}</Td>
-              </tr>
-            );
-          })}
-        </TBody>
-      </Table>
-      <Text size="sm" tone="muted">
-        {SKILL_TABLE_NOTE}
-      </Text>
-    </div>
-  );
-}
+export const SkillTable = ({ skills, index = null }: SkillTableProps) => (
+  <div className="flex flex-col gap-2">
+    <Table caption="Skills" hideCaption scrollLabel="Skills">
+      <THead>
+        <tr>
+          <Th>Skill</Th>
+          {index ? <Th numeric>Index</Th> : null}
+          <Th numeric>Rating</Th>
+          <Th numeric>Peak</Th>
+          <Th numeric>Spread</Th>
+          <Th numeric>Left out</Th>
+          <Th>Confidence</Th>
+          <Th>You said</Th>
+        </tr>
+      </THead>
+      <TBody>
+        {SKILLS.map((skill) => {
+          const read = skills[skill];
+          return (
+            <tr key={skill}>
+              <Th scope="row">
+                <span className="block">{SKILL_COPY[skill].name}</span>
+                <span className="block font-normal text-c3 text-xs">{SKILL_COPY[skill].from}</span>
+              </Th>
+              {index ? <Td numeric>{index.skills[skill]?.index ?? "-"}</Td> : null}
+              <Td numeric>{fixed(read.rating)}</Td>
+              <Td numeric>{fixed(read.peak)}</Td>
+              <Td numeric>{read.samples >= 4 ? percent(read.spread) : "-"}</Td>
+              <Td numeric>{read.outliers}</Td>
+              <Td>{`${confidenceLabel(read.confidence)} (${read.samples} scores)`}</Td>
+              <Td>{read.claim ?? "-"}</Td>
+            </tr>
+          );
+        })}
+      </TBody>
+    </Table>
+    <Text size="sm" tone="muted">
+      {SKILL_TABLE_NOTE}
+    </Text>
+  </div>
+);
