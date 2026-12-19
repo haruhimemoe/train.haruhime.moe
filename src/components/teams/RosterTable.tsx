@@ -3,10 +3,10 @@
  * @desc Every player with a profile and their rating per skill, the team's best in each column marked.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
-import { type Member, SKILLS } from "@haruhimemoe/analysis";
+import type { Member } from "@haruhimemoe/analysis";
 import { Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import { SKILL_COPY } from "@/constants/profile";
@@ -15,6 +15,10 @@ import { fixed } from "@/utils/format";
 /** The players with a profile. */
 export type RosterTableProps = { members: readonly Member[] };
 
+/** A skill's display name, or its key when the copy has none. */
+const skillLabel = (skill: string): string =>
+  SKILL_COPY[skill as keyof typeof SKILL_COPY]?.name ?? skill;
+
 /**
  * @function RosterTable
  * @param props {RosterTableProps} the players
@@ -22,17 +26,20 @@ export type RosterTableProps = { members: readonly Member[] };
  */
 export const RosterTable = async ({ members }: RosterTableProps) => {
   const t = await getTranslations("train.teams.roster");
+  const skills = Object.keys(
+    members[0]?.profile.skills ?? {},
+  ) as (keyof Member["profile"]["skills"])[];
   const best = Object.fromEntries(
-    SKILLS.map((s) => [s, Math.max(...members.map((m) => m.profile.skills[s].rating))]),
+    skills.map((s) => [s, Math.max(...members.map((m) => m.profile.skills[s].rating))]),
   );
   return (
     <Table caption={t("title")} hideCaption scrollLabel={t("title")}>
       <THead>
         <tr>
           <Th>{t("player")}</Th>
-          {SKILLS.map((s) => (
+          {skills.map((s) => (
             <Th key={s} numeric>
-              {SKILL_COPY[s].name}
+              {skillLabel(s)}
             </Th>
           ))}
         </tr>
@@ -41,7 +48,7 @@ export const RosterTable = async ({ members }: RosterTableProps) => {
         {members.map((m) => (
           <tr key={m.id}>
             <Th scope="row">{m.id}</Th>
-            {SKILLS.map((s) => {
+            {skills.map((s) => {
               const rating = m.profile.skills[s].rating;
               return (
                 <Td key={s} numeric className={rating === best[s] ? "font-bold text-c1" : ""}>

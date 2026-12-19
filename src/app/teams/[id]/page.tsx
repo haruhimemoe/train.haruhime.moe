@@ -5,7 +5,7 @@
  *       saved pool's maps assigned to players. Not theirs: 404. Never indexed.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { assignPlayers, teamProfile } from "@haruhimemoe/analysis";
@@ -19,6 +19,7 @@ import { DeleteTeamButton } from "@/components/teams/DeleteTeamButton";
 import { PoolPicker } from "@/components/teams/PoolPicker";
 import { RosterTable } from "@/components/teams/RosterTable";
 import { TeamForm } from "@/components/teams/TeamForm";
+import { TeamPlayers } from "@/components/teams/TeamPlayers";
 import { TeamStatus } from "@/components/teams/TeamStatus";
 import { requireUser } from "@/lib/auth-session";
 import { listPools, loadPoolInputs } from "@/services/team-pools";
@@ -49,10 +50,7 @@ export default async function TeamPage({ params, searchParams }: Props) {
   const perMap = perMapFor(team.members.length);
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={team.name}
-        lead={`${t(`kind.${team.kind}`)} · ${team.members.map((m) => m.username).join(", ")}`}
-      />
+      <PageHeader title={team.name} lead={t(`kind.${team.kind}`)} />
       <div className="flex flex-wrap items-center gap-4">
         <TextLink href="/teams">{t("back")}</TextLink>
         {team.kind === "ours" ? (
@@ -61,6 +59,7 @@ export default async function TeamPage({ params, searchParams }: Props) {
           </ButtonLink>
         ) : null}
       </div>
+      <TeamPlayers members={team.members} label={t("roster.title")} />
       <TeamStatus view={view} />
       {members.length > 0 ? (
         <>

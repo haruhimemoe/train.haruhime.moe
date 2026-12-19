@@ -6,8 +6,8 @@
  * @modified Sat Dec 19, 2026
  */
 
-import { BUCKETS, compareProfiles, SKILLS } from "@haruhimemoe/analysis";
-import { Card, EmptyState, ModBadge, Text } from "@haruhimemoe/ui";
+import { BUCKETS, compareProfiles } from "@haruhimemoe/analysis";
+import { Card, CardGrid, EmptyState, ModBadge, PlayerCard, Text } from "@haruhimemoe/ui";
 import { getTranslations } from "next-intl/server";
 import { type EdgeRow, EdgeTable } from "@/components/scout/EdgeTable";
 import { ScoutRadar } from "@/components/scout/ScoutRadar";
@@ -19,6 +19,10 @@ export type ScoutViewProps = {
   a: { name: string; result: ProfileWithSamples };
   b: { name: string; result: ProfileWithSamples };
 };
+
+/** A skill's display name, or its key when the copy has none. */
+const skillLabel = (skill: string): string =>
+  SKILL_COPY[skill as keyof typeof SKILL_COPY]?.name ?? skill;
 
 /**
  * @function ScoutView
@@ -43,16 +47,16 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
   const nameA = a.result.user.username;
   const nameB = b.result.user.username;
   const comparison = compareProfiles(a.result.profile, b.result.profile);
-  const skillRows: EdgeRow[] = SKILLS.map((skill) => ({
+  const skillRows: EdgeRow[] = Object.keys(comparison.skills).map((skill) => ({
     key: skill,
-    label: SKILL_COPY[skill].name,
-    edge: comparison.skills[skill],
+    label: skillLabel(skill),
+    edge: comparison.skills[skill as keyof typeof comparison.skills],
   }));
   const bucketRows = BUCKETS.flatMap((bucket): EdgeRow[] => {
     const edge = comparison.buckets[bucket];
     if (!edge) return [];
     const label = (
-      <span key={bucket} className="flex items-center gap-2">
+      <span key={bucket} className="inline-flex items-center gap-2">
         <ModBadge mod={bucket} />
         <span className="font-normal">{BUCKET_COPY[bucket]}</span>
       </span>
@@ -64,6 +68,17 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
   const labels = { gap: t("gap"), favours: t("favours"), even: t("even") };
   return (
     <div className="flex flex-col gap-6">
+      <CardGrid gap="sm" aria-label={t("vsTitle", { a: nameA, b: nameB })}>
+        {[a.result.user, b.result.user].map((user) => (
+          <PlayerCard
+            key={user.osuId}
+            username={user.username}
+            userId={user.osuId}
+            avatarUrl={user.avatarUrl ?? undefined}
+            countryCode={user.countryCode ?? undefined}
+          />
+        ))}
+      </CardGrid>
       <Text>
         {t("summary", {
           a: nameA,
