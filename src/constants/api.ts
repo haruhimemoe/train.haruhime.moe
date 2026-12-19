@@ -18,4 +18,6 @@ export const RATE_LIMITS = {
   trainingPoolWrites: { scope: "training-pool-writes", limit: 10, windowSeconds: 60 },
   /** Checking practice on a saved pool (each costs osu! calls), per user. */
   practiceRefresh: { scope: "practice-refresh", limit: 5, windowSeconds: 60 },
+  /** Read progress polls (no osu! calls), per IP. */
+  readStatus: { scope: "read-status", limit: 60, windowSeconds: 60 },
 } as const;

@@ -1,11 +1,15 @@
 /**
  * @file src/services/read-status.ts
- * @desc How far a player's background score read got, as profile pages and the read progress
- *       slot show it. Foundation sets the shape; the sources slice fills it from read_jobs.
+ * @desc A player's background score read (one read_jobs row per player) and how far it got,
+ *       as profile pages and the read progress slot show it.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
  * @modified Sat Dec 19, 2026
  */
+
+import type { OsuUser } from "@haruhimemoe/osu/shapes";
+import type { SourceCursor } from "@/services/score-sources/types";
+import { readEtaSeconds } from "@/utils/read-eta";
 
 /** A player's read: idle (no job), running or done, maps rated of the total, scores found. */
 export type ReadStatus = {
@@ -14,6 +18,33 @@ export type ReadStatus = {
   mapsTotal: number;
   scores: number;
   etaSeconds: number | null;
+};
+
+/** Where a job is: the inline read, a source's phase, or rating the maps found. */
+export type ReadPhase = "inline" | "most_played" | "map_scores" | "rating";
+
+/** A read_jobs row. `sourceAt` indexes the built sources; past the end means rating. */
+export type ReadJob = {
+  _id: number;
+  state: "running" | "done";
+  phase: ReadPhase;
+  sourceAt: number;
+  cursor: SourceCursor | null;
+  scoresFound: number;
+  mapsTotal: number;
+  mapsRated: number;
+  /** osu! calls the sources still expect to make (an estimate, for the ETA). */
+  callsLeft: number;
+  /** Beatmap id to when its user scores were last asked for (ms). */
+  checked: Record<string, number>;
+  /** The osu! user as last read, so a page can show them while osu!'s budget is spent. */
+  user: OsuUser;
+  /** The username in lower case, to find the job by name. */
+  name: string;
+  nextAt: Date;
+  startedAt: Date;
+  updatedAt: Date;
+  error?: string;
 };
 
 /**
@@ -28,3 +59,21 @@ export const idleRead = (scores: number): ReadStatus => ({
   scores,
   etaSeconds: null,
 });
+
+/**
+ * @function statusOf
+ * @param job {ReadJob | null} the stored job
+ * @returns {ReadStatus} what the progress slot shows
+ */
+export const statusOf = (job: ReadJob | null): ReadStatus => {
+  if (!job) return idleRead(0);
+  const mapsTotal = Math.max(job.mapsTotal, job.mapsRated);
+  return {
+    state: job.state,
+    mapsRated: job.mapsRated,
+    mapsTotal,
+    scores: job.scoresFound,
+    etaSeconds:
+      job.state === "running" ? readEtaSeconds(job.callsLeft, mapsTotal - job.mapsRated) : null,
+  };
+};

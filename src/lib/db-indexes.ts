@@ -60,7 +60,7 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
     key: { nextAt: 1 },
     partialFilterExpression: { state: "running" },
   },
-  { collection: PLAYER_SCORES_COLLECTION, key: { osuId: 1, "score.ended_at": -1 } },
+  { collection: PLAYER_SCORES_COLLECTION, key: { osuId: 1, "score.endedAt": -1 } },
   // periods: a player's periods newest first, sessions by period and day, snapshots by day.
   { collection: TRAINING_PERIODS_COLLECTION, key: { ownerId: 1, start: -1 } },
   { collection: TRAINING_SESSIONS_COLLECTION, key: { ownerId: 1, periodId: 1, date: 1 } },

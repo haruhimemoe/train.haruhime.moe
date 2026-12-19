@@ -60,7 +60,17 @@
         }
       }
     },
-    "sources": {},
+    "sources": {
+      "title": "Reading more scores",
+      "label": "Maps rated",
+      "progress": "Reading {rated} of {total} maps",
+      "starting": "Looking for more of your plays",
+      "found": "{scores} scores found so far",
+      "eta": "About {minutes} min left",
+      "soon": "Almost done",
+      "reassure": "This profile fills in as maps are rated. You can leave and come back.",
+      "done": "All caught up. Loading the full profile."
+    },
     "subskills": {},
     "charts": {},
     "periods": {}
