@@ -5,7 +5,7 @@
     "": {
       "name": "train.haruhime.moe",
       "dependencies": {
-        "@haruhimemoe/analysis": "file:../analysis",
+        "@haruhimemoe/analysis": "0.1.0",
         "@haruhimemoe/brand": "0.11.0",
         "@haruhimemoe/messages": "0.2.13",
         "@haruhimemoe/next-kit": "0.20.1",
@@ -144,7 +144,7 @@
 
     "@formatjs/intl-localematcher": ["@formatjs/intl-localematcher@0.8.14", "", { "dependencies": { "@formatjs/fast-memoize": "3.1.7" } }, "sha512-8O7V38QmbB11+ryJ3KM/znrzXtiqgpXzqNoqDsndHZZ5/zDKTTL+cf5F0mzXkQEwhx8IlWnqYvEovf2S5EwLTw=="],
 
-    "@haruhimemoe/analysis": ["@haruhimemoe/analysis@file:../analysis", { "devDependencies": { "@biomejs/biome": "2.5.15", "@types/node": "26.6.5", "@vitest/coverage-v8": "5.0.3", "typescript": "7.0.2", "vitest": "5.0.3", "zod": "4.6.5" }, "peerDependencies": { "zod": "^4.0.16" } }],
+    "@haruhimemoe/analysis": ["@haruhimemoe/analysis@0.1.0", "", { "peerDependencies": { "zod": "^4.0.16" } }, "sha512-Zp5WBpdrdQcIRU8jYZhbi4FgCgW9IgxzA4AUWjWovaP9h5Y/ZkllAKrBD2QpDX1m6LI0LUJuWXCp7dAgzQicew=="],
 
     "@haruhimemoe/brand": ["@haruhimemoe/brand@0.11.0", "", { "dependencies": { "@resvg/resvg-js": "2.6.2", "opentype.js": "2.0.0" }, "bin": { "haruhime-brand": "dist/cli.js" } }, "sha512-DoiFswhDJkd9HBi0mvANfTNzGy8djaFab1U7cdoqwp35YRdBAYpwRN2xXdasrmloYboiR7YXc6tOzSCTVN2MOw=="],
 

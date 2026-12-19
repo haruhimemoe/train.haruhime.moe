@@ -15,7 +15,7 @@ const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
 /** The shared packages and the versions train uses. */
 const SHARED: Readonly<Record<string, string>> = {
-  "@haruhimemoe/analysis": "file:../analysis",
+  "@haruhimemoe/analysis": "0.1.0",
   "@haruhimemoe/ui": "0.27.1",
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
@@ -23,17 +23,12 @@ const SHARED: Readonly<Record<string, string>> = {
   "@haruhimemoe/messages": "0.2.13",
 };
 
-// TEMPORARY: analysis is linked from a sibling checkout until it is on npm.
-const LINKED = new Set(["@haruhimemoe/analysis"]);
-
 describe("package.json", () => {
   it.each([
     ["dependencies", pkg.dependencies],
     ["devDependencies", pkg.devDependencies],
   ])("pins every entry in %s", (_, deps) => {
-    const loose = Object.entries(deps).filter(
-      ([name, version]) => !LINKED.has(name) && !EXACT.test(version),
-    );
+    const loose = Object.entries(deps).filter(([, version]) => !EXACT.test(version));
     expect(loose).toEqual([]);
   });
 

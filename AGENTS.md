@@ -16,7 +16,6 @@ The training platform (`docs/specs/2026-12-18-training-platform.md`) adds, by ro
 Arrow functions only in new code (`export const X = () => ...`); `function` stays only in older files and default-export pages that already use it.
 
 **Temporary, review before launch:**
-- `"@haruhimemoe/analysis": "file:../analysis"` links a sibling checkout (build it with `bun run build` there) until the package is on npm. CI can't install it until then. `tests/unit/tooling/pinned-deps.test.ts` allows this one link.
 - `src/lib/osu-search.ts` calls osu!'s beatmapset search itself (client-credentials token, `beforeCall` first) because `@haruhimemoe/osu` 0.11.0 has none. Move it into `@haruhimemoe/osu` as `searchBeatmapsets` at its next release.
 - The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It joins the hub's tool list and `/account`'s connected apps at launch.
 

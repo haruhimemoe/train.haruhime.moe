@@ -9,9 +9,6 @@ Read [AGENTS.md](./AGENTS.md) before changing code. It has the layout, code styl
 Requires Bun 1.4+ and Node 24+.
 
 ```sh
-# @haruhimemoe/analysis is linked from a sibling checkout until it is on npm:
-git clone https://github.com/haruhimemoe/analysis ../analysis
-(cd ../analysis && bun install && bun run build)
 bun install
 cp .env.example .env.local
 bun run dev -- --port 3001
