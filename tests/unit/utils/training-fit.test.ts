@@ -18,6 +18,7 @@ const read = (rating: number): SkillRead => ({
   confidence: 1,
   samples: 20,
   claim: null,
+  stars: 0,
 });
 
 const profile: Profile = {

@@ -13,18 +13,14 @@ import pkg from "../../../package.json";
 
 const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
-// TEMPORARY: analysis 0.2.0 is linked from ../analysis until it is on npm. Remove this and pin
-// "0.2.0" (here and in package.json) once it is published.
-const LINKED: Readonly<Record<string, string>> = { "@haruhimemoe/analysis": "file:../analysis" };
-
 /** The shared packages and the versions train uses. */
 const SHARED: Readonly<Record<string, string>> = {
-  "@haruhimemoe/analysis": "file:../analysis",
+  "@haruhimemoe/analysis": "0.2.0",
   "@haruhimemoe/ui": "0.27.1",
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
   "@haruhimemoe/brand": "0.11.0",
-  "@haruhimemoe/messages": "0.2.13",
+  "@haruhimemoe/messages": "0.2.14",
 };
 
 describe("package.json", () => {
@@ -32,9 +28,7 @@ describe("package.json", () => {
     ["dependencies", pkg.dependencies],
     ["devDependencies", pkg.devDependencies],
   ])("pins every entry in %s", (_, deps) => {
-    const loose = Object.entries(deps).filter(
-      ([name, version]) => !EXACT.test(version) && LINKED[name] !== version,
-    );
+    const loose = Object.entries(deps).filter(([, version]) => !EXACT.test(version));
     expect(loose).toEqual([]);
   });
 
