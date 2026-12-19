@@ -4,7 +4,7 @@ This page says what train.haruhime.moe stores, why, and for how long.
 
 We run no analytics. The only cookie train sets itself is `tz`: your browser's time zone (like `Europe/Warsaw`), so a profile's "When you play" counts plays in your local hours. It holds nothing else and lasts a year.
 
-Looking up a profile sends the osu! username or id to our server, which asks the osu! API for that player and their public pinned, best and recent scores. We don't keep the scores or who asked. For each map in them we download its beatmap file from osu!, work out its difficulty with the mods played, and keep only those numbers, so the next lookup doesn't download it again.
+Looking up a profile sends the osu! username or id to our server, which asks the osu! API for that player and their public pinned, best and recent scores, then keeps reading in the background: the maps they play most and their scores on them. We keep the scores we read with the player's osu! user ID (`player_scores`), and one record of how far the reading got (`read_jobs`), so the profile fills in over a few minutes and the next lookup starts where the last one stopped. We don't keep who asked. For each map in them we download its beatmap file from osu!, work out its difficulty with the mods played, and keep only those numbers, so the next lookup doesn't download it again.
 
 To stop floods, lookups count per IP address (an IPv6 address by its /64), in counters that are deleted automatically within about two hours; so does our share of calls to osu!.
 
@@ -26,9 +26,13 @@ If you save a mappool to train on, we keep it with your osu! user ID: its name, 
 
 We also keep osu! multiplayer matches you look up (for up to 30 days) and a catalog of public maps with their skill class. Neither is about you.
 
+## Training periods
+
+If you plan a training period, we keep it with your osu! user ID: its name, dates, goals, an optional pool and tournament name, and your skill index when it started. Sessions you log in it keep their date, minutes, focus, maps, notes and how it felt. While you have a period, we keep one copy of your skill index per day you visit, to show how your goals moved.
+
 ## Deleting
 
-"Delete my train data" on your [train settings page](/account) deletes your notes, saved pools, practice records and teams at once. Your haruhime account itself (the osu! link and sessions) is deleted on [haruhime.moe/account](https://www.haruhime.moe/account).
+"Delete my train data" on your [train settings page](/account) deletes your notes, saved pools, practice records, teams, training periods, sessions, daily skill index copies, read scores and read record at once. Your haruhime account itself (the osu! link and sessions) is deleted on [haruhime.moe/account](https://www.haruhime.moe/account).
 
 ## What we never do
 

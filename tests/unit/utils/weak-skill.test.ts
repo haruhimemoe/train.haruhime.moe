@@ -1,10 +1,10 @@
 /**
  * @file tests/unit/utils/weak-skill.test.ts
- * @desc The weak skill pick: lowest rating among confident skills, the star window from NM or
+ * @desc The weak skill pick: lowest index among confident skills, the star window from NM or
  *       the most played other bucket, and only playable or stretch fits kept.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { fitMap, type Profile, SKILLS, type SkillRead } from "@haruhimemoe/analysis";
@@ -40,9 +40,25 @@ const bucket = (stars: number, count: number) => ({
 });
 
 describe("weakSkill", () => {
-  it("picks the lowest rated skill the profile is sure about", () => {
-    expect(weakSkill(profileOf({ speed: read(2), aim: read(1, 0.1) }))).toBe("speed");
-    expect(weakSkill(profileOf(Object.fromEntries(SKILLS.map((s) => [s, read(0)]))))).toBeNull();
+  const nm = { NM: bucket(6, 10) };
+  const even = { aim: read(3.12), precision: read(3.12), accuracy: read(8.9), reading: read(9.5) };
+
+  it("picks the lowest index the profile is sure about, not the lowest raw rating", () => {
+    const profile = profileOf(
+      { ...even, speed: read(1.5), stamina: read(2), aim: read(1, 0.1) },
+      nm,
+    );
+    expect(weakSkill(profile)).toBe("speed");
+    expect(weakSkill(profileOf({ ...even, speed: read(3.12), stamina: read(2) }, nm))).toBe(
+      "stamina",
+    );
+  });
+
+  it("is null without a read or usual stars", () => {
+    expect(
+      weakSkill(profileOf(Object.fromEntries(SKILLS.map((s) => [s, read(0)])), nm)),
+    ).toBeNull();
+    expect(weakSkill(profileOf())).toBeNull();
   });
 });
 

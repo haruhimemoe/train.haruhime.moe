@@ -25,7 +25,7 @@
     "catalog": "bun --preload ./scripts/preload.ts scripts/catalog.ts"
   },
   "dependencies": {
-    "@haruhimemoe/analysis": "0.1.0",
+    "@haruhimemoe/analysis": "file:../analysis",
     "@haruhimemoe/brand": "0.11.0",
     "@haruhimemoe/messages": "0.2.13",
     "@haruhimemoe/next-kit": "0.20.1",

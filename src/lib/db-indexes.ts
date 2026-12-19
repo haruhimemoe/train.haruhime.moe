@@ -2,11 +2,12 @@
  * @file src/lib/db-indexes.ts
  * @desc Indexes on train's collections, built with next-kit's ensureIndexes (each on its own,
  *       logged and skipped when it can't build, never thrown): the TTL on rate-limit counters and on cached matches,
- *       and map_catalog's filter indexes.
+ *       map_catalog's filter indexes, and the dial-in collections (read jobs, player scores,
+ *       training periods, sessions and index snapshots).
  *       map_demands and adjustments are keyed by _id, which needs no index of its own.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
@@ -14,12 +15,17 @@ import { ensureIndexes as buildIndexes, type IndexSpec } from "@haruhimemoe/next
 import { counterTtlIndex } from "@haruhimemoe/next-kit/server";
 import type { Db } from "mongodb";
 import {
+  INDEX_SNAPSHOTS_COLLECTION,
   MAP_CATALOG_COLLECTION,
   MATCH_CACHE_COLLECTION,
+  PLAYER_SCORES_COLLECTION,
   POOL_PRACTICE_COLLECTION,
   RATE_LIMITS_COLLECTION,
+  READ_JOBS_COLLECTION,
   SAVED_POOLS_COLLECTION,
   TEAMS_COLLECTION,
+  TRAINING_PERIODS_COLLECTION,
+  TRAINING_SESSIONS_COLLECTION,
 } from "@/constants/db";
 import { MATCH_CACHE_TTL_SECONDS } from "@/constants/matches";
 
@@ -48,6 +54,17 @@ export const RAW_INDEXES: readonly IndexSpec[] = [
   { collection: POOL_PRACTICE_COLLECTION, key: { ownerId: 1 } },
   // teams: a player's teams, last changed first.
   { collection: TEAMS_COLLECTION, key: { ownerId: 1, updatedAt: -1 } },
+  // sources: due read jobs, and a player's scores newest first (also the account delete).
+  {
+    collection: READ_JOBS_COLLECTION,
+    key: { nextAt: 1 },
+    partialFilterExpression: { state: "running" },
+  },
+  { collection: PLAYER_SCORES_COLLECTION, key: { osuId: 1, "score.ended_at": -1 } },
+  // periods: a player's periods newest first, sessions by period and day, snapshots by day.
+  { collection: TRAINING_PERIODS_COLLECTION, key: { ownerId: 1, start: -1 } },
+  { collection: TRAINING_SESSIONS_COLLECTION, key: { ownerId: 1, periodId: 1, date: 1 } },
+  { collection: INDEX_SNAPSHOTS_COLLECTION, key: { ownerId: 1, at: 1 } },
 ];
 
 /**

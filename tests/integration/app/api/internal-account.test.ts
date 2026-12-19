@@ -5,7 +5,7 @@
  *       rows (pools, practice, teams), delete removing them (and answering 204 again on a repeat).
  * @author David @dvhsh (https://dvh.sh)
  * @created Tue Oct 6, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -58,6 +58,13 @@ describe("/api/internal/account/[op]", () => {
       { name: "theirs", ownerId: user.osuId + 1 },
     ]);
     await db.collection("saved_pools").insertOne({ name: "pool", ownerId: user.osuId });
+    await db.collection<{ _id: number; state: string }>("read_jobs").insertMany([
+      { _id: user.osuId, state: "done" },
+      { _id: user.osuId + 1, state: "done" },
+    ]);
+    await db
+      .collection<{ _id: string; osuId: number }>("player_scores")
+      .insertOne({ _id: `${user.osuId}:1`, osuId: user.osuId });
     const exported = await call("export", user.id);
     expect(exported.status).toBe(200);
     expect(await exported.json()).toMatchObject({
@@ -65,12 +72,16 @@ describe("/api/internal/account/[op]", () => {
       saved_pools: [{ name: "pool" }],
       pool_practice: [],
       teams: [{ name: "mine" }],
+      read_jobs: [{ _id: user.osuId }],
+      player_scores: [{ osuId: user.osuId }],
     });
 
     expect((await call("delete", user.id)).status).toBe(204);
     expect(await getAdjustments(user.osuId)).toEqual({});
     expect(await db.collection("teams").countDocuments({})).toBe(1);
     expect(await db.collection("saved_pools").countDocuments({})).toBe(0);
+    expect(await db.collection("read_jobs").countDocuments({})).toBe(1);
+    expect(await db.collection("player_scores").countDocuments({})).toBe(0);
     expect((await call("delete", user.id)).status).toBe(204);
   });
 });

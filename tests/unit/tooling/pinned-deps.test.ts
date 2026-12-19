@@ -5,7 +5,7 @@
  *       @haruhimemoe packages sit at the versions train is built and tested against.
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Wed Dec 16, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import { describe, expect, it } from "vitest";
@@ -13,9 +13,13 @@ import pkg from "../../../package.json";
 
 const EXACT = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
+// TEMPORARY: analysis 0.2.0 is linked from ../analysis until it is on npm. Remove this and pin
+// "0.2.0" (here and in package.json) once it is published.
+const LINKED: Readonly<Record<string, string>> = { "@haruhimemoe/analysis": "file:../analysis" };
+
 /** The shared packages and the versions train uses. */
 const SHARED: Readonly<Record<string, string>> = {
-  "@haruhimemoe/analysis": "0.1.0",
+  "@haruhimemoe/analysis": "file:../analysis",
   "@haruhimemoe/ui": "0.27.1",
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
@@ -28,7 +32,9 @@ describe("package.json", () => {
     ["dependencies", pkg.dependencies],
     ["devDependencies", pkg.devDependencies],
   ])("pins every entry in %s", (_, deps) => {
-    const loose = Object.entries(deps).filter(([, version]) => !EXACT.test(version));
+    const loose = Object.entries(deps).filter(
+      ([name, version]) => !EXACT.test(version) && LINKED[name] !== version,
+    );
     expect(loose).toEqual([]);
   });
 

@@ -1,10 +1,10 @@
 /**
  * @file src/utils/weak-skill.ts
- * @desc The "maps for your weak skill" pick on /me: the lowest-rated skill the profile is sure
- *       enough about, the star window to look in, and which catalog maps fit as practice.
+ * @desc The "maps for your weak skill" pick on /me: the skill with the lowest index the profile is
+ *       sure enough about, the star window to look in, and which catalog maps fit as practice.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import {
@@ -12,8 +12,9 @@ import {
   type MapDemand,
   type MapFit,
   type Profile,
-  SKILLS,
+  profileIndex,
   type Skill,
+  weakestSkill,
 } from "@haruhimemoe/analysis";
 import {
   CATALOG_MODS,
@@ -25,17 +26,12 @@ import {
 /**
  * @function weakSkill
  * @param profile {Profile} the player
- * @returns {Skill | null} the lowest-rated skill with a rating and enough confidence; null when
- *          none qualifies
+ * @returns {Skill | null} the skill with the lowest index (at the player's usual stars) and
+ *          enough confidence; null when none qualifies or the player has no usual stars
  */
 export const weakSkill = (profile: Profile): Skill | null => {
-  let weakest: Skill | null = null;
-  for (const skill of SKILLS) {
-    const read = profile.skills[skill];
-    if (read.rating <= 0 || read.confidence < WEAK_SKILL_MIN_CONFIDENCE) continue;
-    if (!weakest || read.rating < profile.skills[weakest].rating) weakest = skill;
-  }
-  return weakest;
+  const index = profileIndex(profile);
+  return index ? weakestSkill(index, WEAK_SKILL_MIN_CONFIDENCE) : null;
 };
 
 /** Where to look: the mods bucket and its star range. */

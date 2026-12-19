@@ -4,18 +4,30 @@
  *       scores, each map's difficulty after mods (cached), the samples, their notes, then
  *       @haruhimemoe/analysis's buildProfile. Answers a status instead of throwing, so a page
  *       can say why there is no profile. getProfileWithSamples also hands back the samples and
- *       each score's map names, so insights, scout, training and teams share one score fetch.
+ *       each score's map names, the skill index, sub-skills and the read status, so insights,
+ *       scout, training, teams and the profile slots share one score fetch.
  * @author David @dvhsh (https://dvh.sh)
  * @created Wed Dec 16, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
 import "server-only";
-import { type Adjustments, buildProfile, type Profile, type Sample } from "@haruhimemoe/analysis";
+import {
+  type Adjustments,
+  buildProfile,
+  buildSubSkills,
+  type Profile,
+  profileIndex,
+  type Sample,
+  type SkillIndex,
+  type SubSkill,
+  type SubSkillRead,
+} from "@haruhimemoe/analysis";
 import { OsuApiError, type OsuUser } from "@haruhimemoe/osu";
 import { getOsuClient, osuBudget } from "@/lib/osu";
 import { getAdjustments } from "@/services/adjustments";
 import { getDemands } from "@/services/demands";
+import { idleRead, type ReadStatus } from "@/services/read-status";
 import { fetchScores } from "@/services/scores";
 import { demandKey, toSample } from "@/utils/samples";
 
@@ -38,10 +50,19 @@ export type ScoreMeta = {
   stars: number;
 };
 
-/** A profile with the samples it was built from and each sample's map names. */
+/** A profile with the samples it was built from, each sample's map names, the skill index
+ * (null without usual stars), sub-skills (null when no sample has a map shape) and the read
+ * status. "no-scores" carries the read status too, for a read still in progress. */
 export type ProfileWithSamples =
-  | (Extract<PlayerProfile, { status: "ok" }> & { samples: Sample[]; scores: ScoreMeta[] })
-  | Exclude<PlayerProfile, { status: "ok" }>;
+  | (Extract<PlayerProfile, { status: "ok" }> & {
+      samples: Sample[];
+      scores: ScoreMeta[];
+      index: SkillIndex | null;
+      subSkills: Record<SubSkill, SubSkillRead> | null;
+      read: ReadStatus;
+    })
+  | (Extract<PlayerProfile, { status: "no-scores" }> & { read: ReadStatus })
+  | Exclude<PlayerProfile, { status: "ok" | "no-scores" }>;
 
 /**
  * @function getPlayerProfile
@@ -57,7 +78,14 @@ export const getPlayerProfile = async (
 ): Promise<PlayerProfile> => {
   const result = await getProfileWithSamples(who, subject, now);
   if (result.status !== "ok") return result;
-  const { samples: _samples, scores: _scores, ...rest } = result;
+  const {
+    samples: _samples,
+    scores: _scores,
+    index: _index,
+    subSkills: _subSkills,
+    read: _read,
+    ...rest
+  } = result;
   return rest;
 };
 
@@ -96,7 +124,9 @@ export const getProfileWithSamples = async (
     });
     const adjustments = await getAdjustments(user.osuId);
     const built = buildProfile(samples, { now, adjustments });
-    if (!built.ok) return { status: "no-scores", user, pending };
+    const read = idleRead(samples.length);
+    if (!built.ok) return { status: "no-scores", user, pending, read };
+    const index = profileIndex(built.value);
     const used = new Set(samples.map((x) => x.scoreId));
     const metas = keyed.flatMap((s): ScoreMeta[] =>
       used.has(s.score.id)
@@ -122,6 +152,11 @@ export const getProfileWithSamples = async (
       pending,
       samples,
       scores: metas,
+      index,
+      subSkills: samples.some((x) => x.shape)
+        ? buildSubSkills(samples, index?.stars ?? null, { now })
+        : null,
+      read,
     };
   } catch (error) {
     if (error instanceof OsuApiError && error.code === "budget") return { status: "busy" };
