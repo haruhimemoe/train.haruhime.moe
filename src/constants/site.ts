@@ -62,6 +62,7 @@ export const navLinks = (t: T): { href: string; label: string }[] => [
   { href: "/matches", label: t("nav.matches") },
   { href: "/training", label: t("nav.training") },
   { href: "/teams", label: t("nav.teams") },
+  { href: "/training/periods", label: t("periods.nav") },
 ];
 
 /**
