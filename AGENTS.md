@@ -17,9 +17,7 @@ Arrow functions only in new code (`export const X = () => ...`); `function` stay
 
 **Temporary, review before launch:**
 - `src/lib/osu-search.ts` calls osu!'s beatmapset search itself (client-credentials token, `beforeCall` first) because `@haruhimemoe/osu` 0.11.0 has none. Move it into `@haruhimemoe/osu` as `searchBeatmapsets` at its next release.
-- `@haruhimemoe/analysis` is linked as `file:../analysis` (0.2.0, allowed in `tests/unit/tooling/pinned-deps.test.ts`) until 0.2.0 is on npm; then pin `"0.2.0"` and drop the allowance. Turbopack can't follow the symlink, so after every `bun install` run: `rm -rf node_modules/@haruhimemoe/analysis && mkdir node_modules/@haruhimemoe/analysis && cp -R ../analysis/package.json ../analysis/dist node_modules/@haruhimemoe/analysis/` (build analysis first).
-- `src/messages/overlay.json` holds train strings not yet in `@haruhimemoe/messages`, deep-merged over the `train` catalog by `src/i18n/request.ts` and `tests/setup/components.ts` (`src/utils/merge-messages.ts`, overlay wins). Each dial-in slice adds strings only under its own key (`index`, `sources`, `subskills`, `charts`, `periods`). Empty it when the next messages release absorbs them.
-- The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It joins the hub's tool list and `/account`'s connected apps at launch.
+- The hub lists `train.haruhime.moe` in `HUB_HOSTS` and fans account export/delete out here (`ACCOUNT_SECRET_TRAIN` on the hub = this app's `ACCOUNT_FANOUT_SECRET`). It is live in beta on the hub (tool list, `/account`, legal pages).
 
 ## 2. Layout
 
