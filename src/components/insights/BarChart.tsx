@@ -1,15 +1,19 @@
 /**
  * @file src/components/insights/BarChart.tsx
- * @desc Plain CSS bars (plays per week, star and length histograms) with a hidden table of the same values.
+ * @desc Plain SVG bars (plays per week or month, star and length histograms) with a y axis of
+ *       round ticks, spaced x labels, a one-line summary as the image name and a hidden table
+ *       of the same values.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Sat Dec 19, 2026
  */
 
+import { useTranslations } from "next-intl";
 import { ChartTable } from "@/components/insights/ChartTable";
+import { niceAxis, place } from "@/utils/chart-axes";
 
-/** One bar: its label and count. */
-export type Bar = { label: string; count: number };
+/** One bar: its label, an optional shorter axis label, and its count. */
+export type Bar = { label: string; short?: string; count: number };
 
 /** A titled bar chart. */
 export type BarChartProps = {
@@ -20,30 +24,78 @@ export type BarChartProps = {
   bars: readonly Bar[];
 };
 
+const W = 320;
+const H = 150;
+const LEFT = 26;
+const RIGHT = 4;
+const TOP = 8;
+const BOTTOM = 20;
+const MAX_LABELS = 6;
+
 /**
  * @function BarChart
  * @param props {BarChartProps} the bars and their copy
- * @returns {JSX.Element} the bars (hidden from screen readers) and a table that reads the same
+ * @returns {JSX.Element} the chart as a named image, and a table that reads the same
  */
 export const BarChart = ({ title, caption, labelHeader, countHeader, bars }: BarChartProps) => {
-  const max = Math.max(1, ...bars.map((b) => b.count));
+  const t = useTranslations("train.charts");
+  const peak = bars.reduce<Bar | null>((a, b) => (b.count > (a?.count ?? 0) ? b : a), null);
+  const summary = peak
+    ? t("summary", { title: caption, label: peak.label, count: peak.count })
+    : t("summaryEmpty", { title: caption });
+  const axis = niceAxis(0, Math.max(4, peak?.count ?? 0), 4);
+  const slot = (W - LEFT - RIGHT) / Math.max(1, bars.length);
+  const every = Math.ceil(bars.length / MAX_LABELS);
+  const y = (v: number) => place(v, axis, H - BOTTOM, TOP);
   return (
     <figure className="flex min-w-0 flex-col gap-2">
       <figcaption className="font-semibold text-c1 text-sm">{title}</figcaption>
-      <div aria-hidden="true" className="flex h-28 items-end gap-px">
-        {bars.map((b) => (
-          <div
-            key={b.label}
-            className="min-w-0 flex-1 rounded-t-sm bg-h1"
-            style={{ height: `${Math.max(b.count > 0 ? 3 : 0, (b.count / max) * 100)}%` }}
-            title={`${b.label}: ${b.count}`}
-          />
+      <svg role="img" aria-label={summary} viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
+        {axis.ticks.map((tick) => (
+          <g key={tick}>
+            <line x1={LEFT} x2={W - RIGHT} y1={y(tick)} y2={y(tick)} className="stroke-b3" />
+            <text
+              x={LEFT - 4}
+              y={y(tick)}
+              textAnchor="end"
+              dominantBaseline="middle"
+              className="fill-c3 text-[9px] tabular-nums"
+            >
+              {tick}
+            </text>
+          </g>
         ))}
-      </div>
-      <div aria-hidden="true" className="flex justify-between text-c3 text-xs">
-        <span>{bars[0]?.label}</span>
-        <span>{bars.at(-1)?.label}</span>
-      </div>
+        {bars.map((b, i) => {
+          const x = LEFT + i * slot;
+          const top = y(b.count);
+          return (
+            <g key={b.label}>
+              {b.count > 0 ? (
+                <rect
+                  x={x + slot * 0.12}
+                  y={Math.min(top, H - BOTTOM - 1.5)}
+                  width={Math.max(1, slot * 0.76)}
+                  height={Math.max(1.5, H - BOTTOM - top)}
+                  rx={1.5}
+                  className="fill-h1"
+                >
+                  <title>{`${b.label}: ${b.count}`}</title>
+                </rect>
+              ) : null}
+              {i % every === 0 ? (
+                <text
+                  x={x + slot / 2}
+                  y={H - 6}
+                  textAnchor="middle"
+                  className="fill-c3 text-[9px] tabular-nums"
+                >
+                  {b.short ?? b.label}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
       <ChartTable
         caption={caption}
         headers={[labelHeader, countHeader]}
