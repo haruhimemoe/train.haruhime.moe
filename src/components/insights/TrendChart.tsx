@@ -21,8 +21,10 @@ export type TrendChartProps = {
   scoresHeader: string;
 };
 
-const W = 320;
-const H = 150;
+// Wider than the bar charts, and capped at max-w-xl, so its labels stay about 12px on a
+// desktop instead of scaling up three times across the full card.
+const W = 480;
+const H = 190;
 const LEFT = 30;
 const RIGHT = 34;
 const TOP = 10;
@@ -59,7 +61,7 @@ export const TrendChart = ({
   const y = (v: number) => place(v, axis, H - BOTTOM, TOP);
   const last = points.at(-1);
   return (
-    <figure className="flex flex-col gap-1">
+    <figure className="flex w-full max-w-xl flex-col gap-1">
       <svg role="img" viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
         <title>{label}</title>
         {axis.ticks.map((tick) => (
@@ -91,11 +93,17 @@ export const TrendChart = ({
           points={points.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ")}
           fill="none"
           className="stroke-h1"
-          strokeWidth={2}
+          strokeWidth={1.5}
           strokeLinejoin="round"
         />
         {points.map((p, i) => (
-          <circle key={p.month} cx={x(i)} cy={y(p.value)} r={2} className="fill-h1" />
+          <circle
+            key={p.month}
+            cx={x(i)}
+            cy={y(p.value)}
+            r={points.length > 60 ? 1.25 : 2}
+            className="fill-h1"
+          />
         ))}
         {last ? (
           <text

@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { BadLines } from "@/components/training/BadLines";
+import { POOL_PLACEHOLDER } from "@/constants/training";
 import type { PoolTextError } from "@/utils/pool-text";
 
 type Failure = { message: string; errors: PoolTextError[] };
@@ -57,12 +58,15 @@ export const ImportPoolForm = () => {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4">
+    <form onSubmit={submit} className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <Textarea
         id="training-pool"
         label={t("poolLabel")}
         hint={t("poolHint")}
-        rows={8}
+        rows={7}
+        placeholder={POOL_PLACEHOLDER}
+        className="font-mono text-sm"
+        wrapperClassName="lg:row-span-3"
         required
         value={pool}
         onChange={(e) => setPool(e.target.value)}
@@ -74,13 +78,13 @@ export const ImportPoolForm = () => {
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 lg:col-start-2">
         <Button type="submit" disabled={saving}>
           {saving ? t("saving") : t("save")}
         </Button>
       </div>
       {failure ? (
-        <div className="flex flex-col gap-2">
+        <div className="col-span-full flex flex-col gap-2">
           <Notice tone="error" live>
             {failure.message}
           </Notice>

@@ -16,3 +16,11 @@
   --hue: 235;
   --h2-l: 40%;
 }
+
+/* Phones: the header's link row is folded into its Menu button (Header.tsx), so hide the row
+   rather than let eight links wrap under the brand. */
+@media (max-width: 39.99rem) {
+  .train-header nav {
+    display: none;
+  }
+}

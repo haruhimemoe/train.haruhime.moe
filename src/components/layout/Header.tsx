@@ -8,7 +8,7 @@
  * @modified Sat Dec 19, 2026
  */
 
-import { CommandPaletteButton, SiteHeader } from "@haruhimemoe/ui";
+import { CommandPaletteButton, HeaderMenu, SiteHeader } from "@haruhimemoe/ui";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { accountMenuItems, navLinks, SITE } from "@/constants/site";
@@ -34,8 +34,16 @@ export const Header = () => {
       }
       links={navLinks(t)}
       navLabel={ui("shell.mainNav")}
+      className="train-header"
       actions={
         <>
+          {/* Phones: the eight links fold into this menu instead of wrapping onto two rows. */}
+          <HeaderMenu
+            className="sm:hidden"
+            label="Menu"
+            items={navLinks(t)}
+            buttonClassName="rounded-md px-2 py-1 font-bold text-c2 text-sm"
+          />
           <CommandPaletteButton label={ui("palette.openLabel")} />
           <AccountMenu
             items={accountMenuItems(t)}

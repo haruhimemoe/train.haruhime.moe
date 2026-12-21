@@ -27,6 +27,7 @@ export const Footer = () => {
   return (
     <SiteFooter
       columns={footerColumns(t, common)}
+      sortLinks={false}
       navLabel={ui("shell.footerNav")}
       tools={{ title: ui("shell.tools"), allLabel: ui("shell.allTools") }}
       extra={

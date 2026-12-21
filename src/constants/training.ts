@@ -27,3 +27,7 @@ export const MAX_POOL_NAME = 80;
 
 /** The longest pasted pool text read (40 maps with long links fit easily). */
 export const MAX_POOL_TEXT = 6000;
+
+/** The pool box's example: one map a line, slot then id or link. */
+export const POOL_PLACEHOLDER =
+  "NM1 1234567\nNM2 https://osu.ppy.sh/b/2345678\nHD1 3456789\nDT1 4567890";

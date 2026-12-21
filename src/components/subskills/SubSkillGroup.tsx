@@ -8,9 +8,10 @@
  */
 
 import type { Skill, SkillDriver, SubSkill, SubSkillRead } from "@haruhimemoe/analysis";
-import { Disclosure, Surface, Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
+import { Badge, Disclosure, Surface, Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { SKILL_COPY } from "@/constants/profile";
+import { SUGGESTION_LABEL, SUGGESTION_SUB_SKILLS } from "@/constants/subskills";
 import { fixed } from "@/utils/format";
 
 /** Drivers shown per sub-skill. */
@@ -90,10 +91,14 @@ export const SubSkillGroup = ({ skill, reads, names }: SubSkillGroupProps) => {
           <TBody>
             {reads.map(([id, read]) => {
               const name = t(`names.${id}`);
+              const hint = SUGGESTION_SUB_SKILLS.has(id);
               return (
-                <tr key={id}>
+                <tr key={id} className={hint ? "text-c3" : undefined}>
                   <Th scope="row">
-                    <span className="block">{name}</span>
+                    <span className="flex items-center gap-2">
+                      <span className={hint ? "font-semibold text-c2" : undefined}>{name}</span>
+                      {hint ? <Badge tone="neutral">{SUGGESTION_LABEL}</Badge> : null}
+                    </span>
                     <span className="block font-normal text-c3 text-xs">{t(`lines.${id}`)}</span>
                     {read.drivers.length > 0 ? (
                       <Drivers

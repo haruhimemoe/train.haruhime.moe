@@ -66,3 +66,9 @@ export const WEAK_SKILL_ROWS = 10;
 
 /** A difficulty's page on osu!. */
 export const OSU_BEATMAP_URL = "https://osu.ppy.sh/beatmaps/";
+
+/** /maps with no ?stars= and no usual stars to go on: start here, not at beginner maps. */
+export const DEFAULT_CATALOG_STARS: readonly [number, number] = [4, 6];
+
+/** /maps with no ?stars= for a signed-in player: their usual stars, plus or minus this. */
+export const USUAL_STARS_WINDOW = 0.75;
