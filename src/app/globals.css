@@ -24,3 +24,8 @@
     display: none;
   }
 }
+
+/* The phone menu's panel floats over the page: lift it off the content under it. */
+.train-menu > [id] {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}

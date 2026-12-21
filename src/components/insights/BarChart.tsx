@@ -5,7 +5,7 @@
  *       of the same values.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
 import { useTranslations } from "next-intl";
@@ -31,6 +31,8 @@ const RIGHT = 4;
 const TOP = 8;
 const BOTTOM = 20;
 const MAX_LABELS = 6;
+// A centred label this close to the right edge would be cut off: end-anchor it there instead.
+const EDGE = 18;
 
 /**
  * @function BarChart
@@ -84,9 +86,9 @@ export const BarChart = ({ title, caption, labelHeader, countHeader, bars }: Bar
               ) : null}
               {i % every === 0 ? (
                 <text
-                  x={x + slot / 2}
+                  x={x + slot / 2 > W - EDGE ? W - RIGHT : x + slot / 2}
                   y={H - 6}
-                  textAnchor="middle"
+                  textAnchor={x + slot / 2 > W - EDGE ? "end" : "middle"}
                   className="fill-c3 text-[9px] tabular-nums"
                 >
                   {b.short ?? b.label}

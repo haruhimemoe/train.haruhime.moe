@@ -5,7 +5,7 @@
  *       root layout) and the account menu (client-side, so public pages still read no cookies).
  * @author David @dvhsh (https://dvh.sh)
  * @created Mon Sep 28, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
 import { CommandPaletteButton, HeaderMenu, SiteHeader } from "@haruhimemoe/ui";
@@ -37,18 +37,19 @@ export const Header = () => {
       className="train-header"
       actions={
         <>
-          {/* Phones: the eight links fold into this menu instead of wrapping onto two rows. */}
-          <HeaderMenu
-            className="sm:hidden"
-            label="Menu"
-            items={navLinks(t)}
-            buttonClassName="rounded-md px-2 py-1 font-bold text-c2 text-sm"
-          />
           <CommandPaletteButton label={ui("palette.openLabel")} />
           <AccountMenu
             items={accountMenuItems(t)}
             signInLabel={ui("account.signIn")}
             signOutLabel={ui("account.signOut")}
+          />
+          {/* Phones: the eight links fold into this menu instead of wrapping onto two rows. Last
+              in the row, so its end-aligned panel lines up with the page's right edge. */}
+          <HeaderMenu
+            className="train-menu sm:hidden"
+            label="Menu"
+            items={navLinks(t)}
+            buttonClassName="rounded-md px-2 py-1 font-bold text-c2 text-sm"
           />
         </>
       }

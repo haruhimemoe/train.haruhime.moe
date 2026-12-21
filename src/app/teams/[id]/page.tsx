@@ -5,7 +5,7 @@
  *       saved pool's maps assigned to players. Not theirs: 404. Never indexed.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
 import { assignPlayers, teamProfile } from "@haruhimemoe/analysis";
@@ -50,13 +50,16 @@ export default async function TeamPage({ params, searchParams }: Props) {
   const perMap = perMapFor(team.members.length);
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={team.name} lead={t(`kind.${team.kind}`)} />
-      <div className="flex flex-wrap items-center gap-4">
-        <TextLink href="/teams">{t("back")}</TextLink>
-        {team.kind === "ours" ? (
-          <ButtonLink href={`/teams/${team.id}/draft`}>{t("draft.link")}</ButtonLink>
-        ) : null}
-      </div>
+      <PageHeader
+        title={team.name}
+        lead={t(`kind.${team.kind}`)}
+        actions={
+          team.kind === "ours" ? (
+            <ButtonLink href={`/teams/${team.id}/draft`}>{t("draft.link")}</ButtonLink>
+          ) : null
+        }
+      />
+      <TextLink href="/teams">{t("back")}</TextLink>
       <TeamPlayers members={team.members} label={t("roster.title")} />
       <TeamStatus view={view} />
       {members.length > 0 ? (
@@ -98,7 +101,10 @@ export default async function TeamPage({ params, searchParams }: Props) {
               members: team.members.map((m) => m.username),
             }}
           />
-          <DeleteTeamButton id={team.id} name={team.name} />
+          {/* Set apart from the form, so the one-way action isn't read as part of saving. */}
+          <div className="border-b3 border-t pt-4">
+            <DeleteTeamButton id={team.id} name={team.name} />
+          </div>
         </div>
       </Card>
     </div>

@@ -7,11 +7,16 @@
  * @modified Sat Dec 19, 2026
  */
 
-import type { Skill, SkillDriver, SubSkill, SubSkillRead } from "@haruhimemoe/analysis";
+import {
+  isSuggestion,
+  type Skill,
+  type SkillDriver,
+  type SubSkill,
+  type SubSkillRead,
+} from "@haruhimemoe/analysis";
 import { Badge, Disclosure, Surface, Table, TBody, Td, THead, Th } from "@haruhimemoe/ui";
 import { useTranslations } from "next-intl";
 import { SKILL_COPY } from "@/constants/profile";
-import { SUGGESTION_LABEL, SUGGESTION_SUB_SKILLS } from "@/constants/subskills";
 import { fixed } from "@/utils/format";
 
 /** Drivers shown per sub-skill. */
@@ -91,13 +96,13 @@ export const SubSkillGroup = ({ skill, reads, names }: SubSkillGroupProps) => {
           <TBody>
             {reads.map(([id, read]) => {
               const name = t(`names.${id}`);
-              const hint = SUGGESTION_SUB_SKILLS.has(id);
+              const hint = isSuggestion(id);
               return (
                 <tr key={id} className={hint ? "text-c3" : undefined}>
                   <Th scope="row">
                     <span className="flex items-center gap-2">
                       <span className={hint ? "font-semibold text-c2" : undefined}>{name}</span>
-                      {hint ? <Badge tone="neutral">{SUGGESTION_LABEL}</Badge> : null}
+                      {hint ? <Badge tone="neutral">suggestion</Badge> : null}
                     </span>
                     <span className="block font-normal text-c3 text-xs">{t(`lines.${id}`)}</span>
                     {read.drivers.length > 0 ? (

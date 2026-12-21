@@ -4,7 +4,7 @@
  *       stars and stats after mods, the mods and the skill badges.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
 import { MapCard, ModBadge } from "@haruhimemoe/ui";
@@ -36,6 +36,11 @@ export type MapsTableProps = {
   >[];
 };
 
+// The card's own byline can't carry a title, so mapper names cut off on phones had no way to be
+// read in full: render it here, truncated, with the whole line as its tooltip.
+const byline = (row: Pick<CatalogRow, "version" | "mapper">): string =>
+  `[${row.version}] mapped by ${row.mapper}`;
+
 /**
  * @function MapsTable
  * @param props {MapsTableProps} the rows
@@ -50,14 +55,14 @@ export const MapsTable = ({ rows }: MapsTableProps) => {
           key={row._id}
           as="li"
           layout="row"
-          density="compact"
+          density="comfortable"
           beatmapId={row.beatmapId}
           map={{
             beatmapsetId: row.setId,
             artist: row.artist,
             title: row.title,
-            version: row.version,
-            creator: row.mapper,
+            version: null,
+            creator: null,
             status: row.status,
           }}
           stars={row.stars}
@@ -71,6 +76,11 @@ export const MapsTable = ({ rows }: MapsTableProps) => {
           href={`${OSU_BEATMAP_URL}${row.beatmapId}`}
           newTab
           titleAs="h3"
+          details={
+            <p className="truncate text-c3 text-sm" title={byline(row)}>
+              {byline(row)}
+            </p>
+          }
           badges={
             <>
               {row.mods.map((mod) => (

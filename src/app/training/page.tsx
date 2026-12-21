@@ -4,10 +4,10 @@
  *       a pool for any osu! username without saving. Never indexed.
  * @author David @dvhsh (https://dvh.sh)
  * @created Fri Dec 18, 2026
- * @modified Fri Dec 18, 2026
+ * @modified Mon Dec 21, 2026
  */
 
-import { Card, Notice, PageHeader, TextLink } from "@haruhimemoe/ui";
+import { ButtonLink, Card, PageHeader } from "@haruhimemoe/ui";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ImportPoolForm } from "@/components/training/ImportPoolForm";
@@ -25,6 +25,7 @@ export const metadata: Metadata = { title: "Train", robots: { index: false } };
  */
 export default async function TrainingPage() {
   const t = await getTranslations("train.training");
+  const ui = await getTranslations("ui");
   const user = await getCurrentUser();
   const pools = user ? await listPools(user.osuId) : [];
   return (
@@ -47,9 +48,14 @@ export default async function TrainingPage() {
           </Card>
         </>
       ) : (
-        <Notice>
-          <TextLink href="/signin?next=/training">{t("signInToSave")}</TextLink>
-        </Notice>
+        <Card>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-c2">{t("signInToSave")}</p>
+            <ButtonLink href="/signin?next=/training" variant="primary" className="shrink-0">
+              {ui("account.signIn")}
+            </ButtonLink>
+          </div>
+        </Card>
       )}
       <Card title={t("previewTitle")}>
         <PreviewForm username={user?.username ?? ""} />
