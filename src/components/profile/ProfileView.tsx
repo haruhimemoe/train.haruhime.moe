@@ -53,7 +53,7 @@ export const ProfileView = ({ result }: ProfileViewProps) => {
   return (
     <div className="flex flex-col gap-6">
       {pending}
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="flex flex-col gap-6">
         <Card title="Skills">
           <SkillTable
             skills={profile.skills}

@@ -50,7 +50,7 @@ export const RadarPanel = ({ skills, subSkills }: RadarPanelProps) => {
         ) : (
           <span />
         )}
-        <Button variant="secondary" size="sm" aria-pressed={table} onClick={() => setTable(!table)}>
+        <Button variant="secondary" aria-pressed={table} onClick={() => setTable(!table)}>
           {table ? t("showChart") : t("showTable")}
         </Button>
       </div>

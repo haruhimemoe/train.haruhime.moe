@@ -54,9 +54,7 @@ export default async function TeamPage({ params, searchParams }: Props) {
       <div className="flex flex-wrap items-center gap-4">
         <TextLink href="/teams">{t("back")}</TextLink>
         {team.kind === "ours" ? (
-          <ButtonLink size="sm" href={`/teams/${team.id}/draft`}>
-            {t("draft.link")}
-          </ButtonLink>
+          <ButtonLink href={`/teams/${team.id}/draft`}>{t("draft.link")}</ButtonLink>
         ) : null}
       </div>
       <TeamPlayers members={team.members} label={t("roster.title")} />

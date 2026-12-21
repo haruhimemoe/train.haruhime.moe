@@ -100,7 +100,7 @@ export const DraftBoard = ({ edges, steps, base }: DraftBoardProps) => {
                   {signed(e.edge)}
                 </Td>
                 <Td>
-                  <Button size="sm" variant="secondary" onClick={() => take(e.key)}>
+                  <Button variant="secondary" onClick={() => take(e.key)}>
                     {t("take", { action: actionLabel, key: e.key })}
                   </Button>
                 </Td>
@@ -127,15 +127,10 @@ export const DraftBoard = ({ edges, steps, base }: DraftBoardProps) => {
         )}
         {steps.length > 0 ? (
           <div className="flex gap-3">
-            <ButtonLink
-              size="sm"
-              variant="secondary"
-              href={href(steps.slice(0, -1))}
-              scroll={false}
-            >
+            <ButtonLink variant="secondary" href={href(steps.slice(0, -1))} scroll={false}>
               {t("undo")}
             </ButtonLink>
-            <ButtonLink size="sm" variant="ghost" href={base} scroll={false}>
+            <ButtonLink variant="ghost" href={base} scroll={false}>
               {t("reset")}
             </ButtonLink>
           </div>

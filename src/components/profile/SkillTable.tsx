@@ -58,18 +58,22 @@ export const SkillTable = ({ skills, index = null }: SkillTableProps) => {
                 const read = skills[skill];
                 return (
                   <tr key={skill}>
-                    <Th scope="row">
+                    <Th scope="row" className="min-w-48">
                       <span className="block">{SKILL_COPY[skill].name}</span>
                       <span className="block font-normal text-c3 text-xs">
                         {SKILL_COPY[skill].from}
                       </span>
                     </Th>
-                    {index ? <Td numeric>{index.skills[skill]?.index ?? "-"}</Td> : null}
+                    {index ? (
+                      <Td numeric className="font-bold text-c1">
+                        {index.skills[skill]?.index ?? "-"}
+                      </Td>
+                    ) : null}
                     <Td numeric>{fixed(read.rating)}</Td>
                     <Td numeric>{fixed(read.peak)}</Td>
                     <Td numeric>{read.samples >= 4 ? percent(read.spread) : "-"}</Td>
                     <Td numeric>{read.outliers}</Td>
-                    <Td>{`${confidenceLabel(read.confidence)} (${read.samples} scores)`}</Td>
+                    <Td className="whitespace-nowrap">{`${confidenceLabel(read.confidence)} (${read.samples} scores)`}</Td>
                     <Td>{read.claim ?? "-"}</Td>
                   </tr>
                 );

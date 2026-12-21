@@ -61,13 +61,17 @@ export const ProfileHeader = ({ result, own }: SlotProps) => {
   ];
   return (
     <Surface as="section" padding="lg" aria-label={user.username} className="flex flex-col gap-5">
-      <PlayerCard
-        username={user.username}
-        userId={user.osuId}
-        avatarUrl={user.avatarUrl ?? undefined}
-        countryCode={user.countryCode ?? undefined}
-      />
-      <StatList items={items} variant="tiles" />
+      <div className="grid items-center gap-4 md:grid-cols-[minmax(0,20rem)_1fr]">
+        <PlayerCard
+          username={user.username}
+          userId={user.osuId}
+          avatarUrl={user.avatarUrl ?? undefined}
+          countryCode={user.countryCode ?? undefined}
+          statusNote={t("stars")}
+          statusText={ok?.index ? `${fixed(ok.index.stars)}*` : t("unknown")}
+        />
+        <StatList items={items.filter((item) => item.key !== "stars")} variant="tiles" />
+      </div>
       <IndexSlot result={result} own={own} />
     </Surface>
   );

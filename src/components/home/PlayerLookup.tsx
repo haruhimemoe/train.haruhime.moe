@@ -29,7 +29,7 @@ export const PlayerLookup = ({ label, submit }: PlayerLookupProps) => {
     if (trimmed) router.push(`/u/${encodeURIComponent(trimmed)}`);
   };
   return (
-    <form onSubmit={go} className="flex flex-wrap items-end gap-3">
+    <form onSubmit={go} className="grid items-end gap-3 sm:grid-cols-[minmax(0,24rem)_auto]">
       <TextInput
         id="lookup-username"
         label={label}

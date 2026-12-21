@@ -22,6 +22,7 @@ import { type EdgeRow, EdgeTable } from "@/components/scout/EdgeTable";
 import { ScoutRadar } from "@/components/scout/ScoutRadar";
 import { BUCKET_COPY, SKILL_COPY } from "@/constants/profile";
 import type { ProfileWithSamples } from "@/services/profile";
+import { fixed } from "@/utils/format";
 
 /** Both players' profiles and the names typed for them. */
 export type ScoutViewProps = {
@@ -40,6 +41,7 @@ const skillLabel = (skill: string): string =>
  */
 export const ScoutView = async ({ a, b }: ScoutViewProps) => {
   const t = await getTranslations("train.scout");
+  const th = await getTranslations("train.charts.header");
   if (a.result.status === "busy" || b.result.status === "busy") {
     return <EmptyState title={t("busyTitle")}>{t("busy")}</EmptyState>;
   }
@@ -67,7 +69,7 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
     const label = (
       <span key={bucket} className="inline-flex items-center gap-2">
         <ModBadge mod={bucket} />
-        <span className="font-normal">{BUCKET_COPY[bucket]}</span>
+        <span className="hidden font-normal sm:inline">{BUCKET_COPY[bucket]}</span>
       </span>
     );
     return [{ key: bucket, label, edge }];
@@ -102,17 +104,22 @@ export const ScoutView = async ({ a, b }: ScoutViewProps) => {
   return (
     <div className="flex flex-col gap-6">
       <CardGrid gap="sm" aria-label={t("vsTitle", { a: nameA, b: nameB })}>
-        {[a.result.user, b.result.user].map((user) => (
-          <PlayerCard
-            key={user.osuId}
-            username={user.username}
-            userId={user.osuId}
-            avatarUrl={user.avatarUrl ?? undefined}
-            countryCode={user.countryCode ?? undefined}
-          />
-        ))}
+        {[a.result, b.result].map((result) => {
+          const usual = usualStars(result.profile);
+          return (
+            <PlayerCard
+              key={result.user.osuId}
+              username={result.user.username}
+              userId={result.user.osuId}
+              avatarUrl={result.user.avatarUrl ?? undefined}
+              countryCode={result.user.countryCode ?? undefined}
+              statusNote={th("stars")}
+              statusText={usual === null ? th("unknown") : `${fixed(usual)}*`}
+            />
+          );
+        })}
       </CardGrid>
-      <Text>
+      <Text size="base" bold>
         {t("summary", {
           a: nameA,
           b: nameB,

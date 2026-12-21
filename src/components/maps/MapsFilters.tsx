@@ -106,7 +106,7 @@ export const MapsFilters = ({ filter, subs = false }: MapsFiltersProps) => {
           ))}
         </Select>
       ) : null}
-      <div className="flex gap-2">
+      <div className="col-span-full flex flex-wrap gap-2">
         <Button type="submit" variant="primary">
           {t("filters.apply")}
         </Button>
