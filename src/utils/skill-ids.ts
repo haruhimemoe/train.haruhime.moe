@@ -1,12 +1,12 @@
 /**
  * @file src/utils/skill-ids.ts
  * @desc Stored data keyed by analysis 0.2's skill ids (speed, stamina, accuracy and their
- *       sub-skills) read under 0.3's: renamed ids map to their new home, ids with none are
+ *       sub-skills) and 0.3's dropped sub-skills (deathstreams, small CS) read under 0.4's: renamed ids map to their new home, ids with none are
  *       dropped. Used on every Mongo read of goals, session focus, claims and index snapshots,
  *       and on catalog classes and links (?skill=, ?sub=) until rows are rated again.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
 import {
@@ -26,7 +26,9 @@ const RENAMED: Readonly<Record<string, string>> = {
   accuracy: "precision.highOd",
   "speed.bursts": "tapping.bursts",
   "speed.streams": "tapping.streams",
-  "speed.deathstreams": "tapping.deathstreams",
+  "speed.deathstreams": "tapping.stamina",
+  "tapping.deathstreams": "tapping.stamina",
+  "precision.smallCs": "precision",
   "stamina.sustained": "tapping.stamina",
   "accuracy.od": "precision.highOd",
   "accuracy.rhythm": "tech.rhythmChanges",

@@ -3,13 +3,14 @@
  * @desc A map's shape from its .osu hit objects (before the clock rate): how much of it is
  *       jumps, flow, sliders, sharp angles, bursts, streams and deathstreams, its longest run
  *       and how often the rhythm changes, plus the alt and tech reads (spaced and cut streams,
- *       odd bursts, mixed snaps). Feeds analysis's sub-skills. Pure, so it's unit tested.
+ *       odd bursts, mixed snaps), and analysis's map tags (mapTags: learned from osu! user tags),
+ *       which drive sub-skills and the alt, tech and precision gates. Pure, so it's unit tested.
  * @author David @dvhsh (https://dvh.sh)
  * @created Sat Dec 19, 2026
- * @modified Sat Dec 19, 2026
+ * @modified Mon Dec 21, 2026
  */
 
-import type { MapShape } from "@haruhimemoe/analysis";
+import { type MapShape, mapTags } from "@haruhimemoe/analysis";
 
 /** Hit object type bits. */
 const CIRCLE = 1;
@@ -176,5 +177,6 @@ export const mapShape = (osuText: string, bpm: number): MapShape | null => {
     cutStreamShare: share(cut, notes.length),
     oddBurstShare: share(odd, notes.length),
     snapMix: share(offGrid, snapped),
+    tags: mapTags(osuText),
   };
 };

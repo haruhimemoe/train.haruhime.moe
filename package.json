@@ -26,7 +26,7 @@
     "reads": "bun --preload ./scripts/preload.ts scripts/reads.ts"
   },
   "dependencies": {
-    "@haruhimemoe/analysis": "0.3.0",
+    "@haruhimemoe/analysis": "0.4.0",
     "@haruhimemoe/brand": "0.11.0",
     "@haruhimemoe/messages": "0.2.15",
     "@haruhimemoe/next-kit": "0.20.1",
