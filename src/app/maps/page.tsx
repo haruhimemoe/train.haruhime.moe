@@ -61,7 +61,7 @@ const MapsPage = async ({ searchParams }: Props) => {
       <MapsFilters filter={filter} subs={subs || filter.sub !== null} />
       <Text tone="muted">
         {params.stars === undefined && filter.stars
-          ? `${t("count", { total })} ${usual === null ? "Starting at" : "Around your usual stars:"} ${filter.stars[0]} to ${filter.stars[1]}*. Pick Any stars to see them all.`
+          ? `${t("count", { total })}. ${usual === null ? "Starting at" : "Around your usual stars:"} ${filter.stars[0]} to ${filter.stars[1]}*. Pick Any stars to see them all.`
           : t("count", { total })}
       </Text>
       {rows.length === 0 ? (
