@@ -20,7 +20,7 @@ const SHARED: Readonly<Record<string, string>> = {
   "@haruhimemoe/osu": "0.11.0",
   "@haruhimemoe/next-kit": "0.20.1",
   "@haruhimemoe/brand": "0.11.0",
-  "@haruhimemoe/messages": "0.2.15",
+  "@haruhimemoe/messages": "0.2.16",
 };
 
 describe("package.json", () => {
