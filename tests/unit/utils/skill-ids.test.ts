@@ -25,6 +25,8 @@ describe("currentId", () => {
     expect(currentId("stamina.sustained")).toBe("tapping.stamina");
     expect(currentId("precision.sharpAngles")).toBe("aim.sharpAngles");
     expect(currentId("accuracy.rhythm")).toBe("tech.rhythmChanges");
+    expect(currentId("tapping.deathstreams")).toBe("tapping.stamina");
+    expect(currentId("precision.smallCs")).toBe("precision");
     expect(currentId("other")).toBeNull();
     expect(currentId("other", ["other"])).toBe("other");
   });

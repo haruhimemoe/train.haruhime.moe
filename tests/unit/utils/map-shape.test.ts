@@ -68,6 +68,7 @@ describe("mapShape", () => {
     expect(shape?.deathShare).toBe(0);
     expect(shape?.longestRun).toBe(16);
     expect(shape?.jumpShare).toBe(0);
+    expect(shape?.tags?.streams).toBeGreaterThan(shape?.tags?.jumps ?? 1);
     expect(shape?.rhythmChange).toBeGreaterThan(0);
   });
 
